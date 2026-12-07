@@ -1,4 +1,4 @@
-// src/controllers/elementController.ts v2.1.0
+// src/controllers/elementController.ts v2.3.0
 // 元素控制器：隐藏/显示/切换/修改/重置页面元素样式，并维护原始样式缓存。
 // 纯函数与类型拆分至 ./elementHelpers，主文件保留状态编排与类外壳。
 

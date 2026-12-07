@@ -1,176 +1,139 @@
-// src/ui_manager/panelRenderer.ts v2.1.0
-// 设置面板的 DOM 渲染逻辑，拆分自 ui_manager.ts，保持单一职责。
+// src/ui_manager/panelRenderer.ts v2.3.0
+// 设置面板外壳：页签切换、通用/视频/直播/页面元素/高级五个标签页、保存与状态提示。
 
-import type { Config } from '../config';
-import type { UIManager } from '../ui_manager';
+import type { SettingsHost } from '../ui/types';
 import { t } from '../i18n';
+import { getConfig } from '../config';
+import visibilityEngine from '../visibility/engine';
+import { saveSettings } from './settingsSaver';
+import { createAdvancedTab } from './panel/advancedTab';
+import { createElementsTab, type ElementsTabHandle } from './panel/elementsTab';
+import { createGeneralTab } from './panel/generalTab';
+import { createLiveTab } from './panel/liveTab';
+import { createVideoTab } from './panel/videoTab';
+import { buttonField, createEl } from './panel/uiHelpers';
 
-// 构建带语义化 id 的区块容器
-export function buildSection(id: string, heading: string, content: HTMLElement): HTMLElement {
-  const section = document.createElement('div');
-  section.id = `dy-section-${id}`;
-  section.className = 'dy-section';
-  const h = document.createElement('h3');
-  h.id = `dy-section-${id}-title`;
-  h.textContent = heading;
-  section.appendChild(h);
-  section.appendChild(content);
-  return section;
-}
+// 面板级规则开关同步：同一个内置规则可能在「视频/直播」与「页面元素」两个标签各有一个复选框，
+// 任一开关变化后把其余副本的勾选状态、置灰样式对齐，避免保存时互相覆盖。
+const syncedPanels = new WeakSet<HTMLElement>();
 
-export function buildCheckbox(id: string, labelText: string, checked: boolean): HTMLElement {
-  const label = document.createElement('label');
-  label.id = `dy-checkbox-${id}`;
-  const input = document.createElement('input');
-  input.type = 'checkbox';
-  input.id = id;
-  input.checked = checked;
-  label.appendChild(input);
-  label.appendChild(document.createTextNode(labelText));
-  return label;
-}
-
-export function buildThemeSection(config: Config): HTMLElement {
-  const wrap = document.createElement('div');
-  wrap.id = 'dy-theme-wrap';
-  ['light', 'dark'].forEach(value => {
-    const label = document.createElement('label');
-    label.id = `dy-theme-label-${value}`;
-    const input = document.createElement('input');
-    input.type = 'radio';
-    input.name = 'theme';
-    input.value = value;
-    input.checked = config.theme === value;
-    label.appendChild(input);
-    label.appendChild(document.createTextNode(value === 'light' ? t('theme.light') : t('theme.dark')));
-    wrap.appendChild(label);
+function syncRuleToggles(panel: HTMLElement): void {
+  panel.querySelectorAll<HTMLInputElement>('input[type="checkbox"][data-rule-id]').forEach(input => {
+    const id = input.dataset.ruleId;
+    if (!id) return;
+    const rule = visibilityEngine.getRule(id);
+    if (!rule) return;
+    const checked = input.dataset.ruleInvert === '1' ? !rule.enabled : rule.enabled;
+    if (input.checked !== checked) input.checked = checked;
+    input.closest('.dy-rule-row')?.classList.toggle('is-off', !rule.enabled);
   });
-  return wrap;
 }
 
-export function buildVideoSection(config: Config): HTMLElement {
-  const wrap = document.createElement('div');
-  wrap.id = 'dy-video-wrap';
-  const items: [string, string][] = [
-    ['miniPlayer', t('settings.miniPlayer')],
-    ['hideTopBar', t('settings.hideTopBar')],
-    ['hideSidebar', t('settings.hideSidebar')],
-    ['hideComments', t('settings.hideComments')],
-    ['autoPlay', t('settings.autoPlay')],
-    ['autoMute', t('settings.autoMute')],
-  ];
-  items.forEach(([key, label]) => {
-    wrap.appendChild(buildCheckbox(key, label, Boolean(config[key as keyof Config])));
-  });
-  return wrap;
+function ensureRuleSync(panel: HTMLElement): void {
+  if (syncedPanels.has(panel)) return;
+  syncedPanels.add(panel);
+  window.addEventListener('dy-visibility-changed', () => syncRuleToggles(panel));
 }
 
-export function buildLiveSection(config: Config): HTMLElement {
-  const wrap = document.createElement('div');
-  wrap.id = 'dy-live-wrap';
-  const items: [string, string][] = [
-    ['hideLiveTopBar', t('settings.hideLiveTopBar')],
-    ['hideLiveGift', t('settings.hideLiveGift')],
-    ['hideLiveChat', t('settings.hideLiveChat')],
-  ];
-  items.forEach(([key, label]) => {
-    wrap.appendChild(buildCheckbox(key, label, Boolean(config[key as keyof Config])));
-  });
-  return wrap;
+
+const TABS = [
+  { id: 'general', key: 'settings.tab.general' },
+  { id: 'video', key: 'settings.tab.video' },
+  { id: 'live', key: 'settings.tab.live' },
+  { id: 'elements', key: 'settings.tab.elements' },
+  { id: 'advanced', key: 'settings.tab.advanced' },
+] as const;
+
+type TabId = (typeof TABS)[number]['id'];
+let activeTab: TabId = 'general';
+
+function setStatus(panel: HTMLElement, message: string): void {
+  const status = panel.querySelector('#dy-status') as HTMLElement | null;
+  if (status) status.textContent = message;
 }
 
-export function buildCustomSection(config: Config): HTMLElement {
-  const wrap = document.createElement('div');
-  wrap.id = 'dy-custom-wrap';
-  const stylesLabel = document.createElement('label');
-  stylesLabel.id = 'dy-custom-styles-label';
-  stylesLabel.textContent = t('settings.customStyles');
-  const stylesArea = document.createElement('textarea');
-  stylesArea.id = 'advanced-customCSS';
-  stylesArea.value = config.customStyles || '';
-  stylesArea.rows = 4;
-  stylesArea.style.cssText = 'width:100%;font-family:monospace;';
-  stylesLabel.appendChild(stylesArea);
-  wrap.appendChild(stylesLabel);
-  return wrap;
-}
-
-export function buildTestingSection(config: Config): HTMLElement {
-  const wrap = document.createElement('div');
-  wrap.id = 'dy-testing-wrap';
-  const autoApplyLabel = document.createElement('label');
-  autoApplyLabel.id = 'dy-testing-autoapply-label';
-  const autoApplyInput = document.createElement('input');
-  autoApplyInput.type = 'checkbox';
-  autoApplyInput.id = 'autoApply';
-  autoApplyInput.checked = Boolean(config.autoApply);
-  autoApplyLabel.appendChild(autoApplyInput);
-  autoApplyLabel.appendChild(document.createTextNode(t('settings.testing.autoApply')));
-  wrap.appendChild(autoApplyLabel);
-
-  const testBtn = document.createElement('button');
-  testBtn.id = 'dy-run-test-btn';
-  testBtn.textContent = t('settings.testing.autoTest');
-  testBtn.style.cssText = 'margin-top:8px;width:100%;background:#333;color:#fff;border:none;border-radius:4px;padding:8px;cursor:pointer;';
-  wrap.appendChild(testBtn);
-  return wrap;
-}
-
-// 渲染面板整体内容
-export function renderSettingsPanel(panel: HTMLElement, uiManager: UIManager): void {
+/** 渲染完整设置面板（幂等：重复调用会重建内容并保留当前标签页） */
+export function renderSettingsPanel(panel: HTMLElement, uiManager: SettingsHost): void {
+  ensureRuleSync(panel);
   panel.innerHTML = '';
-  const title = document.createElement('h2');
-  title.id = 'dy-panel-title';
+  panel.classList.add('dy-settings-panel');
+  const config = getConfig();
+
+  const header = createEl('div', 'dy-panel-header', 'dy-panel-header');
+  const title = createEl('h2', 'dy-panel-title', 'dy-panel-title');
   title.textContent = t('settings.title');
-  panel.appendChild(title);
-
-  const closeBtn = document.createElement('button');
-  closeBtn.id = 'dy-panel-close';
-  closeBtn.textContent = t('settings.close');
-  closeBtn.style.cssText = 'position:absolute;top:8px;right:8px;border:none;background:none;cursor:pointer;font-size:18px;';
+  const closeBtn = buttonField('dy-panel-close', '✕', 'ghost');
+  closeBtn.classList.add('dy-panel-close');
   closeBtn.addEventListener('click', () => {
-    if (uiManager.getSettingsPanel()) uiManager.getSettingsPanel()!.style.display = 'none';
+    panel.style.display = 'none';
   });
-  panel.appendChild(closeBtn);
+  header.append(title, closeBtn);
 
-  const config = uiManager.getConfig();
-  panel.appendChild(buildSection('theme', t('settings.theme'), buildThemeSection(config)));
-  panel.appendChild(buildSection('video', t('settings.miniPlayer'), buildVideoSection(config)));
-  panel.appendChild(buildSection('live', t('settings.hideLiveTopBar'), buildLiveSection(config)));
-  panel.appendChild(buildSection('custom', t('settings.customStyles'), buildCustomSection(config)));
-  panel.appendChild(buildSection('testing', t('settings.testing.title'), buildTestingSection(config)));
+  const tabsBar = createEl('div', 'dy-panel-tabs', 'dy-tabs');
+  const content = createEl('div', 'dy-panel-content', 'dy-panel-content');
+  const footer = createEl('div', 'dy-panel-footer', 'dy-panel-footer');
+  const saveBtn = buttonField('dy-save-btn', t('settings.save'), 'primary');
+  const status = createEl('span', 'dy-status', 'dy-status');
 
-  const testBtn = panel.querySelector('#dy-run-test-btn') as HTMLButtonElement | null;
-  if (testBtn) {
-    testBtn.addEventListener('click', async () => {
-      testBtn.disabled = true;
-      const status = panel.querySelector('#dy-test-status');
-      try {
-        const result = await uiManager.runAutoTest();
-        const msg = result.success ? t('test.passed') : t('test.failed');
-        if (status) status.textContent = `${msg} (${result.steps.length})`;
-      } catch (e) {
-        if (status) status.textContent = t('test.failed');
-      } finally {
-        testBtn.disabled = false;
-      }
-    });
+  const tabButtons = new Map<TabId, HTMLButtonElement>();
+  for (const tab of TABS) {
+    const btn = createEl('button', `dy-tab-${tab.id}`, 'dy-tab-btn');
+    btn.type = 'button';
+    btn.textContent = t(tab.key);
+    btn.dataset.tab = tab.id;
+    btn.addEventListener('click', () => switchTab(tab.id));
+    tabsBar.appendChild(btn);
+    tabButtons.set(tab.id, btn);
   }
-  const statusEl = document.createElement('div');
-  statusEl.id = 'dy-test-status';
-  statusEl.style.cssText = 'margin-top:6px;font-size:12px;color:#666;';
-  panel.appendChild(statusEl);
 
-  const saveBtn = document.createElement('button');
-  saveBtn.id = 'dy-save-btn';
-  saveBtn.textContent = t('settings.save');
-  saveBtn.style.cssText = 'margin-top:12px;width:100%;background:#fe2c55;color:#fff;border:none;border-radius:4px;padding:10px;cursor:pointer;';
+  const general = createGeneralTab(config);
+  const video = createVideoTab();
+  const live = createLiveTab();
+  const advanced = createAdvancedTab({
+    uiManager,
+    setStatus: message => setStatus(panel, message),
+    rerender: () => renderSettingsPanel(panel, uiManager),
+  });
+  const elements: ElementsTabHandle = createElementsTab({
+    panel,
+    setStatus: message => setStatus(panel, message),
+  });
+
+  const tabPanels: Record<TabId, HTMLElement> = {
+    general,
+    video,
+    live,
+    elements: elements.element,
+    advanced,
+  };
+
+  function switchTab(id: TabId): void {
+    activeTab = id;
+    tabButtons.forEach((btn, key) => btn.classList.toggle('is-active', key === id));
+    Object.entries(tabPanels).forEach(([key, element]) => {
+      element.hidden = key !== id;
+      element.classList.toggle('is-active', key === id);
+    });
+    if (id === 'elements') elements.refresh();
+  }
+
+  Object.values(tabPanels).forEach(element => content.appendChild(element));
+  footer.append(saveBtn, status);
+  panel.append(header, tabsBar, content, footer);
+
   saveBtn.addEventListener('click', async () => {
-    const current = uiManager.getSettingsPanel();
-    if (current) {
-      const { saveSettings } = await import('./settingsSaver');
-      await saveSettings(uiManager, current);
+    saveBtn.disabled = true;
+    try {
+      const ok = await saveSettings(uiManager, panel);
+      if (ok) {
+        setStatus(panel, t('status.saved'));
+        renderSettingsPanel(panel, uiManager);
+      }
+    } finally {
+      saveBtn.disabled = false;
     }
   });
-  panel.appendChild(saveBtn);
+
+  switchTab(activeTab);
+  setStatus(panel, `${t('app.version')} ${getConfig().version}`);
 }

@@ -1,27 +1,30 @@
 {
   "name": "douyin-ui-customizer",
-  "version": "2.2.0",
-  "description": "抖音Web端界面UI定制工具",
+  "version": "2.3.0",
+  "description": "抖音 Web 全站 UI 定制油猴脚本：可视化拾取任意页面元素并显示/隐藏，支持按页面规则、视频/直播净化、弹幕样式与主题。",
   "main": "src/main.js",
   "scripts": {
     "build": "node build.js",
-    "build:patch": "node build.js patch",
-    "build:minor": "node build.js minor",
-    "build:major": "node build.js major",
-    "version:patch": "node build.js patch --increment",
-    "version:minor": "node build.js minor --increment",
-    "version:major": "node build.js major --increment",
-    "test": "jest"
+    "version:sync": "node scripts/version.js sync",
+    "version:check": "node scripts/version.js check",
+    "release:patch": "node scripts/version.js bump patch",
+    "release:minor": "node scripts/version.js bump minor",
+    "release:major": "node scripts/version.js bump major",
+    "test": "jest",
+    "seo:audit": "node scripts/seo-audit.mjs"
   },
   "keywords": [
     "douyin",
+    "douyin-web",
     "tiktok",
     "ui-customizer",
+    "element-picker",
     "tampermonkey",
-    "userscript"
+    "userscript",
+    "typescript"
   ],
   "author": "SutChan",
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "devDependencies": {
     "@babel/core": "^7.28.5",
     "@babel/preset-env": "^7.28.5",

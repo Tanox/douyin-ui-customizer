@@ -1,4 +1,4 @@
-// src/config.ts v2.1.0
+// src/config.ts v2.3.0
 // 配置管理器：负责配置的加载、读取、写入与状态维护。
 // 默认配置与常量拆分至 ./configDefaults，纯函数逻辑拆分至 ./configCore。
 
@@ -6,9 +6,11 @@ import { NamespacedStorage } from './utils/storage';
 import logger from './utils/logger';
 import eventEmitter from './utils/eventEmitter';
 import { CONFIG_KEY, CONFIG_VERSION, DEFAULT_CONFIG, type Config } from './configDefaults';
-import { mergeConfig, migrateConfig, validateConfig, getNestedItemFromConfig, safeJsonParse } from './configCore';
+import { mergeConfig, migrateConfig, validateConfig, getNestedItemFromConfig, safeJsonParse, clonePlain } from './configCore';
 
 export type { Config } from './configDefaults';
+// 向后兼容：外部模块与测试从 config 入口使用纯函数工具
+export { mergeConfig, migrateConfig, clonePlain };
 
 const configStorage = new NamespacedStorage('douyin_tool_config');
 
@@ -20,7 +22,7 @@ export function loadConfig(): Config {
 
     if (savedConfig) {
       logger.info('[抖音工具] 加载已保存的配置');
-      const loadedConfig = migrateConfig(savedConfig);
+      const loadedConfig = mergeConfig(clonePlain(DEFAULT_CONFIG), migrateConfig(savedConfig));
       const validatedConfig = validateConfig(loadedConfig);
       if (!validatedConfig.valid) {
         logger.warn('[抖音工具] 配置校验未通过:', validatedConfig.issues);
@@ -29,25 +31,25 @@ export function loadConfig(): Config {
       eventEmitter.emit('config.loaded', { config: currentConfig });
     } else {
       logger.info('[抖音工具] 未找到已保存配置，使用默认配置');
-      currentConfig = { ...DEFAULT_CONFIG };
+      currentConfig = clonePlain(DEFAULT_CONFIG);
       eventEmitter.emit('config.loaded', { config: currentConfig });
     }
   } catch (error) {
     logger.error('[抖音工具] 加载配置失败，使用默认配置：', error);
-    currentConfig = { ...DEFAULT_CONFIG };
+    currentConfig = clonePlain(DEFAULT_CONFIG);
     eventEmitter.emit('config.error', { type: 'load', error });
   }
 
   return currentConfig;
 }
 
-export const defaultConfig: Config = { ...DEFAULT_CONFIG };
+export const defaultConfig: Config = clonePlain(DEFAULT_CONFIG);
 
 export function getConfig(): Config {
   if (!currentConfig) {
     loadConfig();
   }
-  return { ...currentConfig! };
+  return clonePlain(currentConfig!);
 }
 
 export function updateConfig(partial: Partial<Config>): boolean {
@@ -55,7 +57,7 @@ export function updateConfig(partial: Partial<Config>): boolean {
     if (!currentConfig) {
       loadConfig();
     }
-    currentConfig = mergeConfig(partial, currentConfig!);
+    currentConfig = mergeConfig(currentConfig!, partial);
     currentConfig.version = CONFIG_VERSION;
     saveConfig(currentConfig);
     eventEmitter.emit('config.updated', { config: currentConfig });
@@ -98,7 +100,7 @@ export function saveConfig(config: Config): boolean {
 
 export function resetConfig(): Config {
   try {
-    currentConfig = { ...DEFAULT_CONFIG };
+    currentConfig = clonePlain(DEFAULT_CONFIG);
     configStorage.setJSON(CONFIG_KEY, currentConfig);
     logger.info('[抖音工具] 配置已重置为默认值');
     eventEmitter.emit('config.reset', { config: currentConfig });
@@ -106,7 +108,7 @@ export function resetConfig(): Config {
   } catch (error) {
     logger.error('[抖音工具] 重置配置失败：', error);
     eventEmitter.emit('config.error', { type: 'reset', error });
-    return { ...DEFAULT_CONFIG };
+    return clonePlain(DEFAULT_CONFIG);
   }
 }
 
@@ -144,7 +146,7 @@ export function importConfig(jsonString: string): boolean {
       throw new Error('配置格式无效');
     }
 
-    currentConfig = mergeConfig(config as Partial<Config>, DEFAULT_CONFIG);
+    currentConfig = mergeConfig(clonePlain(DEFAULT_CONFIG), config as Partial<Config>);
     currentConfig.version = CONFIG_VERSION;
     saveConfig(currentConfig);
 

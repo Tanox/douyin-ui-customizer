@@ -1,4 +1,4 @@
-// src/styles/themeManager.ts v2.1.0
+// src/styles/themeManager.ts v2.3.0
 // 主题管理器实现：主题切换、注册、导入导出、预览与重置。
 
 import logger from '../utils/logger';
@@ -7,6 +7,7 @@ import { NamespacedStorage } from '../utils/storage';
 import { DEFAULT_THEMES } from './defaultThemes';
 import type { Theme, ThemeVariables, ThemeConfig } from './themeTypes';
 import { buildThemeCss, createThemeFromConfig, generatePreviewStyle, applyThemeStylesToElement } from './themeOperations';
+import { serializeTheme, parseThemeJson } from './themeIO';
 
 class ThemeManager {
   private themes: Record<string, Theme>;

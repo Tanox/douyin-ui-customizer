@@ -1,28 +1,39 @@
-// src/configCore.ts v2.1.0
+// src/configCore.ts v2.3.0
 // 配置纯函数逻辑：合并、迁移、校验、嵌套读取、安全解析（不依赖模块级状态）。
 
 import logger from './utils/logger';
 import eventEmitter from './utils/eventEmitter';
 import { CONFIG_VERSION, DEFAULT_CONFIG, type Config } from './configDefaults';
 
-// 深度合并用户配置与默认配置
-export function mergeConfig(userConfig: Partial<Config>, defaultConfig: Config): Config {
-  const merged = { ...defaultConfig };
+// 深度克隆纯数据对象（配置只包含 JSON 可序列化值）
+export function clonePlain<T>(value: T): T {
+  try {
+    return JSON.parse(JSON.stringify(value)) as T;
+  } catch {
+    return value;
+  }
+}
 
-  for (const key in userConfig) {
-    if (Object.prototype.hasOwnProperty.call(userConfig, key)) {
-      const userValue = userConfig[key];
-      const defaultVal = defaultConfig[key];
+// 深度合并：以 base 为底，用 overrides 覆盖；base 会被完整克隆，避免共享默认配置
+export function mergeConfig(base: Config, overrides: Partial<Config>): Config {
+  const merged = clonePlain(base);
 
-      if (typeof userValue === 'object' && userValue !== null &&
-        typeof defaultVal === 'object' && defaultVal !== null &&
-        !Array.isArray(userValue) && !Array.isArray(defaultVal)) {
+  for (const key in overrides) {
+    if (Object.prototype.hasOwnProperty.call(overrides, key)) {
+      const overrideValue = overrides[key];
+      const baseValue = base[key];
+
+      if (
+        typeof overrideValue === 'object' && overrideValue !== null &&
+        typeof baseValue === 'object' && baseValue !== null &&
+        !Array.isArray(overrideValue) && !Array.isArray(baseValue)
+      ) {
         merged[key] = mergeConfig(
-          userValue as Partial<Config>,
-          defaultVal as Config
+          baseValue as Config,
+          overrideValue as Partial<Config>
         );
       } else {
-        merged[key] = userValue;
+        merged[key] = overrideValue;
       }
     }
   }
@@ -43,8 +54,18 @@ export function migrateConfig(oldConfig: Config): Config {
       oldConfig.advanced = DEFAULT_CONFIG.advanced;
     }
 
+    if (!oldConfig.videoUI) {
+      oldConfig.videoUI = DEFAULT_CONFIG.videoUI;
+    }
     if (!oldConfig.videoUI.playback) {
       oldConfig.videoUI.playback = DEFAULT_CONFIG.videoUI.playback;
+    }
+
+    if (!oldConfig.liveUI) {
+      oldConfig.liveUI = DEFAULT_CONFIG.liveUI;
+    }
+    if (!oldConfig.liveUI.danmaku) {
+      oldConfig.liveUI.danmaku = DEFAULT_CONFIG.liveUI.danmaku;
     }
 
     if (!oldConfig.liveUI.danmaku.maxLines) {
@@ -123,6 +144,14 @@ export function validateConfig(config: Partial<Config>): { valid: boolean; issue
 
     if (config.liveUI?.danmaku?.opacity && (config.liveUI.danmaku.opacity < 0.1 || config.liveUI.danmaku.opacity > 1)) {
       issues.push('弹幕透明度应在 0.1-1 之间');
+    }
+
+    if (config.liveUI?.volume !== undefined && (config.liveUI.volume < 0 || config.liveUI.volume > 100)) {
+      issues.push('音量应在 0-100 之间');
+    }
+
+    if (config.videoUI?.controlBar?.opacity && (config.videoUI.controlBar.opacity < 0.1 || config.videoUI.controlBar.opacity > 1)) {
+      issues.push('控制栏透明度应在 0.1-1 之间');
     }
 
   } catch (error) {

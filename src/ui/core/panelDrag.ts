@@ -1,111 +1,97 @@
+// src/ui/core/panelDrag.ts v2.3.0
+// 面板拖拽：基于面板级事件委托，面板内容重渲染后依旧可拖动；同一面板只绑定一次。
+
+const BOUND = new WeakSet<HTMLElement>();
+
 export function makePanelDraggable(panel: HTMLElement): void {
-  if (!panel) return;
-  const header = panel.querySelector('.panel-header');
-  if (!header) return;
+  if (!panel || BOUND.has(panel)) return;
+  BOUND.add(panel);
 
-  panel.style.transform = 'none';
-  let isDragging = false;
-  let offsetX: number, offsetY: number;
+  let dragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
 
-  (header as any).addEventListener('mousedown', (e: MouseEvent) => {
-    if ((e.target as HTMLElement).closest('button')) return;
+  const isHeader = (target: HTMLElement): boolean => {
+    if (target.closest('button, input, select, textarea')) return false;
+    const header = target.closest('.dy-panel-header, .panel-header');
+    return Boolean(header && header.parentElement === panel);
+  };
 
-    isDragging = true;
+  const start = (clientX: number, clientY: number): void => {
     const rect = panel.getBoundingClientRect();
-    offsetX = e.clientX - rect.left;
-    offsetY = e.clientY - rect.top;
+    offsetX = clientX - rect.left;
+    offsetY = clientY - rect.top;
+    dragging = true;
+    panel.style.right = 'auto';
+    panel.style.left = `${rect.left}px`;
+    panel.style.top = `${rect.top}px`;
+    panel.classList.add('is-dragging');
+  };
 
-    panel.classList.add('dragging');
-    e.preventDefault();
-  });
+  const move = (clientX: number, clientY: number): void => {
+    if (!dragging) return;
+    const left = Math.max(0, Math.min(clientX - offsetX, window.innerWidth - panel.offsetWidth));
+    const top = Math.max(0, Math.min(clientY - offsetY, window.innerHeight - panel.offsetHeight));
+    panel.style.left = `${left}px`;
+    panel.style.top = `${top}px`;
+  };
 
-  document.addEventListener('mousemove', (e: MouseEvent) => {
-    if (!isDragging) return;
-
-    let newLeft = e.clientX - offsetX;
-    let newTop = e.clientY - offsetY;
-
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
-    const panelWidth = panel.offsetWidth;
-    const panelHeight = panel.offsetHeight;
-
-    newLeft = Math.max(0, Math.min(newLeft, viewportWidth - panelWidth));
-    newTop = Math.max(0, Math.min(newTop, viewportHeight - panelHeight));
-
-    panel.style.left = newLeft + 'px';
-    panel.style.top = newTop + 'px';
-  });
-
-  document.addEventListener('mouseup', () => {
-    if (!isDragging) return;
-    isDragging = false;
-    panel.classList.remove('dragging');
+  const end = (): void => {
+    if (!dragging) return;
+    dragging = false;
+    panel.classList.remove('is-dragging');
     restrictPanelToViewport(panel);
+  };
+
+  panel.addEventListener('mousedown', (event: MouseEvent) => {
+    if (!isHeader(event.target as HTMLElement)) return;
+    event.preventDefault();
+    start(event.clientX, event.clientY);
   });
 
-  (header as any).addEventListener('touchstart', (e: TouchEvent) => {
-    if ((e.target as HTMLElement).closest('button')) return;
-    isDragging = true;
-    const touch = e.touches[0];
-    const rect = panel.getBoundingClientRect();
-    offsetX = touch.clientX - rect.left;
-    offsetY = touch.clientY - rect.top;
+  panel.addEventListener(
+    'touchstart',
+    (event: TouchEvent) => {
+      if (!isHeader(event.target as HTMLElement) || event.touches.length === 0) return;
+      event.preventDefault();
+      start(event.touches[0].clientX, event.touches[0].clientY);
+    },
+    { passive: false }
+  );
 
-    panel.classList.add('dragging');
-    e.preventDefault();
-  }, { passive: false });
-
-  document.addEventListener('touchmove', (e: TouchEvent) => {
-    if (!isDragging) return;
-    const touch = e.touches[0];
-    let newLeft = touch.clientX - offsetX;
-    let newTop = touch.clientY - offsetY;
-
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
-    const panelWidth = panel.offsetWidth;
-    const panelHeight = panel.offsetHeight;
-
-    newLeft = Math.max(0, Math.min(newLeft, viewportWidth - panelWidth));
-    newTop = Math.max(0, Math.min(newTop, viewportHeight - panelHeight));
-
-    panel.style.left = newLeft + 'px';
-    panel.style.top = newTop + 'px';
-  }, { passive: false });
-
-  document.addEventListener('touchend', () => {
-    if (!isDragging) return;
-    isDragging = false;
-    panel.classList.remove('dragging');
-    restrictPanelToViewport(panel);
-  });
+  document.addEventListener('mousemove', (event: MouseEvent) => move(event.clientX, event.clientY));
+  document.addEventListener('mouseup', end);
+  document.addEventListener(
+    'touchmove',
+    (event: TouchEvent) => {
+      if (dragging && event.touches.length > 0) move(event.touches[0].clientX, event.touches[0].clientY);
+    },
+    { passive: true }
+  );
+  document.addEventListener('touchend', end);
 }
 
+/** 限制面板在可视区域内 */
 export function restrictPanelToViewport(panel: HTMLElement): void {
   if (!panel) return;
 
-  const viewportWidth = window.innerWidth;
-  const viewportHeight = window.innerHeight;
   const rect = panel.getBoundingClientRect();
-  const panelWidth = rect.width;
-  const panelHeight = rect.height;
-
   let left = rect.left;
   let top = rect.top;
 
   if (left < 0) {
     left = 0;
-  } else if (left + panelWidth > viewportWidth) {
-    left = viewportWidth - panelWidth;
+  } else if (left + rect.width > window.innerWidth) {
+    left = window.innerWidth - rect.width;
   }
 
   if (top < 0) {
     top = 0;
-  } else if (top + panelHeight > viewportHeight) {
-    top = viewportHeight - panelHeight;
+  } else if (top + rect.height > window.innerHeight) {
+    top = window.innerHeight - rect.height;
   }
 
-  panel.style.left = left + 'px';
-  panel.style.top = top + 'px';
+  panel.style.right = 'auto';
+  panel.style.left = `${left}px`;
+  panel.style.top = `${top}px`;
 }

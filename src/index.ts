@@ -1,4 +1,4 @@
-// src/index.ts v2.1.0
+// src/index.ts v2.3.0
 // 库入口：聚合导出，供构建工具打包为可复用模块时使用。
 // 注意：浏览器用户脚本实际入口为 src/main.ts（已含初始化逻辑），
 // 本文件仅做 re-export，不在此处执行任何初始化或全局对象赋值，避免与 main.ts 冲突。
@@ -21,4 +21,8 @@ export * from './utils/styleGenerator';
 export * from './utils/performance';
 export * from './utils/pageObserver';
 export * from './ui';
+export * from './visibility/types';
+export * from './visibility/pages';
+export * from './visibility/catalog';
+export { default as visibilityEngine } from './visibility/engine';
 export * from './types';

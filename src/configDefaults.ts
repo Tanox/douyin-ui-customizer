@@ -1,4 +1,4 @@
-// src/configDefaults.ts v2.1.0
+// src/configDefaults.ts v2.3.0
 // 配置相关的常量与默认配置对象（从 config.ts 拆分以保持主文件精简）。
 
 import { version as APP_VERSION } from './version';
@@ -43,6 +43,13 @@ export const DEFAULT_CONFIG: Config = {
   customStylesEnabled: false,
   customScripts: '',
   customScriptsEnabled: false,
+
+  // 全站元素显隐规则（内置规则开关覆盖 + 自定义规则）
+  visibility: {
+    builtin: {},
+    custom: [],
+    legacyMigrated: false
+  },
 
   videoUI: {
     showLikeButton: true,

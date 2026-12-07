@@ -1,4 +1,4 @@
-// src/main.ts v2.1.0
+// src/main.ts v2.3.0
 // 应用主入口：初始化配置、UI、事件与页面监听（单例初始化，避免重复执行）
 
 import { getConfig, saveConfig, setConfig, type Config } from './config';
@@ -7,13 +7,13 @@ import { observePageChanges, stopObserving } from './utils/pageObserver';
 import { initI18n, setLocale } from './i18n';
 import logger from './utils/logger';
 import { version } from './version';
+import visibilityEngine from './visibility/engine';
 
 const APP_VERSION = version;
 
 let initialized = false;
 
 function applySettings(auto: boolean): void {
-  const uiManager = UIManager.getInstance();
   const config: Config = getConfig();
 
   if (auto && !config.autoApply) {
@@ -22,15 +22,8 @@ function applySettings(auto: boolean): void {
   }
 
   logger.info(`应用设置 (auto=${auto})`);
-  uiManager.applyVideoCustomizations();
-  uiManager.applyLiveCustomizations();
-
-  if (config.customStylesEnabled && config.customStyles) {
-    uiManager.applyCustomStyles(config.customStyles);
-  }
-  if (config.customScriptsEnabled && config.customScripts) {
-    uiManager.applyCustomScripts(config.customScripts);
-  }
+  // 统一走 UIManager 的应用管线，避免此处与 applyAllCustomizations 各维护一份顺序
+  UIManager.getInstance().applyAllCustomizations();
 }
 
 function onConfigChange(): void {
@@ -79,6 +72,19 @@ const globalApi = {
   applySettings,
   stopObserving,
   initialized: () => initialized,
+  visibility: {
+    snapshot: () => visibilityEngine.getSnapshot(true),
+    rules: () => visibilityEngine.getRules(true),
+    setEnabled: (id: string, enabled: boolean) => visibilityEngine.setRuleEnabled(id, enabled),
+    addRule: (input: Parameters<typeof visibilityEngine.addCustomRule>[0]) =>
+      visibilityEngine.addCustomRule(input),
+    updateRule: (id: string, patch: Parameters<typeof visibilityEngine.updateCustomRule>[1]) =>
+      visibilityEngine.updateCustomRule(id, patch),
+    removeRule: (id: string) => visibilityEngine.removeCustomRule(id),
+    exportRules: () => visibilityEngine.exportRules(),
+    importRules: (json: string) => visibilityEngine.importRules(json),
+    resetRules: () => visibilityEngine.resetRules(),
+  },
 };
 
 const g = window as unknown as { douyinUICustomizer?: typeof globalApi };

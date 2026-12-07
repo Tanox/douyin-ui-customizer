@@ -1,4 +1,4 @@
-// src/controllers/elementHelpers.ts v2.1.0
+// src/controllers/elementHelpers.ts v2.3.0
 // 元素控制器相关的纯函数与类型（不依赖实例状态）。
 
 import { getElement, getElements } from '../utils/dom';

@@ -1,0 +1,88 @@
+// src/visibility/catalog/feed.ts v2.3.0
+// 首页 / 推荐流的内置元素规则（默认关闭，选择器以抖音语义属性为主）。
+
+import type { BuiltinRule } from '../types';
+
+export const FEED_RULES: BuiltinRule[] = [
+  {
+    id: 'feed.topBar',
+    label: '隐藏顶部导航栏',
+    labelEn: 'Hide top navigation',
+    group: 'feed',
+    selector: '[data-e2e="top-bar"], [data-e2e="top-header"], header[data-e2e="header"]',
+    pages: ['feed', 'following'],
+    action: 'hide',
+  },
+  {
+    id: 'feed.sidebar',
+    label: '隐藏左侧边栏',
+    labelEn: 'Hide left sidebar',
+    group: 'feed',
+    selector: '[data-e2e="sidebar"], [data-e2e="left-sidebar"], [data-e2e="side-nav"]',
+    pages: ['feed', 'following', 'liveList'],
+    action: 'hide',
+  },
+  {
+    id: 'feed.tabBar',
+    label: '隐藏频道切换条',
+    labelEn: 'Hide channel tabs',
+    group: 'feed',
+    selector: '[data-e2e="feed-tab"], [data-e2e="home-tab"], [data-e2e="channel-tab"]',
+    pages: ['feed', 'following'],
+    action: 'hide',
+  },
+  {
+    id: 'feed.recommendItem',
+    label: '隐藏推荐卡片',
+    labelEn: 'Hide feed cards',
+    group: 'feed',
+    selector: '[data-e2e="recommend-list-item-container"]',
+    pages: ['feed'],
+    action: 'hide',
+  },
+  {
+    id: 'feed.hotBoard',
+    label: '隐藏热榜 / 热搜',
+    labelEn: 'Hide hot board',
+    group: 'feed',
+    selector: '[data-e2e="hot-board"], [data-e2e="hot-search"], [data-e2e="trending-board"]',
+    pages: ['feed', 'search'],
+    action: 'hide',
+  },
+  {
+    id: 'feed.rightSidebar',
+    label: '隐藏右侧信息栏',
+    labelEn: 'Hide right info panel',
+    group: 'feed',
+    selector: '[data-e2e="right-sidebar"], [data-e2e="feed-aside"]',
+    pages: ['feed'],
+    action: 'hide',
+  },
+  {
+    id: 'feed.floatTools',
+    label: '隐藏右下角悬浮工具',
+    labelEn: 'Hide floating tools',
+    group: 'feed',
+    selector: '[data-e2e="float-tools"], [data-e2e="floating-tools"], [data-e2e="feedback-entry"]',
+    pages: ['*'],
+    action: 'hide',
+  },
+  {
+    id: 'feed.footer',
+    label: '隐藏页脚',
+    labelEn: 'Hide footer',
+    group: 'feed',
+    selector: 'footer, [data-e2e="footer"]',
+    pages: ['feed', 'user', 'video', 'liveList'],
+    action: 'hide',
+  },
+  {
+    id: 'feed.downloadApp',
+    label: '隐藏下载客户端入口',
+    labelEn: 'Hide app download entry',
+    group: 'feed',
+    selector: '[data-e2e="download-app"], [data-e2e="app-download"], [data-e2e="download-client"]',
+    pages: ['*'],
+    action: 'hide',
+  },
+];

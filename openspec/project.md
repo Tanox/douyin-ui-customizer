@@ -4,7 +4,7 @@
 
 - **项目名称**: 抖音UI定制器
 - **项目署名**: Sut
-- **项目版本**: 2.2.0
+- **项目版本**: 2.3.0
 - **基础 URL**: <https://github.com/sutchan/douyin_tool>
 
 ## 2. 技术栈
@@ -16,31 +16,42 @@
 ## 3. 目录结构
 
 - `src/`: 源代码
-  - `controllers/`: 控制器模块
-    - `elementController.js`: 元素控制
-    - `layoutController.js`: 布局管理
-  - `styles/`: 样式文件目录
-    - `dark.css`: 深色主题
-    - `default.css`: 默认主题
-    - `index.js`: 样式管理
-    - `theme.js`: 主题管理器
-  - `utils/`: 工具函数目录
-    - `autoExecutor.js`: 自动执行控制器
-    - `dom.js`: DOM操作工具
-    - `eventEmitter.js`: 事件总线
-    - `index.js`: 工具统一导出
-    - `logger.js`: 日志系统
-    - `performance.js`: 性能监控
-    - `storage.js`: 存储工具
-  - `config.js`: 配置管理
-  - `index.js`: 项目入口文件
-  - `main.js`: 主程序逻辑
-  - `ui_manager.js`: UI管理器
-- `build/`: 构建脚本源代码
-- `dist/`: 构建产物 (douyin\_ui\_customizer.user.js)
-- `docs/`: 技术文档
+  - `controllers/`: 控制器模块（元素 / 布局 / 自检）
+  - `i18n/`: 国际化
+    - `index.ts`: 语言状态与 `t()` 文本解析
+    - `types.ts`: 受支持语言与字典类型
+    - `locales/`: `zh-CN` / `en-US` 字典
+  - `styles/`: 主题与样式
+    - `dark.css` / `default.css`: 内置主题
+    - `themeManager.ts`: 主题管理器（导入导出、应用）
+  - `utils/`: 工具函数
+    - `dom/`: DOM 操作（factory / cache / events / styleOps）
+    - `storage.ts`: 命名空间存储（localStorage 降级内存）
+    - `autoExecutor/`: 自动执行器
+    - `eventEmitter.ts` / `logger.ts` / `pageObserver.ts`: 事件、日志、页面监听
+  - `visibility/`: 全站元素显隐（v2.3.0）
+    - `pages.ts`: 页面识别与 SPA 路由监听
+    - `selector.ts`: 选择器校验与元素反推
+    - `css.ts`: 规则转 CSS
+    - `engine.ts`: 显隐引擎与持久化入口
+    - `picker.ts`: 页面元素拾取器
+    - `store/`: 规则整形 / 持久化 / 解析 / 导入导出
+    - `catalog/`: 内置规则库（`site/` 按全站与业务页面拆分）
+    - `types.ts`: 显隐系统公共类型
+  - `ui_manager/`: UI 管理器
+    - `panelRenderer.ts` / `settingsSaver.ts` / `themeApplier.ts`: 面板外壳、保存、主题
+    - `panel/`: 通用 / 视频 / 直播 / 页面元素 / 高级五个标签页
+  - `ui/`: 定制宿主接口与视频 / 直播定制
+    - `types.ts`: `CustomizationHost` / `PanelHost` / `SettingsHost`
+  - `config.ts` / `configCore.ts` / `configDefaults.ts`: 配置管理
+  - `index.ts`: 库入口（聚合导出）
+  - `main.ts`: 用户脚本入口（单例初始化）
+- `VERSION`: 版本号唯一来源（SemVer，详见 `openspec/version-management.md`）
+- `scripts/`: 版本同步 / 校验 / 升级工具
+- `build/`: 构建产物 `douyin_ui_customizer.user.js`
+- `build.js`: 构建脚本（esbuild 打包 + 元数据注入）
+- `tests/`: jest / bun 单元与集成测试
 - `openspec/`: 项目规范文档
-- `test/`: 调试与测试脚本
 
 ## 4. 开发规范
 
@@ -95,8 +106,10 @@
   - `major`: 不兼容的API变更
   - `minor`: 向下兼容的功能性新增
   - `patch`: 向下兼容的问题修复
-- **版本同步**: 所有代码文件的版本号必须同步更新
-- **构建版本**: 每次构建自动升级最小版本号(patch)
+- **唯一来源**: 仓库根目录 `VERSION` 文件是唯一权威版本，其余版本信息均为派生副本；详见 [version-management.md](./version-management.md)
+- **版本同步**: 版本变更后必须执行 `node scripts/version.js sync`，禁止逐个手改派生文件
+- **一致性校验**: 提交、构建、发布前必须通过 `node scripts/version.js check`，失败即阻断
+- **构建版本**: 构建不再自行升级版本号，只读取 `VERSION` 并注入产物；升级通过 `release:patch|minor|major` 完成
 
 ## 6. 构建流程规范
 
@@ -113,9 +126,9 @@
 
 ### 6.3 构建要求
 
-- **构建产物**: 构建产物必须生成在`dist/`目录
+- **构建产物**: 构建产物生成在`build/`目录（`dist/` 为历史目录，构建脚本会清理）
 - **文件名**: 构建后的用户脚本文件名为`douyin_ui_customizer.user.js`
-- **版本信息**: 构建时自动更新`@version`标签
+- **版本信息**: 构建时从根目录 `VERSION` 读取并写入 `@version`，与来源保持一致；不一致时构建直接失败
 
 ## 7. 文档规范
 

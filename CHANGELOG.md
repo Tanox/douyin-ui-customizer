@@ -1,5 +1,33 @@
 # 抖音UI定制器版本历史
 
+## 2.3.0 (2026-12-04)
+
+- **新功能（feat）**: 抖音 Web 全站通用元素显隐引擎
+  - 新增 `src/visibility/` 模块：页面识别、规则引擎、内置规则库、选择器工具、元素拾取器与配置迁移
+  - 支持首页、视频、图文、直播、直播广场、个人主页、搜索、消息、收藏、音乐、话题、商城、创作者中心、关注页等页面
+  - 单一 `<style id="douyin-visibility-rules">` 注入按页面生成的 CSS，规则增删即时生效、可完整恢复
+  - SPA 路由变化自动重算规则，同步 `dy-page-*` class 与 `data-dy-page` 属性
+- **新功能（feat）**: 可视化规则管理
+  - 设置面板扩展为「通用 / 视频 / 直播 / 页面元素 / 高级」五个标签页
+  - 「页面元素」支持元素拾取（Alt 选父级、Esc 取消）、自定义规则增删改、按页面筛选、命中数与高亮预览
+  - 内置约 60 条常用规则，全部默认关闭，避免误伤；自定义规则支持导入导出与一键重置
+- **修复（fix）**: 配置读取改为深拷贝，修复默认配置被表单共享改写、旧配置缺字段导致迁移崩溃的问题
+- **修复（fix）**: 补齐 `themeManager` 缺失的 `serializeTheme` / `parseThemeJson` 导入
+- **兼容（compat）**: 旧版 `hideTopBar` / `hideSidebar` / `hideLiveGift` 等布尔开关首次启动自动迁移为内置规则，`legacyMigrated` 防重复迁移
+- **重构（refactor）**: 拆分剩余超 200 行模块，收敛重复逻辑，对外导出契约保持不变
+  - `i18n/index.ts`(289 行) → `i18n/types.ts` + `i18n/locales/{zh-CN,en-US}.ts`，字典逐条比对无差异
+  - `visibility/store.ts`(227 行) → `visibility/store/{normalize,persistence,resolve,transfer}.ts` + 门面 `index.ts`
+  - `visibility/catalog/site.ts`(248 行) → `catalog/site/{global,pages}.ts` + 聚合 `index.ts`
+  - `settingsSaver.basicValidateConfig` 与 `configCore.validateConfig` 合并为单一校验源（补充音量 / 控制栏透明度校验）
+  - `main.applySettings` 统一委托 `UIManager.applyAllCustomizations`，删除重复的应用管线
+  - 自定义脚本危险片段判断统一为 `isDangerousScript`，保存确认与执行前置校验共用一套规则
+  - 新增 `ui/types.ts` 宿主接口，移除 `as unknown as UIManager` 强制转换，子模块按结构类型解耦
+  - 解除 `autoTestController ↔ UIManager` 反向依赖环：自检控制器改为宿主接口注入，可独立测试
+- **修复（fix）**: `utils/storage.ts` 的 `StorageBackend` 改为 `export type`，修复非 esbuild 打包（Babel/tsc）时接口被当作值导出导致的运行时崩溃
+- **验证（test）**: `tsc --noEmit` 0 错误，45 项单元 / 集成测试全部通过，打包 60 个模块
+- **规范（chore）**: 版本号管理收敛为根目录 `VERSION` 单一来源，新增 `scripts/version.js`（sync / check / bump），构建只读取版本不再自行升级；规范见 `openspec/version-management.md`
+- **chore**: 首次自动同步修正 31 个滞留在 v2.1.0 的文件头，`package.json`、`package-lock.json`、`src/version.ts`、README、`openspec/project.md` 与构建产物统一至 v2.3.0
+
 ## 2.2.0 (2026-08-10)
 
 - **重构（refactor）**: 继续拆分超 200 行文件为单一职责子模块

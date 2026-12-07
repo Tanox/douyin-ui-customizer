@@ -1,7 +1,8 @@
-// src/utils/namespacedStorage.ts v2.1.0
+// src/utils/namespacedStorage.ts v2.3.0
 // 命名空间存储封装：为不同模块提供带前缀的隔离存储。
 
-import { StorageBackend, getStorage } from './storageBackend';
+import { getStorage } from './storageBackend';
+import type { StorageBackend } from './storageBackend';
 
 export class NamespacedStorage {
   private prefix: string;

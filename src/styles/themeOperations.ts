@@ -1,4 +1,4 @@
-// src/styles/themeOperations.ts v2.1.0
+// src/styles/themeOperations.ts v2.3.0
 // 主题操作的纯函数：CSS 生成、配置转主题对象、预览与元素应用。
 
 import type { Theme, ThemeConfig, ThemeVariables } from './themeTypes';

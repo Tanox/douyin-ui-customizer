@@ -1,4 +1,4 @@
-// src/controllers/layoutController.ts v2.1.0
+// src/controllers/layoutController.ts v2.3.0
 // 布局控制器：预定义/自定义/保存布局的应用、切换、导入导出与重置。
 // 类型与预定义布局拆分至 ./layoutDefaults，纯函数逻辑拆分至 ./layoutHelpers。
 

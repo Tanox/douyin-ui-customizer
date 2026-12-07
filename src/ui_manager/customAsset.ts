@@ -1,4 +1,4 @@
-// src/ui_manager/customAsset.ts v2.1.0
+// src/ui_manager/customAsset.ts v2.3.0
 // 自定义 CSS / 脚本的安全注入逻辑（纯函数，接收配置与事件发射器）。
 
 import logger from '../utils/logger';
@@ -28,6 +28,11 @@ export function applyCustomStyles(css: string, config: Config): void {
 // 危险脚本片段黑名单（防止 eval / XSS / 任意写入）
 const DANGEROUS_PATTERN = /eval\(|Function\(|innerHTML|document\.write|execScript/;
 
+/** 判断脚本片段是否命中危险黑名单（保存确认与执行前置校验共用同一规则） */
+export function isDangerousScript(script: string): boolean {
+  return DANGEROUS_PATTERN.test(script);
+}
+
 // 自定义脚本：仅允许受控内联或远程 <script src>，禁止危险片段
 export function applyCustomScripts(scripts: string, config: Config): void {
   if (!scripts || typeof scripts !== 'string') {
@@ -40,7 +45,7 @@ export function applyCustomScripts(scripts: string, config: Config): void {
   }
   const lines = scripts.split('\n').map(s => s.trim()).filter(Boolean);
   for (const script of lines) {
-    if (DANGEROUS_PATTERN.test(script)) {
+    if (isDangerousScript(script)) {
       logger.error('检测到危险脚本片段，已拒绝执行：', script);
       continue;
     }

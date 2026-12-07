@@ -1,39 +1,46 @@
-// tests/storage.test.ts v2.1.0
+// tests/storage.test.ts v2.3.0
+// 命名空间存储测试：JSON 读写、缺失回退、移除与命名空间隔离。
+
 import assert from 'node:assert/strict';
-import { getItem, setItem, removeItem, NamespacedStorage, clearAll } from '../src/utils/storage';
+import { NamespacedStorage } from '../src/utils/storage';
 
 describe('storage 存储', () => {
-  beforeEach(() => clearAll());
-
-  it('setItem 后 getItem 能取回', () => {
-    assert.equal(setItem('k1', { a: 1 }), true);
-    assert.deepEqual(getItem('k1'), { a: 1 });
+  it('setJSON 后 getJSON 能取回并保持类型', () => {
+    const storage = new NamespacedStorage('test_basic');
+    storage.setJSON('k1', { a: 1 });
+    assert.deepEqual(storage.getJSON('k1', null), { a: 1 });
+    storage.removeItem('k1');
   });
 
   it('缺失 key 返回默认值', () => {
-    assert.equal(getItem('nope', 'default'), 'default');
+    const storage = new NamespacedStorage('test_missing');
+    assert.equal(storage.getJSON('nope', 'default'), 'default');
+  });
+
+  it('损坏的 JSON 回退默认值', () => {
+    const storage = new NamespacedStorage('test_corrupt');
+    storage.setItem('bad', '{not-json');
+    assert.equal(storage.getJSON('bad', 'fallback'), 'fallback');
+    storage.removeItem('bad');
   });
 
   it('removeItem 移除数据', () => {
-    setItem('k2', 123);
-    assert.equal(removeItem('k2'), true);
-    assert.equal(getItem('k2'), null);
-  });
-
-  it('带过期时间的数据到期后被清除', () => {
-    setItem('k3', 'v', -1);
-    assert.equal(getItem('k3', 'expired'), 'expired');
+    const storage = new NamespacedStorage('test_remove');
+    storage.setJSON('k2', 123);
+    storage.removeItem('k2');
+    assert.equal(storage.getJSON('k2', null), null);
   });
 
   it('NamespacedStorage 命名空间隔离', () => {
     const ns1 = new NamespacedStorage('ns_a');
     const ns2 = new NamespacedStorage('ns_b');
-    ns1.setItem('x', 1);
-    ns2.setItem('x', 2);
-    assert.equal(ns1.getItem('x'), 1);
-    assert.equal(ns2.getItem('x'), 2);
-    ns1.clear();
-    assert.equal(ns1.getItem('x'), null);
-    assert.equal(ns2.getItem('x'), 2);
+    ns1.setJSON('x', { value: 1 });
+    ns2.setJSON('x', { value: 2 });
+    assert.deepEqual(ns1.getJSON('x', null), { value: 1 });
+    assert.deepEqual(ns2.getJSON('x', null), { value: 2 });
+    ns1.removeItem('x');
+    assert.equal(ns1.getJSON('x', null), null);
+    assert.deepEqual(ns2.getJSON('x', null), { value: 2 });
+    ns2.removeItem('x');
   });
 });

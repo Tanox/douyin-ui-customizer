@@ -1,4 +1,4 @@
-// src/utils/performanceMonitor.ts v2.1.0
+// src/utils/performanceMonitor.ts v2.3.0
 // 性能监控器实现：FPS / 内存 / 执行时间采集与健康检查。
 
 import logger from './logger';

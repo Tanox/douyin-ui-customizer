@@ -1,5 +1,7 @@
 const fs = require('fs');
 const path = require('path');
+const { readVersion, checkVersion } = require('./scripts/version');
+
 let esbuild = null;
 try {
   esbuild = require('esbuild');
@@ -10,42 +12,9 @@ try {
 const CONFIG = {
   buildDir: 'build',
   srcDir: 'src',
-  packageFile: 'package.json',
-  entryFile: 'src/main.ts'
+  entryFile: 'src/main.ts',
+  artifactName: 'douyin_ui_customizer.user.js'
 };
-
-function readJson(filePath) {
-  return JSON.parse(fs.readFileSync(path.resolve(filePath), 'utf-8'));
-}
-
-function writeJson(filePath, data) {
-  fs.writeFileSync(path.resolve(filePath), JSON.stringify(data, null, 2), 'utf-8');
-}
-
-function parseVersion(version) {
-  const parts = version.split('.').map(Number);
-  return { major: parts[0] || 0, minor: parts[1] || 0, patch: parts[2] || 0 };
-}
-
-function bumpVersion(version, type) {
-  const v = parseVersion(version);
-  switch (type) {
-    case 'major':
-      v.major += 1;
-      v.minor = 0;
-      v.patch = 0;
-      break;
-    case 'minor':
-      v.minor += 1;
-      v.patch = 0;
-      break;
-    case 'patch':
-    default:
-      v.patch += 1;
-      break;
-  }
-  return `${v.major}.${v.minor}.${v.patch}`;
-}
 
 function ensureDir(dir) {
   if (!fs.existsSync(dir)) {
@@ -53,19 +22,16 @@ function ensureDir(dir) {
   }
 }
 
-async function buildUserScript() {
-  try {
-    const pkg = readJson(CONFIG.packageFile);
-    const version = pkg.version;
-    console.log(`Building user script v${version}...`);
-
-    const metadata = `// ==UserScript==
-// @name         抖音Web端界面UI定制工具
-// @namespace    https://github.com/sutchan
+function userScriptMetadata(version) {
+  return `// ==UserScript==
+// @name         抖音 Web UI 定制器
+// @namespace    https://github.com/Tanox/douyin-ui-customizer
 // @version      ${version}
-// @description  自定义抖音Web端界面，隐藏不需要的UI元素，提升观看体验
-// @author       Sut (@sutchan)
+// @description  抖音网页版全站 UI 定制：可视化拾取任意页面元素并显示/隐藏，支持按页面规则、视频/直播净化、弹幕样式与深色主题
+// @author       SutChan (https://github.com/sutchan)
 // @match        https://www.douyin.com/*
+// @match        https://douyin.com/*
+// @match        https://live.douyin.com/*
 // @match        https://v.douyin.com/*
 // @grant        GM_addStyle
 // @grant        GM_registerMenuCommand
@@ -75,17 +41,31 @@ async function buildUserScript() {
 // @grant        GM_removeValueChangeListener
 // @run-at       document-end
 // @icon         https://www.douyin.com/favicon.ico
-// @updateURL
-// @downloadURL
+// @updateURL    https://raw.githubusercontent.com/Tanox/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js
+// @downloadURL  https://raw.githubusercontent.com/Tanox/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js
 // ==/UserScript==
 
 `;
+}
 
+async function buildUserScript() {
+  try {
+    const version = readVersion();
+
+    // 构建前置门禁：版本载体必须一致（产物本身稍后重新生成，暂不参与比对）
+    const gate = checkVersion({ skipArtifact: true });
+    if (gate.issues.length > 0) {
+      console.error(`版本一致性校验失败（来源 v${version}）：`);
+      gate.issues.forEach(issue => console.error(`  - ${issue}`));
+      console.error('请先执行 node scripts/version.js sync');
+      process.exit(1);
+    }
+
+    console.log(`Building user script v${version}...`);
     ensureDir(path.resolve(CONFIG.buildDir));
-    const outputFile = path.join(CONFIG.buildDir, 'douyin_ui_customizer.user.js');
+    const outputFile = path.join(CONFIG.buildDir, CONFIG.artifactName);
 
     if (esbuild) {
-      // 使用 esbuild 打包 TypeScript 代码
       const result = await esbuild.build({
         entryPoints: [CONFIG.entryFile],
         bundle: true,
@@ -97,7 +77,7 @@ async function buildUserScript() {
         minifyIdentifiers: false,
         minifySyntax: false,
         minifyWhitespace: false,
-        banner: { js: metadata },
+        banner: { js: userScriptMetadata(version) },
         logLevel: 'warning'
       });
       fs.writeFileSync(outputFile, result.outputFiles[0].text, 'utf-8');
@@ -107,13 +87,13 @@ async function buildUserScript() {
       // esbuild 缺失时回退到 tsc 编译（仅作构建产物验证，不入 header）
       console.log('esbuild 未安装，回退使用 tsc 编译验证...');
       const { execSync } = require('child_process');
-      execSync('npx tsc --outDir build/tsc-out --module esnext --target es2020 --moduleResolution bundler --allowImportingTsExtensions false --declaration false', { stdio: 'pipe' });
+      execSync('npx tsc --outDir build/tsc-out --module esnext --target es2020 --moduleResolution node --skipLibCheck', { stdio: 'pipe' });
       const compiled = path.join('build', 'tsc-out', 'main.js');
       if (!fs.existsSync(compiled)) {
         throw new Error('tsc 编译产物缺失: ' + compiled);
       }
       const code = fs.readFileSync(compiled, 'utf-8');
-      fs.writeFileSync(outputFile, metadata + code, 'utf-8');
+      fs.writeFileSync(outputFile, userScriptMetadata(version) + code, 'utf-8');
       console.log(`Build completed (tsc fallback): ${outputFile}`);
     }
   } catch (error) {
@@ -138,27 +118,9 @@ function cleanupOldDist() {
 }
 
 async function main() {
-  const args = process.argv.slice(2);
-  const bumpType = args[0] || 'patch';
-  const increment = args.includes('--increment');
-
-  if (['patch', 'minor', 'major'].indexOf(bumpType) === -1) {
-    console.error(`Invalid bump type: ${bumpType}. Use: patch, minor, or major`);
-    process.exit(1);
+  if (process.argv.slice(2).length > 0) {
+    console.log('提示：构建不再修改版本号，升级请执行 node scripts/version.js bump <patch|minor|major>');
   }
-
-  const pkg = readJson(CONFIG.packageFile);
-  const oldVersion = pkg.version;
-  const newVersion = bumpVersion(oldVersion, bumpType);
-
-  if (increment) {
-    pkg.version = newVersion;
-    writeJson(CONFIG.packageFile, pkg);
-    console.log(`Version bumped: ${oldVersion} -> ${newVersion}`);
-  } else {
-    console.log(`Version: ${newVersion}`);
-  }
-
   await buildUserScript();
   cleanupOldDist();
 }

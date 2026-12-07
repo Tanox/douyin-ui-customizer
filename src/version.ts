@@ -1,4 +1,4 @@
-// src/version.ts v2.2.0
-// 集中管理应用版本号，所有模块从此处导入，避免版本散落各处
+// src/version.ts v2.3.0
+// 版本号唯一来源为仓库根目录 VERSION；本文件由 scripts/version.js 自动生成，请勿手动修改。
 
-export const version = '2.2.0';
+export const version = '2.3.0';

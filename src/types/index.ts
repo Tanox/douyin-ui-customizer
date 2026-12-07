@@ -66,6 +66,8 @@ export interface AppConfig {
   version: string;
   theme: 'light' | 'dark';
   language: string;
+  // 全站元素显隐规则（v2.3.0 起为权威来源）
+  visibility?: import('../visibility/types').VisibilitySettings;
   // 短视频页面定制选项
   hideTopBar?: boolean;
   hideSidebar?: boolean;

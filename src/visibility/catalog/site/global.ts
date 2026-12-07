@@ -1,0 +1,88 @@
+// src/visibility/catalog/site/global.ts v2.3.0
+// 全站公共区域规则：顶部导航、搜索框、头像、登录弹窗、广告等。
+
+import type { BuiltinRule } from '../../types';
+
+export const SITE_GLOBAL_RULES: BuiltinRule[] = [
+  {
+    id: 'site.topNav',
+    label: '隐藏全站顶部导航',
+    labelEn: 'Hide global top nav',
+    group: 'site',
+    selector: '[data-e2e="top-nav"], [data-e2e="site-nav"], [data-e2e="global-header"]',
+    pages: ['*'],
+    action: 'hide',
+  },
+  {
+    id: 'site.searchBar',
+    label: '隐藏全站搜索框',
+    labelEn: 'Hide global search bar',
+    group: 'site',
+    selector: '[data-e2e="search-bar"], [data-e2e="searchbar"], [data-e2e="searchbar-input"]',
+    pages: ['*'],
+    action: 'hide',
+  },
+  {
+    id: 'site.avatar',
+    label: '隐藏全站用户头像',
+    labelEn: 'Hide all avatars',
+    group: 'site',
+    selector: '[data-e2e="user-avatar"], [data-e2e="avatar"]',
+    pages: ['*'],
+    action: 'hide',
+  },
+  {
+    id: 'site.loginModal',
+    label: '隐藏登录弹窗 / 遮罩',
+    labelEn: 'Hide login modal',
+    group: 'site',
+    selector: '[data-e2e="login-modal"], [data-e2e="login-mask"], [data-e2e="login-panel"]',
+    pages: ['*'],
+    action: 'hide',
+  },
+  {
+    id: 'site.qrcode',
+    label: '隐藏扫码登录二维码',
+    labelEn: 'Hide login QR code',
+    group: 'site',
+    selector: '[data-e2e="qrcode-login"], [data-e2e="login-qrcode"], [data-e2e="qrcode"]',
+    pages: ['*'],
+    action: 'hide',
+  },
+  {
+    id: 'site.ad',
+    label: '隐藏广告 / 推广位',
+    labelEn: 'Hide ads and promos',
+    group: 'site',
+    selector: '[data-e2e="ad-banner"], [data-e2e="ad-card"], [data-e2e="promotion-banner"]',
+    pages: ['*'],
+    action: 'hide',
+  },
+  {
+    id: 'site.backTop',
+    label: '隐藏返回顶部按钮',
+    labelEn: 'Hide back-to-top',
+    group: 'site',
+    selector: '[data-e2e="back-to-top"], [data-e2e="scroll-top"]',
+    pages: ['*'],
+    action: 'hide',
+  },
+  {
+    id: 'site.cookieBanner',
+    label: '隐藏 Cookie 提示条',
+    labelEn: 'Hide cookie banner',
+    group: 'site',
+    selector: '[data-e2e="cookie-banner"], [data-e2e="cookie-consent"]',
+    pages: ['*'],
+    action: 'hide',
+  },
+  {
+    id: 'site.imEntry',
+    label: '隐藏消息入口',
+    labelEn: 'Hide message entry',
+    group: 'site',
+    selector: '[data-e2e="message-entry"], [data-e2e="im-entry"]',
+    pages: ['*'],
+    action: 'hide',
+  },
+];

@@ -1,4 +1,4 @@
-// src/ui_manager.ts v2.1.0
+// src/ui_manager.ts v2.3.0
 // UI 管理器：单例。负责初始化、构建设置面板、应用视频/直播定制、自定义样式与脚本。
 // 面板渲染拆分至 ./ui_manager/panelRenderer，主题/表单逻辑拆分至 themeApplier/settingsSaver。
 // 具体页面元素查找与显隐逻辑委托给 ./ui/customizations/*。
@@ -16,17 +16,14 @@ import { makePanelDraggable } from './ui/core/panelDrag';
 import { injectCustomizerStyles } from './ui_manager/injectStyles';
 import { applyCustomStyles, applyCustomScripts } from './ui_manager/customAsset';
 import AutoTestController from './controllers/autoTestController';
+import visibilityEngine from './visibility/engine';
+import type { VisibilitySnapshot } from './visibility/types';
 import { t } from './i18n';
 
 class UIManagerImpl {
-  private _config: Config;
   private settingsPanel: HTMLElement | null = null;
   private toggleButton: HTMLElement | null = null;
   private isInitialized = false;
-
-  constructor(config?: Config) {
-    this._config = config ?? getConfig();
-  }
 
   public static getInstance(): UIManagerImpl {
     const g = window as unknown as { __douyinUIManager?: UIManagerImpl };
@@ -36,13 +33,13 @@ class UIManagerImpl {
     return g.__douyinUIManager;
   }
 
-  // 供 customizations 模块访问配置
+  // 供 customizations 模块访问配置（始终读取最新配置，避免面板保存后拿到过期快照）
   public get config(): Config {
-    return this._config;
+    return getConfig();
   }
 
   public getConfig(): Config {
-    return this._config;
+    return getConfig();
   }
 
   public getSettingsPanel(): HTMLElement | null {
@@ -57,6 +54,7 @@ class UIManagerImpl {
     this.isInitialized = true;
     this.injectStyles();
     this.showToggleButton();
+    visibilityEngine.start();
     logger.info('UIManager 初始化完成');
   }
 
@@ -69,7 +67,9 @@ class UIManagerImpl {
     const button = document.createElement('button');
     button.id = 'douyin-customizer-toggle';
     button.className = 'dy-toggle-btn';
-    button.textContent = t('app.name');
+    button.setAttribute('data-dy-ignore', '');
+    button.title = t('app.name');
+    button.textContent = t('app.shortName');
     button.addEventListener('click', () => this.showSettingsPanel());
     document.body.appendChild(button);
     this.toggleButton = button;
@@ -82,13 +82,14 @@ class UIManagerImpl {
         panel = document.createElement('div');
         panel.id = 'douyin-settings-panel';
         panel.className = 'dy-settings-panel';
+        panel.setAttribute('data-dy-ignore', '');
         panel.style.display = 'none';
         document.body.appendChild(panel);
         this.settingsPanel = panel;
-        renderSettingsPanel(panel, this as unknown as UIManager);
+        renderSettingsPanel(panel, this);
         makePanelDraggable(panel);
       }
-      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+      panel.style.display = panel.style.display === 'none' ? 'flex' : 'none';
       eventEmitter.emit('ui.panel.toggled', panel.style.display !== 'none');
     } catch (error) {
       logger.error('显示设置面板失败:', error);
@@ -120,7 +121,7 @@ class UIManagerImpl {
   }
 
   public customizeControlBar(config: Config['videoUI']['controlBar']): void {
-    customizeControlBar(this as unknown as UIManager, config);
+    customizeControlBar(config);
   }
 
   public customizeDanmaku(config: Config['liveUI']['danmaku']): void {
@@ -134,8 +135,8 @@ class UIManagerImpl {
 
   public applyVideoCustomizations(): void {
     try {
-      applyVideo(this as unknown as UIManager);
-      if (this.config.darkMode) applyTheme(this as unknown as UIManager, 'dark');
+      applyVideo(this);
+      if (this.config.darkMode) applyTheme(this, 'dark');
       eventEmitter.emit('ui.video.applied', this.config.videoUI);
     } catch (error) {
       logger.error('应用视频定制失败:', error);
@@ -144,7 +145,7 @@ class UIManagerImpl {
 
   public applyLiveCustomizations(): void {
     try {
-      applyLive(this as unknown as UIManager);
+      applyLive(this);
       eventEmitter.emit('ui.live.applied', this.config.liveUI);
     } catch (error) {
       logger.error('应用直播定制失败:', error);
@@ -154,12 +155,18 @@ class UIManagerImpl {
   public applyAllCustomizations(): void {
     this.applyVideoCustomizations();
     this.applyLiveCustomizations();
+    visibilityEngine.refresh(true);
     if (this.config.customStylesEnabled && this.config.customStyles) {
       this.applyCustomStyles(this.config.customStyles);
     }
     if (this.config.customScriptsEnabled && this.config.customScripts) {
       this.applyCustomScripts(this.config.customScripts);
     }
+  }
+
+  /** 当前页面的显隐快照（规则、命中数、生效条数） */
+  public getVisibilitySnapshot(force = false): VisibilitySnapshot {
+    return visibilityEngine.getSnapshot(force);
   }
 
   // 自定义 CSS / 脚本：委托 customAsset 模块（安全注入）
@@ -172,12 +179,12 @@ class UIManagerImpl {
   }
 
   public persistConfig(): void {
-    setConfig(this.config);
+    setConfig(getConfig());
   }
 
   // 运行一次自动化测试（自检 UI 自定义项是否正常应用）
   public async runAutoTest(): Promise<{ success: boolean; steps: string[] }> {
-    const controller = new AutoTestController();
+    const controller = new AutoTestController(this);
     return controller.runAutoTest();
   }
 }
