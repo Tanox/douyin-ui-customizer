@@ -11,6 +11,7 @@ import { existsSync } from 'node:fs';
 
 const OWNER = process.env.GITHUB_OWNER || 'Tanox';
 const REPO = process.env.GITHUB_REPO || 'douyin-ui-customizer';
+const GH_TOKEN = process.env.GITHUB_TOKEN || '';
 const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
 const PAGE = `https://github.com/${OWNER}/${REPO}`;
 const EXPECTED_TOPICS = [
@@ -55,9 +56,9 @@ const fail = (name, detail) => add('FAIL', name, detail);
 const warn = (name, detail) => add('WARN', name, detail);
 
 async function getJson(url, accept = 'application/vnd.github+json') {
-  const res = await fetch(url, {
-    headers: { 'User-Agent': 'douyin-ui-customizer-seo-audit', Accept: accept },
-  });
+  const headers = { 'User-Agent': 'douyin-ui-customizer-seo-audit', Accept: accept };
+  if (GH_TOKEN) headers.Authorization = `Bearer ${GH_TOKEN}`;
+  const res = await fetch(url, { headers });
   if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
   return res.json();
 }

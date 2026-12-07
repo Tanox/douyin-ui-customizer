@@ -277,7 +277,7 @@ site:github.com/Tanox/douyin-ui-customizer
 | 日期 | 变更 |
 | --- | --- |
 | 2026-12-07 | 建立基线；重写 README；新增社区健康文件、`llms.txt`、`CITATION.cff`、社交预览图、SEO 审计脚本；准备仓库改名、Topics、Wiki、Release |
-| 2026-12-08 | 完成仓库改名、20 个 Topics、Homepage、社交预览上传、Wiki（5 页 + 侧边栏/页脚）、v2.3.0 Release（含 `.user.js` 附件）；main 推送至 `7f8f9d1` |
+| 2026-12-08 | 完成仓库改名、20 个 Topics、Homepage、社交预览上传、Wiki（5 页 + 侧边栏/页脚）、v2.3.0 Release（含 `.user.js` 附件）；main 推送至 `493501f` |
 
 ## 9. 改造后验收结果（2026-12-08）
 
@@ -314,10 +314,10 @@ site:github.com/Tanox/douyin-ui-customizer
 node scripts/version.js check   → 版本一致性通过（v2.3.0）
 node build.js                   → 构建成功，@version 2.3.0
 bun test（jsdom 预加载）         → 7 个套件 / 47 用例全部通过
-node scripts/seo-audit.mjs      → 本地与 README 检查 34 项 PASS
+GITHUB_TOKEN=... node scripts/seo-audit.mjs → 45 项 PASS / 0 WARN / 0 FAIL
 ```
 
-> 说明：`seo-audit.mjs` 调用的 GitHub 公共 API 在未认证时受 60 次/小时限制。本次最后复核触发 403 rate limit，属预期限流，不是仓库配置失败；可用 `GITHUB_TOKEN` 环境变量提高配额后复跑。仓库名、Description、Topics、Wiki、Homepage、Release 与社交预览均已通过 API 与页面二次确认。
+> 说明：`seo-audit.mjs` 会读取可选的 `GITHUB_TOKEN` 环境变量，认证后不受 GitHub 公共 API 60 次/小时限制；未设置令牌时仍可运行，但可能因限流返回 403。社交预览已通过 `og:image` 返回 `repository-images.githubusercontent.com` 自定义图二次确认。
 
 ### 9.4 仍待观察
 
