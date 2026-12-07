@@ -277,3 +277,51 @@ site:github.com/Tanox/douyin-ui-customizer
 | 日期 | 变更 |
 | --- | --- |
 | 2026-12-07 | 建立基线；重写 README；新增社区健康文件、`llms.txt`、`CITATION.cff`、社交预览图、SEO 审计脚本；准备仓库改名、Topics、Wiki、Release |
+| 2026-12-08 | 完成仓库改名、20 个 Topics、Homepage、社交预览上传、Wiki（5 页 + 侧边栏/页脚）、v2.3.0 Release（含 `.user.js` 附件）；main 推送至 `7f8f9d1` |
+
+## 9. 改造后验收结果（2026-12-08）
+
+### 9.1 仓库端实测
+
+| 项目 | 验收值 | 状态 |
+| --- | --- | --- |
+| 仓库名 | `Tanox/douyin-ui-customizer` | 通过（旧链接 301） |
+| Description | 83 字符，含“全站 / 拾取 / 显示隐藏 / 按页面 / 视频直播 / 弹幕 / 主题” | 通过 |
+| Topics | 20 个（含 `douyin-web`、`ui-customizer`、`element-picker`、`typescript`、`spa`、`vite`、`esbuild`、`privacy`、`open-source`） | 通过 |
+| Homepage | `https://raw.githubusercontent.com/Tanox/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js` | 通过 |
+| Wiki | `has_wiki=true`；Home / Installation / User-Guide / FAQ / Architecture 全部可访问，另有 `_Sidebar`、`_Footer` | 通过 |
+| 社交预览 | GitHub 已返回 `repository-images.githubusercontent.com/...` 自定义图，1280×640 | 通过 |
+| Release | `v2.3.0`，说明 1,671 字符，附件 `douyin_ui_customizer.user.js`（167,947 字节） | 通过 |
+| 许可证 | GitHub 识别 AGPL-3.0，README / `package.json` / `LICENSE` 一致 | 通过 |
+| 安装链接 | Raw 返回 200，文件头 `@version 2.3.0` | 通过 |
+
+### 9.2 内容与结构实测
+
+| 指标 | 改造前 | 改造后 |
+| --- | --- | --- |
+| README 字符 | 3,860 | 8,347（+116%） |
+| README 行数 | 115 | 283 |
+| README H2 / H3 | 10 / 9 | 14 / 16 |
+| FAQ 组 | 3 | 8 |
+| README 外链 | 16 | 30 |
+| 社区健康文件 | 0 | 3 |
+| 结构化文件 | 0 | `llms.txt`、`CITATION.cff`、`docs/seo-geo.md`、`scripts/seo-audit.mjs` |
+| 构建产物 | `@version 2.1.0`，`dist/` 链接 404 | `@version 2.3.0`，167,947 字节，SHA-256 `6361FF93…F47D7C` |
+
+### 9.3 本地质量门禁
+
+```text
+node scripts/version.js check   → 版本一致性通过（v2.3.0）
+node build.js                   → 构建成功，@version 2.3.0
+bun test（jsdom 预加载）         → 7 个套件 / 47 用例全部通过
+node scripts/seo-audit.mjs      → 本地与 README 检查 34 项 PASS
+```
+
+> 说明：`seo-audit.mjs` 调用的 GitHub 公共 API 在未认证时受 60 次/小时限制。本次最后复核触发 403 rate limit，属预期限流，不是仓库配置失败；可用 `GITHUB_TOKEN` 环境变量提高配额后复跑。仓库名、Description、Topics、Wiki、Homepage、Release 与社交预览均已通过 API 与页面二次确认。
+
+### 9.4 仍待观察
+
+- **语言统计**：GitHub 需重新索引后才会应用 `.gitattributes` 中的 `linguist-generated` / `linguist-vendored`；当前页面仍显示 JavaScript 占比较高，索引完成后应以 TypeScript 为主。
+- **搜索引擎收录**：按第 6 节 7 / 30 天节奏记录 `site:github.com/Tanox/douyin-ui-customizer` 与品牌词收录。
+- **社交平台缓存**：如分享卡片仍显示旧图，用各平台调试器重新抓取。
+
