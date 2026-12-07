@@ -27,6 +27,9 @@
 - **验证（test）**: `tsc --noEmit` 0 错误，45 项单元 / 集成测试全部通过，打包 60 个模块
 - **规范（chore）**: 版本号管理收敛为根目录 `VERSION` 单一来源，新增 `scripts/version.js`（sync / check / bump），构建只读取版本不再自行升级；规范见 `openspec/version-management.md`
 - **chore**: 首次自动同步修正 31 个滞留在 v2.1.0 的文件头，`package.json`、`package-lock.json`、`src/version.ts`、README、`openspec/project.md` 与构建产物统一至 v2.3.0
+- **文档（docs）**: 重写 README，补齐项目简介、核心功能、适用页面、安装、使用、示例、FAQ、权限隐私、开发构建与引用信息
+- **SEO/GEO（docs）**: 新增 `CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md`、`CITATION.cff`、`llms.txt`、`docs/seo-geo.md`、`docs/release-notes-v2.3.0.md` 与 SEO 自检脚本
+- **SEO/GEO（docs）**: 仓库更名为 `douyin-web-ui-customizer`，Description / Topics / Homepage / Wiki 与社交预览同步，修正 README 中错误的 `SutChan` 链接、`dist/` 安装路径与 MIT 许可证声明
 
 ## 2.2.0 (2026-08-10)
 

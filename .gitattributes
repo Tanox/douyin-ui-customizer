@@ -28,6 +28,12 @@
 *.tgz binary
 *.pdf binary
 
+# 版本号唯一来源
+VERSION text eol=lf encoding=utf-8
+
+# 构建产物：保留在仓库中供一键安装，但不计入 GitHub 语言统计（避免被识别为 JavaScript）
+build/*.user.js linguist-generated=true -diff
+
 # 自动检测其他文本文件并规范化
 * text=auto
 

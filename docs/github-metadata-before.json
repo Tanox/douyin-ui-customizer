@@ -1,0 +1,27 @@
+﻿{
+    "name":  "Douyin_tool",
+    "full_name":  "Tanox/Douyin_tool",
+    "description":  "基于油猴脚本的抖音Web端界面UI定制工具，可以帮助用户自定义抖音短视频和直播间的界面元素，实现界面净化、功能增强等效果，提供更舒适的观看体验。",
+    "homepage":  "",
+    "topics":  [
+                   "browser-extension",
+                   "customization",
+                   "douyin",
+                   "greasemonkey",
+                   "javascript",
+                   "live-streaming",
+                   "tampermonkey",
+                   "ui",
+                   "userscript",
+                   "video",
+                   "web"
+               ],
+    "has_wiki":  false,
+    "license":  "AGPL-3.0",
+    "stargazers":  4,
+    "forks":  0,
+    "open_issues":  1,
+    "default_branch":  "main",
+    "pushed_at":  "2026-08-10T14:38:41Z",
+    "created_at":  "2025-10-16T01:13:04Z"
+}

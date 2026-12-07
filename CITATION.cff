@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software in research, teaching, or a product, please cite it using the metadata below."
+title: "Douyin Web UI Customizer"
+abstract: "An open-source Tampermonkey userscript for customizing the Douyin web interface. It provides a visual element picker to hide or show arbitrary UI elements across Douyin pages, with page-scoped rules, built-in rule catalog, live/video cleanup, danmaku styling, themes, and local configuration import/export."
+type: software
+authors:
+  - name: "SutChan"
+repository-code: "https://github.com/Tanox/douyin-ui-customizer"
+url: "https://github.com/Tanox/douyin-ui-customizer"
+license: "AGPL-3.0"
+version: "2.3.0"
+date-released: "2026-12-07"
+keywords:
+  - douyin
+  - douyin-web
+  - tampermonkey
+  - userscript
+  - ui-customizer
+  - element-picker
+  - content-filtering
+  - live-streaming
+  - typescript
+  - browser-extension

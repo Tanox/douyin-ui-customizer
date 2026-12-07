@@ -4,9 +4,8 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# 构建输出
+# 构建输出：build/ 下的单文件产物随仓库发布，供 README 一键安装
 # dist/
-build/
 
 # 操作系统文件
 .DS_Store
@@ -34,10 +33,10 @@ coverage/
 *.tmp
 *.temp
 .cache/
-/docs
 vite.config.js
 fix_advanced.js
 *.txt
+!llms.txt
 
 # 工具内部目录（工作记忆等，非项目源码）
 .codebuddy/
