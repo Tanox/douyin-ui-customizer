@@ -3,4 +3,4 @@
 - [使用指南](User-Guide)
 - [常见问题](FAQ)
 - [架构说明](Architecture)
-- [仓库](https://github.com/Tanox/douyin-ui-customizer)
+- [仓库](https://github.com/sutchan/douyin-ui-customizer)

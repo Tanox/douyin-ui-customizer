@@ -18,7 +18,7 @@
 - Chrome / Edge / Firefox + Tampermonkey（用于手工验证）
 
 ```bash
-git clone https://github.com/Tanox/douyin-ui-customizer.git
+git clone https://github.com/sutchan/douyin-ui-customizer.git
 cd douyin-ui-customizer
 npm install
 npm run build
@@ -87,5 +87,5 @@ npx tsc --noEmit
 
 ## 联系方式
 
-- 功能与缺陷：<https://github.com/Tanox/douyin-ui-customizer/issues>
+- 功能与缺陷：<https://github.com/sutchan/douyin-ui-customizer/issues>
 - 安全问题：请使用 GitHub Security Advisories 私下报告，见 [SECURITY.md](./SECURITY.md)。

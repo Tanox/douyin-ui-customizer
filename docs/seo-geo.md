@@ -1,6 +1,6 @@
 # 抖音 Web UI 定制器 · GitHub SEO / GEO 优化方案与效果评估
 
-> 本文记录 `Tanox/Douyin_tool` → `Tanox/douyin-ui-customizer` 的仓库页面 SEO（搜索引擎优化）与 GEO（生成式引擎优化）改造：改造前的基线、实施内容、可复核的前后对比，以及 7 / 30 / 90 天的效果评估方法。
+> 本文记录 `sutchan/Douyin_tool` → `sutchan/douyin-ui-customizer` 的仓库页面 SEO（搜索引擎优化）与 GEO（生成式引擎优化）改造：改造前的基线、实施内容、可复核的前后对比，以及 7 / 30 / 90 天的效果评估方法。
 
 ## 1. 目标与边界
 
@@ -25,7 +25,7 @@
 | Description | “基于油猴脚本的抖音Web端界面UI定制工具……” | 缺少“全站 / 任意元素 / 可视化拾取 / 按页面”差异点 |
 | Topics | 11 个：`browser-extension`、`customization`、`douyin`、`greasemonkey`、`javascript`、`live-streaming`、`tampermonkey`、`ui`、`userscript`、`video`、`web` | 缺少 `douyin-web`、`ui-customizer`、`element-picker`、`spa`、`typescript`、`css` 等 |
 | README | 3,860 字符、115 行、10 个 H2、3 组 FAQ，版本写 2.1.0 | 结构偏薄；安装链接指向 `dist/`（实际产物在 `build/`）；许可证写 MIT，与实际 AGPL-3.0 冲突 |
-| 仓库链接 | 徽章、Raw 安装、Issues、作者均指向 `SutChan/douyin_tool` | 与实际仓库 `Tanox/Douyin_tool` 不一致，产生死链与错误实体 |
+| 仓库链接 | 徽章、Raw 安装、Issues、作者均指向 `SutChan/douyin_tool` | 与实际仓库 `sutchan/Douyin_tool` 不一致，产生死链与错误实体 |
 | 许可证 | `LICENSE` 为 AGPL-3.0 全文，GitHub 识别为 AGPL-3.0 | README 写 MIT，用户与 AI 都会读到冲突信息 |
 | 社区健康文件 | 无 `CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、标准 `SECURITY.md` | 缺少贡献入口、行为规范与漏洞报告路径 |
 | Wiki | `has_wiki: false` | Wiki 未启用，长尾说明内容无处承载 |
@@ -93,7 +93,7 @@ README 已按“定义 → 能力 → 适用页面 → 安装 → 使用 → 示
 
 - 首段同时给出中文名、英文名、运行环境、核心差异点；
 - 增加「项目速览（供搜索引擎与 AI 引擎引用）」事实表；
-- 所有徽章、Raw 安装、Issues、作者链接统一到 `Tanox/douyin-ui-customizer`；
+- 所有徽章、Raw 安装、Issues、作者链接统一到 `sutchan/douyin-ui-customizer`；
 - 安装路径从错误的 `dist/` 改为实际 `build/`；
 - 许可证从错误的 MIT 改为 AGPL-3.0；
 - FAQ 使用问句式 `###` 小标题，便于富摘要与 AI 抽取；
@@ -178,7 +178,7 @@ node scripts/seo-audit.mjs
 人工检查：
 
 - 打开仓库首页，确认 About 右侧 Description、Website、Topics 正常显示；
-- 打开 <https://github.com/Tanox/douyin-ui-customizer>，确认页面标题为 `Tanox/douyin-ui-customizer: …`；
+- 打开 <https://github.com/sutchan/douyin-ui-customizer>，确认页面标题为 `sutchan/douyin-ui-customizer: …`；
 - 用 [OpenGraph 预览调试器](https://developers.facebook.com/tools/debug/) 或社交平台分享测试，确认卡片标题、描述、图片正确；
 - 打开 Releases，确认 `v2.3.0` 说明完整、安装链接可下载；
 - 打开 Wiki，确认 5 个页面可访问且侧边栏顺序正确。
@@ -209,7 +209,7 @@ topic:ui-customizer
 Google / Bing：
 
 ```text
-site:github.com/Tanox/douyin-ui-customizer
+site:github.com/sutchan/douyin-ui-customizer
 "抖音 Web UI 定制器"
 "Douyin Web UI Customizer"
 ```
@@ -285,10 +285,10 @@ site:github.com/Tanox/douyin-ui-customizer
 
 | 项目 | 验收值 | 状态 |
 | --- | --- | --- |
-| 仓库名 | `Tanox/douyin-ui-customizer` | 通过（旧链接 301） |
+| 仓库名 | `sutchan/douyin-ui-customizer` | 通过（旧链接 301） |
 | Description | 83 字符，含“全站 / 拾取 / 显示隐藏 / 按页面 / 视频直播 / 弹幕 / 主题” | 通过 |
 | Topics | 20 个（含 `douyin-web`、`ui-customizer`、`element-picker`、`typescript`、`spa`、`vite`、`esbuild`、`privacy`、`open-source`） | 通过 |
-| Homepage | `https://raw.githubusercontent.com/Tanox/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js` | 通过 |
+| Homepage | `https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js` | 通过 |
 | Wiki | `has_wiki=true`；Home / Installation / User-Guide / FAQ / Architecture 全部可访问，另有 `_Sidebar`、`_Footer` | 通过 |
 | 社交预览 | GitHub 已返回 `repository-images.githubusercontent.com/...` 自定义图，1280×640 | 通过 |
 | Release | `v2.3.0`，说明 1,671 字符，附件 `douyin_ui_customizer.user.js`（167,947 字节） | 通过 |
@@ -322,6 +322,6 @@ GITHUB_TOKEN=... node scripts/seo-audit.mjs → 45 项 PASS / 0 WARN / 0 FAIL
 ### 9.4 仍待观察
 
 - **语言统计**：GitHub 需重新索引后才会应用 `.gitattributes` 中的 `linguist-generated` / `linguist-vendored`；当前页面仍显示 JavaScript 占比较高，索引完成后应以 TypeScript 为主。
-- **搜索引擎收录**：按第 6 节 7 / 30 天节奏记录 `site:github.com/Tanox/douyin-ui-customizer` 与品牌词收录。
+- **搜索引擎收录**：按第 6 节 7 / 30 天节奏记录 `site:github.com/sutchan/douyin-ui-customizer` 与品牌词收录。
 - **社交平台缓存**：如分享卡片仍显示旧图，用各平台调试器重新抓取。
 

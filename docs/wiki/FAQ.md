@@ -84,8 +84,8 @@ Node.js 18+，`npm install` 后运行 `npm run build`。测试：`npm test`；�
 
 ### 如何提交新规则？
 
-先开 Issue 说明页面路径与目标元素，再按 [CONTRIBUTING.md](https://github.com/Tanox/douyin-ui-customizer/blob/main/CONTRIBUTING.md) 提交 PR。规则必须默认关闭。
+先开 Issue 说明页面路径与目标元素，再按 [CONTRIBUTING.md](https://github.com/sutchan/douyin-ui-customizer/blob/main/CONTRIBUTING.md) 提交 PR。规则必须默认关闭。
 
 ### 哪里报告安全问题？
 
-使用 [SECURITY.md](https://github.com/Tanox/douyin-ui-customizer/blob/main/SECURITY.md) 中的私密入口，不要在公开 Issue 披露利用细节。
+使用 [SECURITY.md](https://github.com/sutchan/douyin-ui-customizer/blob/main/SECURITY.md) 中的私密入口，不要在公开 Issue 披露利用细节。

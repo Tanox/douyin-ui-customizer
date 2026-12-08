@@ -24,20 +24,20 @@
 
 打开：
 
-<https://raw.githubusercontent.com/Tanox/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js>
+<https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js>
 
 Tampermonkey 会打开安装页，确认脚本名称、版本、匹配站点后点击「安装」。
 
 ### 方式 B：从 Release 下载
 
-1. 打开 [Releases](https://github.com/Tanox/douyin-ui-customizer/releases)。
+1. 打开 [Releases](https://github.com/sutchan/douyin-ui-customizer/releases)。
 2. 下载最新版本的 `douyin_ui_customizer.user.js`。
 3. 在 Tampermonkey 管理面板中选择「实用工具」→「从文件导入」，或直接把 `.user.js` 拖入浏览器。
 
 ### 方式 C：本地开发版
 
 ```bash
-git clone https://github.com/Tanox/douyin-ui-customizer.git
+git clone https://github.com/sutchan/douyin-ui-customizer.git
 cd douyin-ui-customizer
 npm install
 npm run build

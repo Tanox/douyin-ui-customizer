@@ -5,8 +5,8 @@ abstract: "An open-source Tampermonkey userscript for customizing the Douyin web
 type: software
 authors:
   - name: "SutChan"
-repository-code: "https://github.com/Tanox/douyin-ui-customizer"
-url: "https://github.com/Tanox/douyin-ui-customizer"
+repository-code: "https://github.com/sutchan/douyin-ui-customizer"
+url: "https://github.com/sutchan/douyin-ui-customizer"
 license: "AGPL-3.0"
 version: "2.3.1"
 date-released: "2026-12-07"

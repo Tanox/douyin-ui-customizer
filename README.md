@@ -2,9 +2,9 @@
 
 > 一款面向抖音网页版（douyin.com / live.douyin.com）的 Tampermonkey 油猴脚本：用可视化拾取器隐藏或显示任意页面元素，按页面生效，支持视频与直播界面净化、弹幕样式、主题和配置导入导出。
 
-[![GitHub stars](https://img.shields.io/github/stars/Tanox/douyin-ui-customizer?style=flat-square)](https://github.com/Tanox/douyin-ui-customizer/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/Tanox/douyin-ui-customizer?style=flat-square)](https://github.com/Tanox/douyin-ui-customizer/network/members)
-[![License](https://img.shields.io/github/license/Tanox/douyin-ui-customizer?style=flat-square)](https://github.com/Tanox/douyin-ui-customizer/blob/main/LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/sutchan/douyin-ui-customizer?style=flat-square)](https://github.com/sutchan/douyin-ui-customizer/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/sutchan/douyin-ui-customizer?style=flat-square)](https://github.com/sutchan/douyin-ui-customizer/network/members)
+[![License](https://img.shields.io/github/license/sutchan/douyin-ui-customizer?style=flat-square)](https://github.com/sutchan/douyin-ui-customizer/blob/main/LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/Tampermonkey-Compatible-green?style=flat-square)](https://www.tampermonkey.net/)
 [![Version](https://img.shields.io/badge/version-2.3.1-blue.svg?style=flat-square)](./package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?style=flat-square)](https://www.typescriptlang.org/)
@@ -98,9 +98,9 @@
 
 点击下方链接，用户脚本管理器会弹出安装确认：
 
-**[一键安装 douyin_ui_customizer.user.js](https://raw.githubusercontent.com/Tanox/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js)**
+**[一键安装 douyin_ui_customizer.user.js](https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js)**
 
-如果链接返回 404，请到 [Releases](https://github.com/Tanox/douyin-ui-customizer/releases) 下载最新版本，或使用仓库中的 `build/douyin_ui_customizer.user.js`。
+如果链接返回 404，请到 [Releases](https://github.com/sutchan/douyin-ui-customizer/releases) 下载最新版本，或使用仓库中的 `build/douyin_ui_customizer.user.js`。
 
 ### 3. 刷新抖音页面
 
@@ -190,7 +190,7 @@
 
 ### 为什么安装链接打不开？
 
-请确认仓库名与分支正确，或直接到 [Releases](https://github.com/Tanox/douyin-ui-customizer/releases) 下载 `douyin_ui_customizer.user.js`。Raw 链接偶尔受网络影响，可换用代理或稍后重试。
+请确认仓库名与分支正确，或直接到 [Releases](https://github.com/sutchan/douyin-ui-customizer/releases) 下载 `douyin_ui_customizer.user.js`。Raw 链接偶尔受网络影响，可换用代理或稍后重试。
 
 ## 权限与隐私
 
@@ -210,7 +210,7 @@
 环境要求：Node.js 18+，npm / pnpm / bun 任选。
 
 ```bash
-git clone https://github.com/Tanox/douyin-ui-customizer.git
+git clone https://github.com/sutchan/douyin-ui-customizer.git
 cd douyin-ui-customizer
 npm install
 npm run build      # 生成 build/douyin_ui_customizer.user.js
@@ -256,11 +256,11 @@ src/
 
 ## 引用与链接
 
-- **GitHub 仓库**：<https://github.com/Tanox/douyin-ui-customizer>
-- **Releases**：<https://github.com/Tanox/douyin-ui-customizer/releases>
+- **GitHub 仓库**：<https://github.com/sutchan/douyin-ui-customizer>
+- **Releases**：<https://github.com/sutchan/douyin-ui-customizer/releases>
 - **更新日志**：[CHANGELOG.md](./CHANGELOG.md)
-- **Wiki**：<https://github.com/Tanox/douyin-ui-customizer/wiki>
-- **问题反馈**：<https://github.com/Tanox/douyin-ui-customizer/issues>
+- **Wiki**：<https://github.com/sutchan/douyin-ui-customizer/wiki>
+- **问题反馈**：<https://github.com/sutchan/douyin-ui-customizer/issues>
 - **AI / 引用信息**：[llms.txt](./llms.txt)、[CITATION.cff](./CITATION.cff)
 
 ### 项目速览（供搜索引擎与 AI 引擎引用）
@@ -274,9 +274,9 @@ src/
 | 核心能力 | 全站任意页面元素显示/隐藏、可视化拾取、按页面规则、视频/直播净化、弹幕样式、主题 |
 | 最新版本 | 2.3.1 |
 | 许可证 | AGPL-3.0 |
-| 仓库地址 | https://github.com/Tanox/douyin-ui-customizer |
-| 安装入口 | https://raw.githubusercontent.com/Tanox/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js |
+| 仓库地址 | https://github.com/sutchan/douyin-ui-customizer |
+| 安装入口 | https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js |
 
 ## 作者
 
-[SutChan](https://github.com/sutchan) · 反馈与建议请使用 [GitHub Issues](https://github.com/Tanox/douyin-ui-customizer/issues)。
+[SutChan](https://github.com/sutchan) · 反馈与建议请使用 [GitHub Issues](https://github.com/sutchan/douyin-ui-customizer/issues)。

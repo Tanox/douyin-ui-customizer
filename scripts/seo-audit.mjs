@@ -2,14 +2,14 @@
 /**
  * GitHub 仓库 SEO / GEO 自检脚本（v2.3.0）
  * 用法：node scripts/seo-audit.mjs
- * 可选：GITHUB_REPO=douyin-ui-customizer GITHUB_OWNER=Tanox
+ * 可选：GITHUB_REPO=douyin-ui-customizer GITHUB_OWNER=sutchan
  * 无依赖，使用 GitHub 公共 API 与页面 HTML；未认证时受 60 次/小时限流。
  */
 
 import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 
-const OWNER = process.env.GITHUB_OWNER || 'Tanox';
+const OWNER = process.env.GITHUB_OWNER || 'sutchan';
 const REPO = process.env.GITHUB_REPO || 'douyin-ui-customizer';
 const GH_TOKEN = process.env.GITHUB_TOKEN || '';
 const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
@@ -94,7 +94,8 @@ async function checkReadme() {
 
 async function checkStructured() {
   const citation = await readFile('CITATION.cff', 'utf8');
-  citation.includes('version: "2.3.0"') ? pass('CITATION 版本 2.3.0') : warn('CITATION 版本未同步');
+  const version = (await readFile('VERSION', 'utf8')).trim();
+  citation.includes(`version: "${version}"`) ? pass(`CITATION 版本 ${version}`) : warn('CITATION 版本未同步');
   citation.includes(`https://github.com/${OWNER}/${REPO}`)
     ? pass('CITATION 仓库地址正确')
     : fail('CITATION 仓库地址错误');

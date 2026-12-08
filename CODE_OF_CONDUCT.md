@@ -76,6 +76,6 @@
 
 ## 联系方式
 
-- 仓库：<https://github.com/Tanox/douyin-ui-customizer>
-- 举报入口：<https://github.com/Tanox/douyin-ui-customizer/issues>
+- 仓库：<https://github.com/sutchan/douyin-ui-customizer>
+- 举报入口：<https://github.com/sutchan/douyin-ui-customizer/issues>
 - 维护者主页：<https://github.com/sutchan>

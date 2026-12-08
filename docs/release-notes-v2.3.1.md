@@ -35,7 +35,7 @@
 2. 打开安装地址：
 
 ```text
-https://raw.githubusercontent.com/Tanox/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js
+https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js
 ```
 
 3. 在抖音网页版刷新页面，右下角出现「抖音定制」按钮即安装成功。
@@ -53,7 +53,7 @@ https://raw.githubusercontent.com/Tanox/douyin-ui-customizer/main/build/douyin_u
 
 ## 相关文档
 
-- [README](https://github.com/Tanox/douyin-ui-customizer#readme)
-- [Wiki](https://github.com/Tanox/douyin-ui-customizer/wiki)
-- [完整变更记录](https://github.com/Tanox/douyin-ui-customizer/blob/main/CHANGELOG.md)
-- [问题反馈](https://github.com/Tanox/douyin-ui-customizer/issues)
+- [README](https://github.com/sutchan/douyin-ui-customizer#readme)
+- [Wiki](https://github.com/sutchan/douyin-ui-customizer/wiki)
+- [完整变更记录](https://github.com/sutchan/douyin-ui-customizer/blob/main/CHANGELOG.md)
+- [问题反馈](https://github.com/sutchan/douyin-ui-customizer/issues)

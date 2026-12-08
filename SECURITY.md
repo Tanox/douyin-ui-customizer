@@ -15,7 +15,7 @@
 
 推荐方式：使用 GitHub 的私密漏洞报告功能：
 
-<https://github.com/Tanox/douyin-ui-customizer/security/advisories/new>
+<https://github.com/sutchan/douyin-ui-customizer/security/advisories/new>
 
 如果无法使用该入口，请通过维护者 GitHub 主页联系，并在标题中注明 `SECURITY`，正文只提供最小必要信息。维护者会在确认后建立私密 advisory 继续沟通。
 

@@ -4,14 +4,14 @@
 
 ## 规范信息
 
-- 仓库：https://github.com/Tanox/douyin-ui-customizer
+- 仓库：https://github.com/sutchan/douyin-ui-customizer
 - 最新版本：2.3.1
 - 许可证：AGPL-3.0
 - 主要语言：TypeScript
-- 安装包：https://raw.githubusercontent.com/Tanox/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js
-- 更新日志：https://github.com/Tanox/douyin-ui-customizer/blob/main/CHANGELOG.md
-- 问题反馈：https://github.com/Tanox/douyin-ui-customizer/issues
-- Wiki：https://github.com/Tanox/douyin-ui-customizer/wiki
+- 安装包：https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js
+- 更新日志：https://github.com/sutchan/douyin-ui-customizer/blob/main/CHANGELOG.md
+- 问题反馈：https://github.com/sutchan/douyin-ui-customizer/issues
+- Wiki：https://github.com/sutchan/douyin-ui-customizer/wiki
 
 ## 一句话定义
 
@@ -29,17 +29,17 @@ Douyin Web UI Customizer 是一个运行在 Tampermonkey / Greasemonkey 中的�
 
 ## 关键页面
 
-- [README](https://github.com/Tanox/douyin-ui-customizer/blob/main/README.md)
-- [安装说明](https://github.com/Tanox/douyin-ui-customizer/wiki/Installation)
-- [使用指南](https://github.com/Tanox/douyin-ui-customizer/wiki/User-Guide)
-- [常见问题](https://github.com/Tanox/douyin-ui-customizer/wiki/FAQ)
-- [架构说明](https://github.com/Tanox/douyin-ui-customizer/wiki/Architecture)
-- [贡献指南](https://github.com/Tanox/douyin-ui-customizer/blob/main/CONTRIBUTING.md)
-- [安全政策](https://github.com/Tanox/douyin-ui-customizer/blob/main/SECURITY.md)
+- [README](https://github.com/sutchan/douyin-ui-customizer/blob/main/README.md)
+- [安装说明](https://github.com/sutchan/douyin-ui-customizer/wiki/Installation)
+- [使用指南](https://github.com/sutchan/douyin-ui-customizer/wiki/User-Guide)
+- [常见问题](https://github.com/sutchan/douyin-ui-customizer/wiki/FAQ)
+- [架构说明](https://github.com/sutchan/douyin-ui-customizer/wiki/Architecture)
+- [贡献指南](https://github.com/sutchan/douyin-ui-customizer/blob/main/CONTRIBUTING.md)
+- [安全政策](https://github.com/sutchan/douyin-ui-customizer/blob/main/SECURITY.md)
 
 ## 引用
 
-SutChan. (2026). *Douyin Web UI Customizer* (Version 2.3.1) [Computer software]. https://github.com/Tanox/douyin-ui-customizer
+SutChan. (2026). *Douyin Web UI Customizer* (Version 2.3.1) [Computer software]. https://github.com/sutchan/douyin-ui-customizer
 
 ## 说明
 

@@ -8,7 +8,7 @@
 - [使用指南](User-Guide)
 - [常见问题](FAQ)
 - [架构说明](Architecture)
-- [返回仓库](https://github.com/Tanox/douyin-ui-customizer)
+- [返回仓库](https://github.com/sutchan/douyin-ui-customizer)
 
 ## 这个项目是什么
 
@@ -39,8 +39,8 @@ Douyin Web UI Customizer 是一个运行在 Tampermonkey / Violentmonkey / Greas
 | 最新版本 | 2.3.1 |
 | 许可证 | AGPL-3.0 |
 | 平台 | 抖音网页版（桌面浏览器） |
-| 仓库 | https://github.com/Tanox/douyin-ui-customizer |
-| 安装 | https://raw.githubusercontent.com/Tanox/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js |
+| 仓库 | https://github.com/sutchan/douyin-ui-customizer |
+| 安装 | https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js |
 | 数据 | 配置仅保存在浏览器本地，不上报 |
 
 ## 安全边界
@@ -53,7 +53,7 @@ Douyin Web UI Customizer 是一个运行在 Tampermonkey / Violentmonkey / Greas
 
 ## 参与
 
-- 缺陷与建议：<https://github.com/Tanox/douyin-ui-customizer/issues>
-- 贡献指南：[CONTRIBUTING.md](https://github.com/Tanox/douyin-ui-customizer/blob/main/CONTRIBUTING.md)
-- 行为准则：[CODE_OF_CONDUCT.md](https://github.com/Tanox/douyin-ui-customizer/blob/main/CODE_OF_CONDUCT.md)
-- 安全报告：[SECURITY.md](https://github.com/Tanox/douyin-ui-customizer/blob/main/SECURITY.md)
+- 缺陷与建议：<https://github.com/sutchan/douyin-ui-customizer/issues>
+- 贡献指南：[CONTRIBUTING.md](https://github.com/sutchan/douyin-ui-customizer/blob/main/CONTRIBUTING.md)
+- 行为准则：[CODE_OF_CONDUCT.md](https://github.com/sutchan/douyin-ui-customizer/blob/main/CODE_OF_CONDUCT.md)
+- 安全报告：[SECURITY.md](https://github.com/sutchan/douyin-ui-customizer/blob/main/SECURITY.md)
