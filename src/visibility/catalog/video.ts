@@ -1,4 +1,4 @@
-// src/visibility/catalog/video.ts v2.3.1
+// src/visibility/catalog/video.ts v2.3.2
 // 视频 / 图文详情页的内置元素规则（默认关闭）。
 
 import type { BuiltinRule } from '../types';

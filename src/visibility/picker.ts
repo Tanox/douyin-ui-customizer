@@ -1,8 +1,10 @@
-// src/visibility/picker.ts v2.3.1
+// src/visibility/picker.ts v2.3.2
 // 元素拾取器：鼠标悬停高亮页面任意元素，点击生成选择器；Alt 选父级，Esc 取消。
 
 import logger from '../utils/logger';
+import { t } from '../i18n';
 import { countMatches, describeElement, generateSelector } from './selector';
+import { PICKER_ID, isIgnored, pickerMarkup } from './pickerDom';
 
 export interface PickResult {
   element: HTMLElement;
@@ -17,29 +19,6 @@ export interface PickerOptions {
 
 let active = false;
 let cleanup: (() => void) | null = null;
-
-const PICKER_ID = 'douyin-element-picker';
-const IGNORE_SELECTOR =
-  '[data-dy-ignore], #douyin-settings-panel, #douyin-customizer-toggle, #douyin-element-picker';
-
-function isIgnored(element: Element | null): boolean {
-  return !element || Boolean(element.closest(IGNORE_SELECTOR));
-}
-
-function pickerMarkup(): HTMLElement {
-  const root = document.createElement('div');
-  root.id = PICKER_ID;
-  root.setAttribute('data-dy-ignore', '');
-  root.innerHTML = `
-    <div class="dy-picker-box" id="dy-picker-box"></div>
-    <div class="dy-picker-tip" id="dy-picker-tip"></div>
-    <div class="dy-picker-bar">
-      <span>点击任意元素创建规则</span>
-      <span class="dy-picker-keys">Alt 选父级 · Esc 取消</span>
-    </div>
-  `;
-  return root;
-}
 
 /** 启动拾取器（重复调用会先停止旧实例） */
 export function startPicker(options: PickerOptions): void {
@@ -87,7 +66,11 @@ export function startPicker(options: PickerOptions): void {
       box.style.height = `${rect.height}px`;
 
       tip.style.display = 'block';
-      tip.textContent = `${target.tagName.toLowerCase()} · ${describeElement(target)} · 命中 ${countMatches(lastSelector)} 个`;
+      tip.textContent = t('picker.hits', {
+        tag: target.tagName.toLowerCase(),
+        desc: describeElement(target),
+        count: countMatches(lastSelector),
+      });
     };
 
     const update = (event: MouseEvent): void => {
@@ -147,6 +130,10 @@ export function startPicker(options: PickerOptions): void {
     window.addEventListener('resize', onScroll, true);
 
     cleanup = () => {
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
       document.removeEventListener('mousemove', onMove, true);
       document.removeEventListener('mousedown', onDown, true);
       document.removeEventListener('click', onClick, true);

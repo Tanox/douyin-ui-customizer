@@ -1,4 +1,4 @@
-// src/utils/dom/cache.ts v2.3.1
+// src/utils/dom/cache.ts v2.3.2
 // DOM 查询结果缓存与清理逻辑，拆分自 dom.ts
 
 import logger from '../logger';
@@ -42,7 +42,7 @@ function cleanupCache(): void {
   }
 }
 
-let cleanupInterval: ReturnType<typeof setInterval> = setInterval(cleanupCache, cacheExpiry * 2);
+const cleanupInterval: ReturnType<typeof setInterval> = setInterval(cleanupCache, cacheExpiry * 2);
 
 export function stopCacheCleanup(): void {
   clearInterval(cleanupInterval);

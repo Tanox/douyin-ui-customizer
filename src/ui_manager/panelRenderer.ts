@@ -1,4 +1,4 @@
-// src/ui_manager/panelRenderer.ts v2.3.1
+// src/ui_manager/panelRenderer.ts v2.3.2
 // 设置面板外壳：页签切换、通用/视频/直播/页面元素/高级五个标签页、保存与状态提示。
 
 import type { SettingsHost } from '../ui/types';
@@ -53,10 +53,12 @@ function setStatus(panel: HTMLElement, message: string): void {
 }
 
 /** 渲染完整设置面板（幂等：重复调用会重建内容并保留当前标签页） */
-export function renderSettingsPanel(panel: HTMLElement, uiManager: SettingsHost): void {
+export function renderSettingsPanel(panel: HTMLElement, uiManager: SettingsHost, statusMessage?: string): void {
   ensureRuleSync(panel);
   panel.innerHTML = '';
   panel.classList.add('dy-settings-panel');
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', t('settings.title'));
   const config = getConfig();
   panel.setAttribute('data-dy-theme', config.theme === 'dark' ? 'dark' : 'light');
 
@@ -65,6 +67,7 @@ export function renderSettingsPanel(panel: HTMLElement, uiManager: SettingsHost)
   title.textContent = t('settings.title');
   const closeBtn = buttonField('dy-panel-close', '✕', 'ghost');
   closeBtn.classList.add('dy-panel-close');
+  closeBtn.setAttribute('aria-label', t('settings.close'));
   closeBtn.addEventListener('click', () => {
     panel.style.display = 'none';
   });
@@ -127,8 +130,8 @@ export function renderSettingsPanel(panel: HTMLElement, uiManager: SettingsHost)
     try {
       const ok = await saveSettings(uiManager, panel);
       if (ok) {
-        setStatus(panel, t('status.saved'));
-        renderSettingsPanel(panel, uiManager);
+        // 重建面板会重置状态栏，这里把「已保存」作为重渲染的初始提示传入
+        renderSettingsPanel(panel, uiManager, t('status.saved'));
       }
     } finally {
       saveBtn.disabled = false;
@@ -136,5 +139,5 @@ export function renderSettingsPanel(panel: HTMLElement, uiManager: SettingsHost)
   });
 
   switchTab(activeTab);
-  setStatus(panel, `${t('app.version')} ${getConfig().version}`);
+  setStatus(panel, statusMessage ?? `${t('app.version')} ${getConfig().version}`);
 }

@@ -1,9 +1,10 @@
-// src/ui_manager/themeApplier.ts v2.3.1
+// src/ui_manager/themeApplier.ts v2.3.2
 // 主题与局部样式（控制栏、弹幕）应用逻辑，从 ui_manager 拆分为独立模块
 
 import logger from '../utils/logger';
 import eventEmitter from '../utils/eventEmitter';
 import themeManager from '../styles/theme';
+import { clampNumber, sanitizeCssColor } from '../utils/sanitize';
 import type { PanelHost } from '../ui/types';
 
 interface ControlBarConfig {
@@ -58,23 +59,23 @@ export function customizeDanmaku(config: DanmakuConfig): void {
     document.head.appendChild(styleElement);
   }
 
+  // 配置可能来自导入 JSON，数值与颜色必须收敛到合法范围后再写入样式
+  const fontSize = clampNumber(config.fontSize, 12, 36, 0);
+  const opacity = clampNumber(config.opacity, 0.1, 1, 0);
+  const color = config.color ? sanitizeCssColor(config.color, '') : '';
+
   let css = '';
-  if (config.fontSize) {
-    css += `${DANMAKU_SELECTOR} { font-size: ${config.fontSize}px !important; }`;
+  if (fontSize > 0) {
+    css += `${DANMAKU_SELECTOR} { font-size: ${fontSize}px !important; }`;
   }
-  if (config.color) {
-    css += `${DANMAKU_SELECTOR} { color: ${config.color} !important; }`;
+  if (color) {
+    css += `${DANMAKU_SELECTOR} { color: ${color} !important; }`;
   }
-  if (config.opacity) {
-    css += `${DANMAKU_SELECTOR} { opacity: ${config.opacity} !important; }`;
+  if (opacity > 0) {
+    css += `${DANMAKU_SELECTOR} { opacity: ${opacity} !important; }`;
   }
   if (config.speed) {
-    let duration = 6;
-    switch (config.speed) {
-      case 'fast': duration = 3; break;
-      case 'slow': duration = 10; break;
-      default: duration = 6;
-    }
+    const duration = config.speed === 'fast' ? 3 : config.speed === 'slow' ? 10 : 6;
     css += `${DANMAKU_SELECTOR} { animation-duration: ${duration}s !important; }`;
   }
 

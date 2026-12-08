@@ -1,4 +1,4 @@
-// src/visibility/catalog/site/pages.ts v2.3.1
+// src/visibility/catalog/site/pages.ts v2.3.2
 // 个人主页 / 搜索 / 消息 / 音乐 / 话题 / 商城 / 创作者中心等页面规则。
 
 import type { BuiltinRule } from '../../types';

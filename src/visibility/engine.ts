@@ -1,4 +1,4 @@
-// src/visibility/engine.ts v2.3.1
+// src/visibility/engine.ts v2.3.2
 // 全站元素显隐引擎：单一 <style> 注入、按页面生成 CSS、SPA 路由切换自动刷新、规则增删改查与持久化。
 
 import logger from '../utils/logger';
@@ -6,6 +6,7 @@ import eventEmitter from '../utils/eventEmitter';
 import { getBuiltinRule } from './catalog';
 import { buildVisibilityCss, countActiveRules } from './css';
 import { getCurrentPage, syncPageClass, watchRoute } from './pages';
+import { emitVisibilitySnapshot, ensureVisibilityStyle } from './styleTag';
 import {
   ensureVisibilityMigration,
   exportCustomRules,
@@ -18,9 +19,6 @@ import {
   type ImportResult,
 } from './store';
 import type { CustomRule, PageScope, ResolvedRule, RuleAction, VisibilitySnapshot } from './types';
-
-const STYLE_ID = 'douyin-visibility-rules';
-const EVENT_NAME = 'dy-visibility-changed';
 
 export interface CustomRuleInput {
   label: string;
@@ -43,7 +41,7 @@ class VisibilityEngineImpl {
     if (this.started) return;
     this.started = true;
     ensureVisibilityMigration();
-    this.ensureStyle();
+    ensureVisibilityStyle();
     this.refresh(true);
     this.stopRoute = watchRoute(() => this.refresh());
     logger.info('[可见性] 全站元素显隐引擎已启动');
@@ -70,7 +68,7 @@ class VisibilityEngineImpl {
 
     const rules = resolveRules(settings);
     const css = buildVisibilityCss(rules, page);
-    const style = this.ensureStyle();
+    const style = ensureVisibilityStyle();
     if (style) style.textContent = css;
     syncPageClass(page);
     try {
@@ -92,11 +90,7 @@ class VisibilityEngineImpl {
     this.snapshot = snapshot;
     this.lastSignature = signature;
     eventEmitter.emit('visibility.changed', snapshot);
-    try {
-      window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: snapshot }));
-    } catch {
-      // 非浏览器环境（测试）忽略
-    }
+    emitVisibilitySnapshot(snapshot);
     logger.debug(`[可见性] 页面 ${page}，生效规则 ${snapshot.activeCount}/${snapshot.totalCount}`);
     return snapshot;
   }
@@ -187,21 +181,6 @@ class VisibilityEngineImpl {
   private commit(settings: ReturnType<typeof readVisibility>): void {
     saveVisibility(settings);
     this.refresh(true);
-  }
-
-  private ensureStyle(): HTMLStyleElement | null {
-    try {
-      const existing = document.getElementById(STYLE_ID) as HTMLStyleElement | null;
-      if (existing) return existing;
-      const style = document.createElement('style');
-      style.id = STYLE_ID;
-      style.type = 'text/css';
-      (document.head || document.documentElement).appendChild(style);
-      return style;
-    } catch (error) {
-      logger.error('[可见性] 注入样式失败:', error);
-      return null;
-    }
   }
 }
 

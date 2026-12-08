@@ -1,4 +1,4 @@
-// src/i18n/locales/en-US.ts v2.3.1
+// src/i18n/locales/en-US.ts v2.3.2
 // English dictionary.
 
 import type { I18nResource } from '../types';
@@ -125,6 +125,15 @@ export const EN_US: I18nResource = {
   'status.ruleSaved': 'Rule updated',
   'status.ruleDeleted': 'Rule deleted',
   'status.rulesReset': 'All rules cleared',
+  'settings.confirm.resetRules': 'Clear all custom rules and built-in rule toggles?',
+  'settings.confirm.deleteRule': 'Delete rule "{name}"?',
+  'settings.confirm.resetConfig': 'Restore all default settings?',
+  'settings.confirm.dangerousScript': 'Warning: possible dangerous code detected. Save anyway?',
+  'settings.error.invalidConfig': 'Invalid configuration:',
+  'settings.error.saveFailed': 'Failed to save settings, please retry',
+  'picker.tip': 'Click any element to create a rule',
+  'picker.keys': 'Alt: parent · Esc: cancel',
+  'picker.hits': '{tag} · {desc} · {count} matched',
   'test.running': 'Running tests...',
   'test.passed': 'Tests passed',
   'test.failed': 'Tests failed',

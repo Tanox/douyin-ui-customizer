@@ -15,7 +15,7 @@
             align-items: center;
             min-height: 100vh;
         }
-        .container {
+        #install-card {
             background: white;
             border-radius: 12px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -24,17 +24,17 @@
             max-width: 500px;
             width: 90%;
         }
-        h1 {
+        #install-title {
             color: #333;
             margin-bottom: 10px;
             font-size: 28px;
         }
-        p {
+        #install-subtitle {
             color: #666;
             margin-bottom: 30px;
             font-size: 16px;
         }
-        .install-button {
+        #install-action {
             background: #000;
             color: white;
             border: none;
@@ -45,13 +45,17 @@
             cursor: pointer;
             transition: background-color 0.3s;
         }
-        .install-button:hover {
+        #install-action:hover {
             background: #333;
         }
-        .install-button:active {
+        #install-action:active {
             transform: translateY(1px);
         }
-        .note {
+        #install-action[disabled] {
+            opacity: 0.6;
+            cursor: wait;
+        }
+        #install-note {
             margin-top: 30px;
             padding: 15px;
             background: #f9f9f9;
@@ -59,15 +63,21 @@
             border-left: 4px solid #000;
             text-align: left;
         }
-        .note h3 {
+        #install-note h3 {
             margin-top: 0;
             color: #333;
         }
-        .note ul {
+        #install-steps {
             padding-left: 20px;
             color: #666;
         }
-        .version-info {
+        #install-status {
+            min-height: 20px;
+            margin-top: 16px;
+            color: #d4380d;
+            font-size: 14px;
+        }
+        #install-version {
             margin-top: 20px;
             color: #999;
             font-size: 14px;
@@ -75,68 +85,104 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>抖音UI定制工具</h1>
-        <p>一键安装脚本到油猴扩展</p>
-        <button id="installBtn" class="install-button">一键导入到油猴</button>
-        
-        <div class="note">
-            <h3>安装说明：</h3>
-            <ul>
-                <li>请确保已安装油猴浏览器扩展（Tampermonkey或Greasemonkey）</li>
-                <li>点击上方按钮后，油猴扩展会自动弹出安装确认窗口</li>
-                <li>在弹出窗口中点击"安装"或"确认"按钮完成安装</li>
-                <li>安装完成后，访问抖音网站即可使用该工具</li>
-            </ul>
+    <main id="install-page">
+        <div id="install-card">
+            <h1 id="install-title">抖音UI定制工具</h1>
+            <p id="install-subtitle">一键安装脚本到油猴扩展</p>
+            <button id="install-action" class="install-button" type="button">一键导入到油猴</button>
+            <p id="install-status" role="status" aria-live="polite"></p>
+
+            <div id="install-note">
+                <h3>安装说明：</h3>
+                <ul id="install-steps">
+                    <li>请确保已安装油猴浏览器扩展（Tampermonkey 或 Greasemonkey）</li>
+                    <li>点击上方按钮后，油猴扩展会自动弹出安装确认窗口</li>
+                    <li>在弹出窗口中点击“安装”或“确认”按钮完成安装</li>
+                    <li>安装完成后，访问抖音网站即可使用该工具</li>
+                </ul>
+            </div>
+
+            <div id="install-version">
+                <span id="install-version-label">版本</span>：<span id="install-version-value">—</span>
+                <span aria-hidden="true"> | </span>作者：SutChan
+            </div>
         </div>
-        
-        <div class="version-info">
-            版本：1.0.0 | 作者：SutChan
-        </div>
-    </div>
+    </main>
 
     <script>
-        document.getElementById('installBtn').addEventListener('click', function() {
-            // 读取本地脚本文件并创建data URL
-            fetch('dist/douyin_ui_customizer.user.js')
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error('无法加载脚本文件，请确保已运行 npm run build');
-                    }
-                    return response.text();
-                })
-                .then(scriptContent => {
-                    // 创建data URL
-                    const blob = new Blob([scriptContent], { type: 'text/javascript' });
-                    const url = URL.createObjectURL(blob);
-                    
-                    // 创建油猴导入链接并点击
-                    const userscriptUrl = `javascript:void((function(){const script=document.createElement('script');script.src='${url}?v='+Math.random();document.body.appendChild(script);})())`;
-                    
-                    // 对于Chrome和其他现代浏览器，直接打开userscript协议
-                    if (window.location.protocol === 'file:') {
-                        // 在本地文件中，我们需要先提示用户
-                        alert('即将打开油猴安装页面，请在弹出的窗口中点击安装。');
-                        // 创建一个临时链接并点击它
-                        const link = document.createElement('a');
-                        link.href = `data:text/plain;base64,${btoa(scriptContent)}`;
+        (function () {
+            'use strict';
+
+            // 构建产物路径：与 build.js 的 artifactName 保持一致（dist/ 已废弃）
+            var SCRIPT_PATH = 'build/douyin_ui_customizer.user.js';
+            var button = document.getElementById('install-action');
+            var status = document.getElementById('install-status');
+            var versionValue = document.getElementById('install-version-value');
+
+            function setStatus(message) {
+                status.textContent = message || '';
+            }
+
+            // 读取产物内 @version，避免页面写死版本号
+            function syncVersion() {
+                return fetch(SCRIPT_PATH, { cache: 'no-cache' })
+                    .then(function (response) {
+                        if (!response.ok) throw new Error('HTTP ' + response.status);
+                        return response.text();
+                    })
+                    .then(function (text) {
+                        var match = /^\/\/\s*@version\s+(.+)$/m.exec(text);
+                        if (match) versionValue.textContent = 'v' + match[1].trim();
+                    })
+                    .catch(function () {
+                        versionValue.textContent = '未找到构建产物';
+                    });
+            }
+
+            // 本地直接打开页面时无法触发油猴拦截，改为下载脚本文件
+            function downloadScript() {
+                return fetch(SCRIPT_PATH, { cache: 'no-cache' })
+                    .then(function (response) {
+                        if (!response.ok) throw new Error('无法加载脚本文件，请先执行 npm run build');
+                        return response.text();
+                    })
+                    .then(function (content) {
+                        var blob = new Blob([content], { type: 'text/javascript;charset=utf-8' });
+                        var url = URL.createObjectURL(blob);
+                        var link = document.createElement('a');
+                        link.href = url;
                         link.download = 'douyin_ui_customizer.user.js';
                         document.body.appendChild(link);
                         link.click();
-                        document.body.removeChild(link);
-                        
-                        setTimeout(() => {
-                            alert('文件已下载，请在下载完成后将文件拖入浏览器以安装到油猴。');
-                        }, 1000);
-                    } else {
-                        window.location.href = `data:text/plain;base64,${btoa(scriptContent)}`;
-                    }
-                })
-                .catch(error => {
-                    alert('安装失败：' + error.message);
+                        link.remove();
+                        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+                        setStatus('文件已下载，请将文件拖入浏览器完成油猴安装。');
+                    });
+            }
+
+            button.addEventListener('click', function () {
+                button.disabled = true;
+                setStatus('');
+
+                var task;
+                if (window.location.protocol === 'file:') {
+                    task = downloadScript();
+                } else {
+                    // 由服务器提供 .user.js 时，油猴会拦截导航并弹出安装页
+                    window.location.href = SCRIPT_PATH;
+                    task = Promise.resolve();
+                }
+
+                task.catch(function (error) {
+                    setStatus('安装失败：' + error.message);
                     console.error('安装错误：', error);
+                }).then(function () {
+                    button.disabled = false;
                 });
-        });
+            });
+
+            syncVersion();
+        })();
     </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// src/ui_manager/panel/ruleList.ts v2.3.1
+// src/ui_manager/panel/ruleList.ts v2.3.2
 // 规则列表渲染：按分组展示内置/自定义规则，提供开关、命中数、高亮预览、编辑与删除。
 
 import { t, getLocale } from '../../i18n';
@@ -107,7 +107,7 @@ function buildRow(rule: ResolvedRule, options: RuleListOptions): HTMLElement {
     remove.textContent = '✕';
     remove.title = t('settings.visibility.delete');
     remove.addEventListener('click', () => {
-      if (typeof confirm === 'function' && !confirm(`${t('settings.visibility.delete')}: ${rule.label}?`)) {
+      if (typeof confirm === 'function' && !confirm(t('settings.confirm.deleteRule', { name: rule.label }))) {
         return;
       }
       visibilityEngine.removeCustomRule(rule.id);

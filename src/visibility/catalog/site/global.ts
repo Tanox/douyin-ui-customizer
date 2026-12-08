@@ -1,4 +1,4 @@
-// src/visibility/catalog/site/global.ts v2.3.1
+// src/visibility/catalog/site/global.ts v2.3.2
 // 全站公共区域规则：顶部导航、搜索框、头像、登录弹窗、广告等。
 
 import type { BuiltinRule } from '../../types';

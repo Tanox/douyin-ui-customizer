@@ -1,4 +1,4 @@
-// src/utils/autoExecutor/helpers.ts v2.3.1
+// src/utils/autoExecutor/helpers.ts v2.3.2
 // AutoExecutor 的纯辅助函数：元素选择器生成与截图占位，拆分自 autoExecutor.ts
 
 import logger from '../logger';

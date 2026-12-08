@@ -1,11 +1,23 @@
-// src/controllers/elementController.ts v2.3.1
+// src/controllers/elementController.ts v2.3.2
 // 元素控制器：隐藏/显示/切换/修改/重置页面元素样式，并维护原始样式缓存。
-// 纯函数与类型拆分至 ./elementHelpers，主文件保留状态编排与类外壳。
+// 纯函数与类型拆分至 ./elementHelpers，过渡与快照逻辑拆分至 ./elementTransitions。
 
 import logger from '../utils/logger';
 import { resolveElements, collectInteractiveElements, type ElementInfo, type OriginalStyle } from './elementHelpers';
+import {
+  applyHideTransition,
+  captureOriginalStyle,
+  clearTransition,
+  finishShowTransition,
+  hideImmediately,
+  prepareShowTransition,
+  restoreOriginalStyle,
+} from './elementTransitions';
 
 export type { ElementInfo, OriginalStyle } from './elementHelpers';
+
+const HIDE_DURATION = 300;
+const SHOW_DURATION = 300;
 
 class ElementController {
   private originalStyles: WeakMap<HTMLElement, OriginalStyle>;
@@ -28,19 +40,15 @@ class ElementController {
 
       for (const element of elements) {
         this._saveOriginalStyle(element);
-
-        element.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-        element.style.opacity = '0';
-        element.style.transform = 'translateY(-10px)';
-        element.style.pointerEvents = 'none';
-
+        applyHideTransition(element);
         this.elementVisibility.set(element, false);
       }
 
-      await new Promise(resolve => setTimeout(resolve, 300));
+      // 等待过渡结束后再移除布局，保证动画可见
+      await new Promise(resolve => setTimeout(resolve, HIDE_DURATION));
 
       for (const element of elements) {
-        element.style.display = 'none';
+        hideImmediately(element);
       }
 
       logger.info(`成功隐藏 ${elements.length} 个元素`);
@@ -61,27 +69,21 @@ class ElementController {
       }
 
       for (const element of elements) {
-        element.style.display = '';
-
-        element.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-        element.style.opacity = '0';
-        element.style.transform = 'translateY(-10px)';
+        this._saveOriginalStyle(element);
+        prepareShowTransition(element);
       }
 
       await new Promise(resolve => setTimeout(resolve, 10));
 
       for (const element of elements) {
-        element.style.opacity = '1';
-        element.style.transform = 'translateY(0)';
-        element.style.pointerEvents = '';
-
+        finishShowTransition(element);
         this.elementVisibility.set(element, true);
       }
 
-      await new Promise(resolve => setTimeout(resolve, 300));
+      await new Promise(resolve => setTimeout(resolve, SHOW_DURATION));
 
       for (const element of elements) {
-        element.style.transition = '';
+        clearTransition(element);
       }
 
       logger.info(`成功显示 ${elements.length} 个元素`);
@@ -129,10 +131,7 @@ class ElementController {
       }
 
       for (const element of elements) {
-        if (!this.originalStyles.has(element)) {
-          this._saveOriginalStyle(element);
-        }
-
+        this._saveOriginalStyle(element);
         Object.assign(element.style, styles);
       }
 
@@ -154,20 +153,9 @@ class ElementController {
       }
 
       for (const element of elements) {
-        if (this.originalStyles.has(element)) {
-          const originalStyle = this.originalStyles.get(element);
-
-          element.removeAttribute('style');
-
-          if (originalStyle) {
-            Object.assign(element.style, originalStyle);
-          }
-
-          this.originalStyles.delete(element);
-          this.elementVisibility.delete(element);
-        } else {
-          element.removeAttribute('style');
-        }
+        restoreOriginalStyle(element, this.originalStyles.get(element));
+        this.originalStyles.delete(element);
+        this.elementVisibility.delete(element);
       }
 
       logger.info(`成功重置 ${elements.length} 个元素的样式`);
@@ -191,14 +179,7 @@ class ElementController {
 
   private _saveOriginalStyle(element: HTMLElement): void {
     if (!this.originalStyles.has(element)) {
-      const originalStyle: OriginalStyle = {};
-
-      const importantProperties = ['display', 'opacity', 'transform', 'pointer-events'];
-      importantProperties.forEach(prop => {
-        originalStyle[prop] = (element.style as unknown as Record<string, string>)[prop];
-      });
-
-      this.originalStyles.set(element, originalStyle);
+      this.originalStyles.set(element, captureOriginalStyle(element));
     }
   }
 }

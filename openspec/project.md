@@ -4,7 +4,7 @@
 
 - **项目名称**: 抖音UI定制器
 - **项目署名**: Sut
-- **项目版本**: 2.3.1
+- **项目版本**: 2.3.2
 - **基础 URL**: <https://github.com/sutchan/douyin_tool>
 
 ## 2. 技术栈
@@ -23,24 +23,32 @@
     - `locales/`: `zh-CN` / `en-US` 字典
   - `styles/`: 主题与样式
     - `dark.css` / `default.css`: 内置主题
-    - `themeManager.ts`: 主题管理器（导入导出、应用）
+    - `themeManager.ts`: 主题管理器（快捷方法）
+    - `themeCatalog.ts`: 主题注册表（注册 / 删除 / 导入导出）
+    - `themeOperations.ts`: 主题 CSS 生成与变量白名单
   - `utils/`: 工具函数
     - `dom/`: DOM 操作（factory / cache / events / styleOps）
     - `storage.ts`: 命名空间存储（localStorage 降级内存）
+    - `sanitize.ts`: 数值收敛、CSS 颜色 / 变量白名单
     - `autoExecutor/`: 自动执行器
+    - `performanceSampling.ts`: FPS / 内存采样与有界历史
     - `eventEmitter.ts` / `logger.ts` / `pageObserver.ts`: 事件、日志、页面监听
   - `visibility/`: 全站元素显隐（v2.3.0）
     - `pages.ts`: 页面识别与 SPA 路由监听
-    - `selector.ts`: 选择器校验与元素反推
+    - `selector.ts` / `selectorGenerate.ts`: 选择器校验、命中统计与元素反推
     - `css.ts`: 规则转 CSS
-    - `engine.ts`: 显隐引擎与持久化入口
-    - `picker.ts`: 页面元素拾取器
+    - `engine.ts` / `styleTag.ts`: 显隐引擎、样式标签与变更广播
+    - `picker.ts` / `pickerDom.ts`: 页面元素拾取器与骨架
     - `store/`: 规则整形 / 持久化 / 解析 / 导入导出
     - `catalog/`: 内置规则库（`site/` 按全站与业务页面拆分）
     - `types.ts`: 显隐系统公共类型
+  - `controllers/`: 元素 / 布局 / 自检控制器
+    - `elementTransitions.ts`: 元素过渡与原始样式快照
+    - `layoutPersistence.ts`: 自定义布局读写与导入整形
   - `ui_manager/`: UI 管理器
-    - `panelRenderer.ts` / `settingsSaver.ts` / `themeApplier.ts`: 面板外壳、保存、主题
-    - `panel/`: 通用 / 视频 / 直播 / 页面元素 / 高级五个标签页
+    - `panelRenderer.ts` / `settingsSaver.ts` / `themeApplier.ts` / `customAsset.ts`: 面板外壳、保存、主题与自定义资源
+    - `panel/`: 通用 / 视频 / 直播 / 页面元素 / 高级五个标签页（含 `elementsToolbar.ts`）
+    - `styles/panelCss.ts` / `styles/pickerCss.ts`: 面板与拾取器样式分片
   - `ui/`: 定制宿主接口与视频 / 直播定制
     - `types.ts`: `CustomizationHost` / `PanelHost` / `SettingsHost`
   - `config.ts` / `configCore.ts` / `configDefaults.ts`: 配置管理
@@ -56,7 +64,7 @@
 ## 4. 开发规范
 
 - 编码: UTF-8
-- 行尾: CRLF
+- 行尾: LF（由 `.gitattributes` 统一）
 - 注释: 必须包含函数级注释及文件头注释 (文件名/版本/更新日期)
 - 版本管理: 语义化版本 (SemVer)
 
@@ -134,9 +142,10 @@
 
 ### 7.1 文档类型
 
-- **技术文档**: 存放在`docs/05-技术文档/`目录
-- **API文档**: 存放在`docs/05-技术文档/api.md`
-- **README**: 根目录下的`README.md`作为项目概览文档
+- **技术文档**: 存放在 `docs/`（`seo-geo.md`、`wiki/` 等）
+- **规范文档**: 存放在 `openspec/`（项目规范与版本管理）
+- **API / 调试入口**: 用户脚本控制台对象 `window.douyinUICustomizer`（见 README「调试」章节）
+- **README**: 根目录下的 `README.md` 作为项目概览文档
 
 ### 7.2 文档要求
 
@@ -148,8 +157,11 @@
 
 ### 8.1 代码质量
 
-- **代码检查**: 提交前必须通过`npm run lint`检查
-- **代码格式化**: 使用`prettier`保持代码风格一致
+- **规范自检**: 提交前必须通过 `npm run lint`（`scripts/lint.js`：源文件不超过 200 行、禁止 `console.log` / `debugger` / `@ts-ignore`）
+- **类型检查**: `npm run typecheck`（`tsc --noEmit`，strict 模式）
+- **单元测试**: `npm test`（Jest + jsdom，测试目录 `tests/`）
+- **一键门禁**: `npm run verify`（版本一致性 + 类型 + lint + 测试）
+- **代码风格**: 2 空格缩进、语句结尾分号、双引号，沿用现有文件风格
 
 ### 8.2 功能测试
 

@@ -6,7 +6,7 @@
 [![GitHub forks](https://img.shields.io/github/forks/sutchan/douyin-ui-customizer?style=flat-square)](https://github.com/sutchan/douyin-ui-customizer/network/members)
 [![License](https://img.shields.io/github/license/sutchan/douyin-ui-customizer?style=flat-square)](https://github.com/sutchan/douyin-ui-customizer/blob/main/LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/Tampermonkey-Compatible-green?style=flat-square)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/version-2.3.1-blue.svg?style=flat-square)](./package.json)
+[![Version](https://img.shields.io/badge/version-2.3.2-blue.svg?style=flat-square)](./package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?style=flat-square)](https://www.typescriptlang.org/)
 
 ![抖音 Web UI 定制器社交预览图](./docs/assets/social-preview.jpg)
@@ -215,7 +215,9 @@ cd douyin-ui-customizer
 npm install
 npm run build      # 生成 build/douyin_ui_customizer.user.js
 npm test           # Jest 单元测试
-npx tsc --noEmit   # 类型检查
+npm run typecheck  # tsc 类型检查
+npm run lint       # 规范自检（200 行上限 / console.log / debugger）
+npm run verify     # 版本 + 类型 + lint + 测试
 ```
 
 项目采用 TypeScript + esbuild 的模块化架构：
@@ -225,17 +227,20 @@ src/
 ├── main.ts                 # 入口：单例初始化
 ├── visibility/             # 全站元素显隐引擎
 │   ├── pages.ts            # 页面识别与 SPA 路由监听
-│   ├── selector.ts         # 选择器校验 / 反推 / 高亮
+│   ├── selector.ts         # 选择器校验 / 命中统计 / 高亮
+│   ├── selectorGenerate.ts # 从元素反推稳定选择器
 │   ├── css.ts              # 规则 -> CSS
 │   ├── engine.ts           # 样式注入、规则持久化
+│   ├── styleTag.ts         # 样式标签与变更事件广播
 │   ├── picker.ts           # 页面元素拾取器
+│   ├── pickerDom.ts        # 拾取器骨架与忽略判断
 │   ├── catalog/            # 内置规则库
 │   └── store/              # 规则整形、解析与导入导出
 ├── ui_manager/             # 设置面板与配置保存
-│   ├── panel/              # 五个标签页与规则编辑器
-│   └── ...
-├── styles/                 # 主题系统
-├── utils/                  # DOM、存储、日志、性能工具
+│   ├── panel/              # 五个标签页、规则编辑器与元素工具栏
+│   └── styles/             # 面板 / 拾取器样式分片
+├── styles/                 # 主题系统（注册表与 CSS 生成）
+├── utils/                  # DOM、存储、日志、清洗与性能工具
 └── i18n/                   # 中英文文案
 ```
 
@@ -272,7 +277,7 @@ src/
 | 主要语言 | TypeScript |
 | 支持平台 | 抖音网页版（www.douyin.com、live.douyin.com、v.douyin.com） |
 | 核心能力 | 全站任意页面元素显示/隐藏、可视化拾取、按页面规则、视频/直播净化、弹幕样式、主题 |
-| 最新版本 | 2.3.1 |
+| 最新版本 | 2.3.2 |
 | 许可证 | AGPL-3.0 |
 | 仓库地址 | https://github.com/sutchan/douyin-ui-customizer |
 | 安装入口 | https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js |

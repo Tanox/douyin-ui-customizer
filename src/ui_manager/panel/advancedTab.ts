@@ -1,4 +1,4 @@
-// src/ui_manager/panel/advancedTab.ts v2.3.1
+// src/ui_manager/panel/advancedTab.ts v2.3.2
 // 「高级」标签页：自定义 CSS / 脚本、配置导入导出、重置与自检。
 
 import { t } from '../../i18n';
@@ -72,7 +72,7 @@ export function createAdvancedTab(options: AdvancedTabOptions): HTMLElement {
   });
 
   resetBtn.addEventListener('click', () => {
-    if (typeof confirm === 'function' && !confirm(t('settings.advanced.resetConfig'))) return;
+    if (typeof confirm === 'function' && !confirm(t('settings.confirm.resetConfig'))) return;
     resetConfig();
     visibilityEngine.resetRules();
     options.rerender();

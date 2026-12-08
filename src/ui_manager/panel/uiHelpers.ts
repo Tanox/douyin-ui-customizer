@@ -1,4 +1,4 @@
-// src/ui_manager/panel/uiHelpers.ts v2.3.1
+// src/ui_manager/panel/uiHelpers.ts v2.3.2
 // 面板通用 UI 构件：区块、字段、复选框、下拉、按钮，统一带语义化 id。
 
 export type FieldOption = { value: string; label: string };

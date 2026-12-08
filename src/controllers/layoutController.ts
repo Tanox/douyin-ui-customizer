@@ -1,16 +1,17 @@
-// src/controllers/layoutController.ts v2.3.1
+// src/controllers/layoutController.ts v2.3.2
 // 布局控制器：预定义/自定义/保存布局的应用、切换、导入导出与重置。
-// 类型与预定义布局拆分至 ./layoutDefaults，纯函数逻辑拆分至 ./layoutHelpers。
+// 类型与预定义布局拆分至 ./layoutDefaults，纯函数逻辑拆分至 ./layoutHelpers，
+// 存储与导入导出拆分至 ./layoutPersistence。
 
 import { NamespacedStorage } from '../utils/storage';
 import logger from '../utils/logger';
 import elementController from './elementController';
 import {
   PREDEFINED_LAYOUTS,
-  type Layout,
-  type LayoutRule
+  type Layout
 } from './layoutDefaults';
 import { collectAllSelectors, applyLayoutRules, validateLayoutInput } from './layoutHelpers';
+import { loadCustomLayouts, parseImportedLayout, saveCustomLayouts, serializeLayout } from './layoutPersistence';
 
 export type { Layout, LayoutRule } from './layoutDefaults';
 
@@ -22,24 +23,8 @@ class LayoutController {
   constructor() {
     this.currentLayout = null;
     this.storage = new NamespacedStorage('douyin_tool_layout');
-    this.customLayouts = this._loadCustomLayouts();
+    this.customLayouts = loadCustomLayouts(this.storage);
     logger.info('LayoutController 初始化成功');
-  }
-
-  private _loadCustomLayouts(): Record<string, Layout> {
-    try {
-      return this.storage.getJSON<Record<string, Layout>>('custom', {});
-    } catch {
-      return {};
-    }
-  }
-
-  private _saveCustomLayouts(): void {
-    try {
-      this.storage.setJSON('custom', this.customLayouts);
-    } catch (error) {
-      logger.error('保存自定义布局失败:', error);
-    }
   }
 
   async applyLayout(layoutName: string): Promise<boolean> {
@@ -66,13 +51,11 @@ class LayoutController {
 
   async resetLayout(): Promise<boolean> {
     try {
-      const allSelectors = collectAllSelectors(PREDEFINED_LAYOUTS);
-      for (const selector of allSelectors) {
-        await elementController.resetElementStyle(selector);
-      }
-
-      const customSelectors = collectAllSelectors(this.customLayouts);
-      for (const selector of customSelectors) {
+      const selectors = new Set([
+        ...collectAllSelectors(PREDEFINED_LAYOUTS),
+        ...collectAllSelectors(this.customLayouts),
+      ]);
+      for (const selector of selectors) {
         await elementController.resetElementStyle(selector);
       }
 
@@ -127,7 +110,7 @@ class LayoutController {
         createdAt: new Date().toISOString()
       };
 
-      this._saveCustomLayouts();
+      saveCustomLayouts(this.storage, this.customLayouts);
       logger.info(`布局保存成功: ${layoutName}`);
       return true;
     } catch (error) {
@@ -149,11 +132,12 @@ class LayoutController {
       }
 
       if (this.currentLayout === layoutName) {
-        this.resetLayout();
+        // resetLayout 是异步的，这里显式忽略返回的 Promise，避免浮空调用告警
+        void this.resetLayout();
       }
 
       delete this.customLayouts[layoutName];
-      this._saveCustomLayouts();
+      saveCustomLayouts(this.storage, this.customLayouts);
 
       logger.info(`布局删除成功: ${layoutName}`);
       return true;
@@ -164,35 +148,17 @@ class LayoutController {
   }
 
   importLayout(jsonString: string): boolean {
-    try {
-      const layout = JSON.parse(jsonString) as Layout;
+    const layout = parseImportedLayout(jsonString);
+    if (!layout) return false;
 
-      if (!layout.name || !layout.rules) {
-        throw new Error('布局数据格式无效');
-      }
-
-      layout.importedAt = new Date().toISOString();
-      this.customLayouts[layout.name] = layout;
-      this._saveCustomLayouts();
-
-      logger.info(`布局导入成功: ${layout.label || layout.name}`);
-      return true;
-    } catch (error) {
-      logger.error('导入布局失败:', error);
-      return false;
-    }
+    this.customLayouts[layout.name] = layout;
+    saveCustomLayouts(this.storage, this.customLayouts);
+    logger.info(`布局导入成功: ${layout.label || layout.name}`);
+    return true;
   }
 
   exportLayout(layoutName: string): string | null {
-    try {
-      const layout = PREDEFINED_LAYOUTS[layoutName] || this.customLayouts[layoutName];
-      if (!layout) return null;
-
-      return JSON.stringify(layout, null, 2);
-    } catch (error) {
-      logger.error(`导出布局失败 (${layoutName}):`, error);
-      return null;
-    }
+    return serializeLayout(PREDEFINED_LAYOUTS[layoutName] || this.customLayouts[layoutName]);
   }
 }
 

@@ -1,4 +1,4 @@
-// src/i18n/locales/zh-CN.ts v2.3.1
+// src/i18n/locales/zh-CN.ts v2.3.2
 // 简体中文字典。
 
 import type { I18nResource } from '../types';
@@ -125,6 +125,15 @@ export const ZH_CN: I18nResource = {
   'status.ruleSaved': '规则已更新',
   'status.ruleDeleted': '规则已删除',
   'status.rulesReset': '已清空全部规则',
+  'settings.confirm.resetRules': '确定清空全部自定义规则与内置规则开关吗？',
+  'settings.confirm.deleteRule': '确定删除规则「{name}」吗？',
+  'settings.confirm.resetConfig': '确定恢复全部默认设置吗？',
+  'settings.confirm.dangerousScript': '警告：检测到可能的危险代码，是否继续保存？',
+  'settings.error.invalidConfig': '配置验证失败：',
+  'settings.error.saveFailed': '保存设置失败，请重试',
+  'picker.tip': '点击任意元素创建规则',
+  'picker.keys': 'Alt 选父级 · Esc 取消',
+  'picker.hits': '{tag} · {desc} · 命中 {count} 个',
   'test.running': '正在运行测试...',
   'test.passed': '测试通过',
   'test.failed': '测试失败',

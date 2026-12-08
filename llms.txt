@@ -5,7 +5,7 @@
 ## 规范信息
 
 - 仓库：https://github.com/sutchan/douyin-ui-customizer
-- 最新版本：2.3.1
+- 最新版本：2.3.2
 - 许可证：AGPL-3.0
 - 主要语言：TypeScript
 - 安装包：https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js
@@ -39,7 +39,7 @@ Douyin Web UI Customizer 是一个运行在 Tampermonkey / Greasemonkey 中的�
 
 ## 引用
 
-SutChan. (2026). *Douyin Web UI Customizer* (Version 2.3.1) [Computer software]. https://github.com/sutchan/douyin-ui-customizer
+SutChan. (2026). *Douyin Web UI Customizer* (Version 2.3.2) [Computer software]. https://github.com/sutchan/douyin-ui-customizer
 
 ## 说明
 

@@ -1,4 +1,4 @@
-// src/ui_manager/settingsSaver.ts v2.3.1
+// src/ui_manager/settingsSaver.ts v2.3.2
 // 面板表单 -> 配置：收集字段、校验、持久化、同步规则开关并立即应用。
 
 import logger from '../utils/logger';
@@ -7,6 +7,8 @@ import type { Config } from '../config';
 import type { SettingsHost } from '../ui/types';
 import visibilityEngine from '../visibility/engine';
 import { validateConfig } from '../configCore';
+import { t } from '../i18n';
+import { clampNumber } from '../utils/sanitize';
 import { isDangerousScript } from './customAsset';
 
 function readCheckbox(panel: HTMLElement, id: string): boolean | null {
@@ -76,13 +78,16 @@ export function collectSettingsFromPanel(panel: HTMLElement, config: Config): vo
   const color = readValue(panel, 'danmaku-color');
   const opacity = readValue(panel, 'danmaku-opacity');
   const maxLines = readValue(panel, 'danmaku-maxLines');
-  if (fontSize !== null) config.liveUI.danmaku.fontSize = parseInt(fontSize, 10);
+  // 输入框可能被清空：统一收敛到合法区间，避免写入 NaN 造成样式失效
+  config.liveUI.danmaku.fontSize = clampNumber(fontSize, 12, 36, config.liveUI.danmaku.fontSize ?? 16);
   if (color !== null) config.liveUI.danmaku.color = color.toUpperCase();
-  if (opacity !== null) config.liveUI.danmaku.opacity = parseFloat(opacity);
-  if (maxLines !== null) config.liveUI.danmaku.maxLines = parseInt(maxLines, 10);
+  config.liveUI.danmaku.opacity = clampNumber(opacity, 0.1, 1, config.liveUI.danmaku.opacity ?? 0.8);
+  config.liveUI.danmaku.maxLines = clampNumber(maxLines, 1, 10, config.liveUI.danmaku.maxLines ?? 5);
 
   const volume = readValue(panel, 'live-volume');
-  if (volume !== null) config.liveUI.volume = parseInt(volume, 10);
+  if (volume !== null) {
+    config.liveUI.volume = clampNumber(volume, 0, 100, config.liveUI.volume ?? 100);
+  }
 
   if (!config.videoUI) config.videoUI = {} as Config['videoUI'];
   if (!config.videoUI.playback) config.videoUI.playback = {} as Config['videoUI']['playback'];
@@ -96,7 +101,7 @@ function confirmScripts(scriptText: string): boolean {
   if (!scriptText.trim()) return true;
   if (typeof confirm !== 'function') return true;
   if (isDangerousScript(scriptText)) {
-    return confirm('警告：检测到可能的危险代码，是否继续保存？');
+    return confirm(t('settings.confirm.dangerousScript'));
   }
   return true;
 }
@@ -110,7 +115,7 @@ export async function saveSettings(uiManager: SettingsHost, panel: HTMLElement):
 
     const result = validateConfig(config);
     if (!result.valid) {
-      if (typeof alert === 'function') alert('配置验证失败：\n' + result.issues.join('\n'));
+      if (typeof alert === 'function') alert(`${t('settings.error.invalidConfig')}\n${result.issues.join('\n')}`);
       return false;
     }
 
@@ -126,7 +131,7 @@ export async function saveSettings(uiManager: SettingsHost, panel: HTMLElement):
     return true;
   } catch (error) {
     logger.error('保存设置失败:', error);
-    if (typeof alert === 'function') alert('保存设置失败，请重试');
+    if (typeof alert === 'function') alert(t('settings.error.saveFailed'));
     return false;
   }
 }

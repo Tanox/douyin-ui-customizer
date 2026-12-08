@@ -1,19 +1,24 @@
-// src/utils/performanceMonitor.ts v2.3.1
+// src/utils/performanceMonitor.ts v2.3.2
 // 性能监控器实现：FPS / 内存 / 执行时间采集与健康检查。
+// 采样循环、有界历史与读数拆分至 ./performanceSampling。
 
 import logger from './logger';
 import type {
   PerformanceMonitorOptions,
   MemoryInfo,
-  MemoryRecord,
   PerformanceHealth,
   WatchResult,
-  FpsRecord,
-  ExecutionTimeRecord,
-  RenderTimeRecord,
   PerformanceMetrics
 } from './performanceTypes';
 import { computeHealth, createWatcher, averageOf, buildMetricsSnapshot, emptyMetrics, formatReport } from './performanceReporting';
+import {
+  MAX_TIMING_HISTORY,
+  createFpsRecord,
+  createMemoryRecord,
+  pushBounded,
+  readMemory,
+  startFpsLoop,
+} from './performanceSampling';
 
 class PerformanceMonitor {
   private enableFpsMonitor: boolean;
@@ -23,8 +28,6 @@ class PerformanceMonitor {
   private isMonitoring: boolean;
   private fpsMonitorId: number | null;
   private memoryMonitorId: ReturnType<typeof setInterval> | null;
-  private lastTime: number;
-  private frameCount: number;
   private fpsHistory: number[];
   private maxFpsHistory: number;
 
@@ -43,25 +46,22 @@ class PerformanceMonitor {
     this.isMonitoring = false;
     this.fpsMonitorId = null;
     this.memoryMonitorId = null;
-
-    this.lastTime = 0;
-    this.frameCount = 0;
     this.fpsHistory = [];
     this.maxFpsHistory = 60;
   }
 
   startMonitoring(): void {
     if (this.isMonitoring) return;
-
     this.isMonitoring = true;
 
-    if (this.enableFpsMonitor && typeof window.requestAnimationFrame === 'function') {
-      this.lastTime = performance.now();
-      this.frameCount = 0;
-      this._startFpsMonitoring();
+    if (this.enableFpsMonitor) {
+      this.fpsMonitorId = startFpsLoop({
+        isActive: () => this.isMonitoring,
+        onSample: fps => this._recordFps(fps),
+      });
     }
 
-    if (this.enableMemoryMonitor && (performance as unknown as { memory: MemoryInfo }).memory) {
+    if (this.enableMemoryMonitor && readMemory()) {
       this.memoryMonitorId = setInterval(() => {
         this._collectMemoryMetrics();
       }, this.sampleInterval);
@@ -73,60 +73,26 @@ class PerformanceMonitor {
 
     this.isMonitoring = false;
 
-    if (this.fpsMonitorId) {
+    if (this.fpsMonitorId !== null) {
       cancelAnimationFrame(this.fpsMonitorId);
       this.fpsMonitorId = null;
     }
 
-    if (this.memoryMonitorId) {
+    if (this.memoryMonitorId !== null) {
       clearInterval(this.memoryMonitorId);
       this.memoryMonitorId = null;
     }
   }
 
-  private _startFpsMonitoring(): void {
-    if (!this.isMonitoring) return;
-
-    this.fpsMonitorId = requestAnimationFrame((currentTime) => {
-      this.frameCount++;
-      const deltaTime = currentTime - this.lastTime;
-
-      if (deltaTime >= 1000) {
-        const fps = Math.round((this.frameCount * 1000) / deltaTime);
-        this._recordFps(fps);
-
-        this.frameCount = 0;
-        this.lastTime = currentTime;
-      }
-
-      this._startFpsMonitoring();
-    });
-  }
-
   private _recordFps(fps: number): void {
-    this.fpsHistory.push(fps);
-    if (this.fpsHistory.length > this.maxFpsHistory) {
-      this.fpsHistory.shift();
-    }
-
-    this.metrics.fps.push({
-      timestamp: Date.now(),
-      value: fps
-    });
+    pushBounded(this.fpsHistory, fps, this.maxFpsHistory);
+    pushBounded(this.metrics.fps, createFpsRecord(fps));
   }
 
   private _collectMemoryMetrics(): void {
-    const memory = (performance as unknown as { memory: MemoryInfo }).memory;
-    if (!memory) return;
-
-    const memoryInfo: MemoryRecord = {
-      timestamp: Date.now(),
-      usedJSHeapSize: memory.usedJSHeapSize,
-      totalJSHeapSize: memory.totalJSHeapSize,
-      jsHeapSizeLimit: memory.jsHeapSizeLimit
-    };
-
-    this.metrics.memory.push(memoryInfo);
+    const info = readMemory();
+    if (!info) return;
+    pushBounded(this.metrics.memory, createMemoryRecord(info));
   }
 
   measureExecutionTime<T>(id: string, fn: () => T): T {
@@ -139,11 +105,7 @@ class PerformanceMonitor {
       if (!this.metrics.executionTimes[id]) {
         this.metrics.executionTimes[id] = [];
       }
-
-      this.metrics.executionTimes[id].push({
-        timestamp: Date.now(),
-        duration
-      });
+      pushBounded(this.metrics.executionTimes[id], { timestamp: Date.now(), duration }, MAX_TIMING_HISTORY);
 
       return result;
     } catch (error) {
@@ -157,10 +119,7 @@ class PerformanceMonitor {
 
     return (): number => {
       const duration = performance.now() - startTime;
-      this.metrics.renderTimes.push({
-        timestamp: Date.now(),
-        duration
-      });
+      pushBounded(this.metrics.renderTimes, { timestamp: Date.now(), duration }, MAX_TIMING_HISTORY);
       return duration;
     };
   }
@@ -175,7 +134,7 @@ class PerformanceMonitor {
   }
 
   getMemoryInfo(): MemoryInfo | null {
-    const memory = (performance as unknown as { memory: MemoryInfo }).memory;
+    const memory = readMemory();
     if (!memory) return null;
 
     return {

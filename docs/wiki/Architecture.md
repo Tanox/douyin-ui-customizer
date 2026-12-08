@@ -28,10 +28,13 @@
 src/visibility/
 ├── types.ts         页面、规则、快照类型
 ├── pages.ts         路由识别、页面 class 同步、SPA 监听
-├── selector.ts      选择器校验、反推、查询、高亮
+├── selector.ts      选择器校验、命中统计、高亮
+├── selectorGenerate.ts  从元素反推稳定选择器、元素描述
 ├── css.ts           规则 -> CSS、转义、统计
 ├── engine.ts        样式注入、刷新调度、规则 CRUD、快照
+├── styleTag.ts      唯一的 <style> 标签与变更事件广播
 ├── picker.ts        页面元素拾取器（高亮、点击、Alt 父级、Esc 取消）
+├── pickerDom.ts     拾取器骨架与脚本自身 UI 忽略判断
 ├── catalog/         内置规则库（按站点/页面拆分）
 │   ├── index.ts
 │   ├── feed.ts
@@ -45,6 +48,8 @@ src/visibility/
     ├── transfer.ts
     └── index.ts
 ```
+
+主题、面板与工具模块同样按职责拆分：`styles/themeCatalog.ts`（主题注册表）、`styles/themeOperations.ts`（CSS 生成与变量白名单）、`ui_manager/styles/{panelCss,pickerCss}.ts`（样式分片）、`utils/sanitize.ts`（不可信输入清洗）、`utils/performanceSampling.ts`（FPS / 内存采样）。所有源文件均保持在 200 行以内，由 `npm run lint` 兜底。
 
 ## 数据模型
 

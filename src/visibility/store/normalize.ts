@@ -1,4 +1,4 @@
-// src/visibility/store/normalize.ts v2.3.1
+// src/visibility/store/normalize.ts v2.3.2
 // 规则数据整形：把不可信的持久化/导入数据洗成合法结构，并提供旧版开关映射。
 
 import { PAGE_SCOPES, isPageType } from '../pages';

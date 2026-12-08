@@ -1,4 +1,4 @@
-// src/utils/autoExecutorClicker.ts v2.3.1
+// src/utils/autoExecutorClicker.ts v2.3.2
 // 按钮点击执行（纯函数，接受状态参数，独立自 AutoExecutor 实例）。
 
 import logger from './logger';
@@ -6,11 +6,12 @@ import eventEmitter from './eventEmitter';
 import { getElementSelector } from './autoExecutor/helpers';
 import type { AutoExecutorOptions, ExecutionRecord, ButtonClickEvent } from './autoExecutorTypes';
 
-// 向执行历史追加记录
+// 向执行历史追加记录（超出上限时丢弃最旧记录，保留最新点击）
 function pushHistory(history: ExecutionRecord[], record: ExecutionRecord, maxSize: number): void {
   history.push(record);
-  if (history.length > maxSize) {
-    history.length = maxSize;
+  const overflow = history.length - maxSize;
+  if (overflow > 0) {
+    history.splice(0, overflow);
   }
 }
 

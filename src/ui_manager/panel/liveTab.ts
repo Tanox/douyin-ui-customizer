@@ -1,4 +1,4 @@
-// src/ui_manager/panel/liveTab.ts v2.3.1
+// src/ui_manager/panel/liveTab.ts v2.3.2
 // 「直播」标签页：直播间元素开关与弹幕样式 / 音量设置。
 
 import { t } from '../../i18n';

@@ -1,5 +1,45 @@
 # 抖音UI定制器版本历史
 
+## 2.3.2 (2026-12-08)
+
+- **修复（fix）**：设置面板页签与标题受抖音全局样式影响
+  - 页签栏与标题强制使用面板主题色、固定高度与层级，避免暗色下「通用 / 视频 / 直播 / 高级」不可见、激活页签被裁切
+  - 复选框、单选按钮重置尺寸与外观，避免被宿主页面的 `input` 样式放大
+  - 面板标题、页签、内容区、页脚建立独立层叠上下文，避免内容区覆盖头部
+- **修复（fix）**：页面元素工具栏与规则状态
+  - 拾取、添加、导入导出、清空按钮改为两列网格，主操作独占一行
+  - 规则状态徽标限制最大宽度并省略，避免挤压规则名称与选择器
+- **修复（fix）**：一键安装页（`install.html`）链路失效
+  - 脚本路径由已废弃的 `dist/` 改为 `build/douyin_ui_customizer.user.js`
+  - 移除对中文内容会抛 `InvalidCharacterError` 的 `btoa` data URL，改为油猴拦截导航 / 本地打开时下载文件
+  - 版本号改为读取产物 `@version`，不再写死；补充 `#install-*` 语义化 id 与状态提示
+- **安全（security）**：导入数据不再能注入任意样式
+  - 弹幕颜色、字号、透明度、最大行数、音量统一走 `utils/sanitize` 白名单与区间收敛，导入配置无法撑破 CSS 声明
+  - 主题名、CSS 变量名与变量值增加标识符 / 值白名单（`themeCatalog`、`themeOperations`），导入主题 JSON 不能注入 `body{...}` 或 `url()`
+  - 布局导入整形：只接受字符串样式、限制规则条数、丢弃非法规则
+  - 自定义脚本重复应用先清理旧节点并对重复行去重，避免同一脚本被反复执行
+- **修复（fix）**：健壮性与性能
+  - 保存设置后状态栏被版本号覆盖 → 重渲染时保留「设置已保存」
+  - 性能监控的 FPS / 内存 / 耗时历史改为有界采样（180 / 60 条），长时间挂机不再持续增长
+  - 自动执行历史改为「保留最新」，修复原实现超限后丢弃新记录的问题
+  - 弹幕数值输入被清空时写入 `NaN` 的问题，统一回退到上一次有效值
+  - 拾取器文案接入 i18n，退出时取消挂起的 `requestAnimationFrame`
+- **重构（refactor）**：继续拆分超 200 行文件，公开导出契约不变
+  - `themeManager.ts` → `themeCatalog.ts`（注册表操作）+ 精简管理器
+  - `performanceMonitor.ts` → `performanceSampling.ts`（FPS 循环 / 内存采样 / 有界 push）
+  - `selector.ts` → `selectorGenerate.ts`（选择器反推与元素描述）
+  - `engine.ts` → `styleTag.ts`（样式标签与变更事件广播）
+  - `elementController.ts` → `elementTransitions.ts`（过渡与原始样式快照）
+  - `elementsTab.ts` → `elementsToolbar.ts`（拾取 / 导入导出 / 清空工具栏）
+  - `layoutController.ts` → `layoutPersistence.ts`（自定义布局读写与导入导出）
+  - `injectStyles.ts` → `styles/panelCss.ts` + `styles/pickerCss.ts`（样式文本分片）
+  - `picker.ts` → `pickerDom.ts`（拾取器骨架与忽略判断）
+- **工程（chore）**：新增规范门禁脚本
+  - `npm run lint`：源文件 200 行上限、禁止 `console.log` / `debugger` / `@ts-ignore`
+  - `npm run typecheck`、`npm run verify`（版本 + 类型 + lint + 测试）
+  - 新增 `tests/sanitize.test.ts`、`tests/security.test.ts`，覆盖清洗工具与注入防护
+- **验证（test）**：`tsc --noEmit` 0 错误；10 个测试套件 / 63 个用例全部通过；浅色与深色主题均在模拟宿主全局样式下完成截图复核
+
 ## 2.3.1 (2026-12-08)
 
 - **修复（fix）**: 设置面板暗色主题对比度

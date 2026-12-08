@@ -1,4 +1,4 @@
-// src/utils/dom/events.ts v2.3.1
+// src/utils/dom/events.ts v2.3.2
 // 事件绑定辅助函数（add/remove/delegate），拆分自 dom.ts
 
 import logger from '../logger';

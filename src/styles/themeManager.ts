@@ -1,13 +1,22 @@
-// src/styles/themeManager.ts v2.3.1
+// src/styles/themeManager.ts v2.3.2
 // 主题管理器实现：主题切换、注册、导入导出、预览与重置。
+// 注册表相关操作拆分至 ./themeCatalog，纯函数（CSS 生成等）在 ./themeOperations。
 
 import logger from '../utils/logger';
 import { injectStyle } from '../utils/dom';
 import { NamespacedStorage } from '../utils/storage';
 import { DEFAULT_THEMES } from './defaultThemes';
-import type { Theme, ThemeVariables, ThemeConfig } from './themeTypes';
-import { buildThemeCss, createThemeFromConfig, generatePreviewStyle, applyThemeStylesToElement } from './themeOperations';
-import { serializeTheme, parseThemeJson } from './themeIO';
+import type { Theme, ThemeConfig } from './themeTypes';
+import { buildThemeCss, createThemeFromConfig, applyThemeClass } from './themeOperations';
+import {
+  applyThemeToElementFrom,
+  exportThemeFrom,
+  getThemeFrom,
+  importThemeInto,
+  previewThemeFrom,
+  registerThemeInto,
+  removeThemeFrom,
+} from './themeCatalog';
 
 class ThemeManager {
   private themes: Record<string, Theme>;
@@ -60,10 +69,7 @@ class ThemeManager {
 
       this.storage.setItem('current', themeName);
 
-      document.body.classList.remove(
-        ...Object.keys(this.themes).map(t => `douyin-ui-customizer-theme-${t}`)
-      );
-      document.body.classList.add(`douyin-ui-customizer-theme-${themeName}`);
+      applyThemeClass(document.body, Object.keys(this.themes), themeName);
 
       logger.info(`主题切换到 ${theme.label} (${themeName})`);
       return true;
@@ -85,7 +91,6 @@ class ThemeManager {
     try {
       const theme = createThemeFromConfig(themeConfig);
       this.registerTheme(theme);
-      logger.info(`创建新主题成功: ${themeConfig.label}`);
       return themeConfig.name;
     } catch (error) {
       logger.error('创建主题失败:', error);
@@ -95,23 +100,13 @@ class ThemeManager {
 
   deleteTheme(themeName: string): boolean {
     try {
-      if (DEFAULT_THEMES[themeName]) {
-        logger.warn(`不能删除默认主题: ${themeName}`);
-        return false;
+      if (DEFAULT_THEMES[themeName] || !this.themes[themeName]) {
+        return removeThemeFrom(this.themes, themeName);
       }
-
-      if (!this.themes[themeName]) {
-        logger.warn(`主题不存在: ${themeName}`);
-        return false;
-      }
-
       if (this.currentTheme === themeName) {
         this.switchTheme('light');
       }
-
-      delete this.themes[themeName];
-      logger.info(`主题删除成功: ${themeName}`);
-      return true;
+      return removeThemeFrom(this.themes, themeName);
     } catch (error) {
       logger.error(`删除主题失败 (${themeName}):`, error);
       return false;
@@ -119,27 +114,12 @@ class ThemeManager {
   }
 
   getTheme(themeName: string): Theme | null {
-    return this.themes[themeName] || null;
+    return getThemeFrom(this.themes, themeName);
   }
 
   registerTheme(theme: Theme): boolean {
     try {
-      if (!theme.name || !theme.variables) {
-        throw new Error('主题配置必须包含name和variables属性');
-      }
-
-      if (typeof theme.variables !== 'object') {
-        throw new Error('variables必须是对象');
-      }
-
-      this.themes[theme.name] = {
-        name: theme.name,
-        label: theme.label || theme.name,
-        variables: { ...theme.variables }
-      };
-
-      logger.info(`新主题注册成功: ${theme.label || theme.name}`);
-      return true;
+      return registerThemeInto(this.themes, theme);
     } catch (error) {
       logger.error('主题注册失败:', error);
       return false;
@@ -147,29 +127,20 @@ class ThemeManager {
   }
 
   exportTheme(themeName: string): string | null {
-    const theme = this.themes[themeName] || null;
-    return serializeTheme(theme);
+    return exportThemeFrom(this.themes, themeName);
   }
 
   importTheme(themeJson: string): boolean {
-    const theme = parseThemeJson(themeJson);
-    if (!theme) return false;
-    return this.registerTheme(theme);
+    return importThemeInto(this.themes, themeJson);
   }
 
   generatePreviewStyle(themeName: string): string | null {
-    const theme = this.themes[themeName];
-    if (!theme) return null;
-
-    return generatePreviewStyle(theme);
+    return previewThemeFrom(this.themes, themeName);
   }
 
   applyThemeToElement(element: HTMLElement, themeName: string): void {
     try {
-      const theme = this.themes[themeName];
-      if (!theme || !element) return;
-
-      applyThemeStylesToElement(element, theme);
+      applyThemeToElementFrom(this.themes, element, themeName);
     } catch (error) {
       logger.error(`应用主题到元素失败:`, error);
     }
@@ -181,9 +152,7 @@ class ThemeManager {
         this.styleElement.parentNode.removeChild(this.styleElement);
       }
 
-      Object.keys(this.themes).forEach(themeName => {
-        document.body.classList.remove(`douyin-ui-customizer-theme-${themeName}`);
-      });
+      applyThemeClass(document.body, Object.keys(this.themes), 'light');
 
       this.themes = { ...DEFAULT_THEMES };
       this.currentTheme = null;

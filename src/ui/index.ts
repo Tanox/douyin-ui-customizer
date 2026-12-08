@@ -1,4 +1,4 @@
-// src/ui/index.ts v2.3.1
+// src/ui/index.ts v2.3.2
 // UI 模块聚合导出
 
 export * from './core/panelDrag';
