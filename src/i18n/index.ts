@@ -1,4 +1,4 @@
-// src/i18n/index.ts v2.3.2
+// src/i18n/index.ts v2.3.3
 // 国际化（i18n）核心模块：维护当前语言并解析文本；中英文字典拆分至 ./locales。
 
 import type { AppConfig } from '../types';

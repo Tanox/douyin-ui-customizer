@@ -1,4 +1,4 @@
-// src/utils/dom/cache.ts v2.3.2
+// src/utils/dom/cache.ts v2.3.3
 // DOM 查询结果缓存与清理逻辑，拆分自 dom.ts
 
 import logger from '../logger';

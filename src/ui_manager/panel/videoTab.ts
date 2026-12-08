@@ -1,4 +1,4 @@
-// src/ui_manager/panel/videoTab.ts v2.3.2
+// src/ui_manager/panel/videoTab.ts v2.3.3
 // 「视频」标签页：视频/图文页常用元素开关，全部映射到全站规则引擎的内置规则。
 
 import { t } from '../../i18n';

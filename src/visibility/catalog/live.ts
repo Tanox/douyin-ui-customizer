@@ -1,4 +1,4 @@
-// src/visibility/catalog/live.ts v2.3.2
+// src/visibility/catalog/live.ts v2.3.3
 // 直播间 / 直播广场的内置元素规则（默认关闭）。
 
 import type { BuiltinRule } from '../types';

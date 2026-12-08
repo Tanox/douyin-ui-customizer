@@ -1,4 +1,4 @@
-// src/visibility/pickerDom.ts v2.3.2
+// src/visibility/pickerDom.ts v2.3.3
 // 元素拾取器的 DOM 结构与忽略判断（与交互逻辑解耦，便于复用与测试）。
 
 import { t } from '../i18n';

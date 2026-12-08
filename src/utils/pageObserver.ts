@@ -1,4 +1,4 @@
-// src/utils/pageObserver.ts v2.3.2
+// src/utils/pageObserver.ts v2.3.3
 // 页面变化入口：v2.3.0 起由全站规则引擎统一处理 SPA 路由与动态内容，
 // 不再对全文档做 attributes/characterData 级 MutationObserver（避免明显性能开销）。
 

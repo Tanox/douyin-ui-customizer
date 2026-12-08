@@ -1,4 +1,4 @@
-// src/controllers/elementTransitions.ts v2.3.2
+// src/controllers/elementTransitions.ts v2.3.3
 // 元素显隐过渡与原始样式快照：把内联样式读写从 ElementController 中拆出，便于复用与测试。
 
 import type { OriginalStyle } from './elementHelpers';

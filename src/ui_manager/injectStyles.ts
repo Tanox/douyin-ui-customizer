@@ -1,4 +1,4 @@
-// src/ui_manager/injectStyles.ts v2.3.2
+// src/ui_manager/injectStyles.ts v2.3.3
 // 自定义器样式入口：汇总面板与拾取器 CSS 并一次性注入（幂等）。
 // CSS 文本拆分至 ./styles/panelCss 与 ./styles/pickerCss，避免单文件过长。
 

@@ -1,4 +1,4 @@
-// src/ui_manager.ts v2.3.2
+// src/ui_manager.ts v2.3.3
 // UI 管理器：单例。负责初始化、构建设置面板、应用视频/直播定制、自定义样式与脚本。
 // 面板渲染拆分至 ./ui_manager/panelRenderer，主题/表单逻辑拆分至 themeApplier/settingsSaver。
 // 具体页面元素查找与显隐逻辑委托给 ./ui/customizations/*。
@@ -13,12 +13,12 @@ import { applyLiveCustomizations as applyLive } from './ui/customizations/liveCu
 import { renderSettingsPanel } from './ui_manager/panelRenderer';
 import { applyTheme, customizeControlBar, customizeDanmaku } from './ui_manager/themeApplier';
 import { makePanelDraggable } from './ui/core/panelDrag';
+import { createToggleButton } from './ui_manager/toggleButton';
 import { injectCustomizerStyles } from './ui_manager/injectStyles';
 import { applyCustomStyles, applyCustomScripts } from './ui_manager/customAsset';
 import AutoTestController from './controllers/autoTestController';
 import visibilityEngine from './visibility/engine';
 import type { VisibilitySnapshot } from './visibility/types';
-import { t } from './i18n';
 
 class UIManagerImpl {
   private settingsPanel: HTMLElement | null = null;
@@ -64,13 +64,7 @@ class UIManagerImpl {
 
   public showToggleButton(): void {
     if (this.toggleButton) return;
-    const button = document.createElement('button');
-    button.id = 'douyin-customizer-toggle';
-    button.className = 'dy-toggle-btn';
-    button.setAttribute('data-dy-ignore', '');
-    button.title = t('app.name');
-    button.textContent = t('app.shortName');
-    button.addEventListener('click', () => this.showSettingsPanel());
+    const button = createToggleButton(() => this.showSettingsPanel());
     document.body.appendChild(button);
     this.toggleButton = button;
   }

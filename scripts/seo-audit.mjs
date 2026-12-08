@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * GitHub 仓库 SEO / GEO 自检脚本（v2.3.2）
+ * GitHub 仓库 SEO / GEO 自检脚本（v2.3.3）
  * 用法：node scripts/seo-audit.mjs
  * 可选：GITHUB_REPO=douyin-ui-customizer GITHUB_OWNER=sutchan
  * 无依赖，使用 GitHub 公共 API 与页面 HTML；未认证时受 60 次/小时限流。

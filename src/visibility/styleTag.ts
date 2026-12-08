@@ -1,4 +1,4 @@
-// src/visibility/styleTag.ts v2.3.2
+// src/visibility/styleTag.ts v2.3.3
 // 显隐样式标签的创建与变更事件广播（与引擎状态解耦，便于测试与复用）。
 
 import logger from '../utils/logger';

@@ -1,4 +1,4 @@
-// src/i18n/locales/en-US.ts v2.3.2
+// src/i18n/locales/en-US.ts v2.3.3
 // English dictionary.
 
 import type { I18nResource } from '../types';

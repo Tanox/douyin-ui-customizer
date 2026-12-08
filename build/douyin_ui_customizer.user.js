@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         抖音 Web UI 定制器
 // @namespace    https://github.com/sutchan/douyin-ui-customizer
-// @version      2.3.2
+// @version      2.3.3
 // @description  抖音网页版全站 UI 定制：可视化拾取任意页面元素并显示/隐藏，支持按页面规则、视频/直播净化、弹幕样式与深色主题
 // @author       SutChan (https://github.com/sutchan)
 // @match        https://www.douyin.com/*
@@ -85,6 +85,7 @@
 
   // src/utils/storage.ts
   var storage = new NamespacedStorage();
+  var storage_default = storage;
 
   // src/utils/logger.ts
   function isProduction() {
@@ -295,7 +296,7 @@
   var eventEmitter_default = defaultEventEmitter;
 
   // src/version.ts
-  var version = "2.3.2";
+  var version = "2.3.3";
 
   // src/configDefaults.ts
   var CONFIG_KEY = "main";
@@ -4101,6 +4102,121 @@ ${result.issues.join("\n")}`);
     panel.style.top = `${top}px`;
   }
 
+  // src/ui/core/toggleDrag.ts
+  var POSITION_KEY = "toggle_position";
+  var DRAG_THRESHOLD = 5;
+  var BOUND2 = /* @__PURE__ */ new WeakSet();
+  function clampTogglePosition(x, y, width, height, viewportWidth, viewportHeight) {
+    const maxX = Math.max(0, viewportWidth - width);
+    const maxY = Math.max(0, viewportHeight - height);
+    return {
+      x: Math.round(Math.min(Math.max(0, x), maxX)),
+      y: Math.round(Math.min(Math.max(0, y), maxY))
+    };
+  }
+  function readSavedPosition() {
+    const saved = storage_default.getJSON(POSITION_KEY, null);
+    if (!saved || !Number.isFinite(saved.x) || !Number.isFinite(saved.y)) return null;
+    return saved;
+  }
+  function placeButton(button, x, y) {
+    const rect = button.getBoundingClientRect();
+    const position = clampTogglePosition(x, y, rect.width, rect.height, window.innerWidth, window.innerHeight);
+    button.style.right = "auto";
+    button.style.bottom = "auto";
+    button.style.left = `${position.x}px`;
+    button.style.top = `${position.y}px`;
+    return position;
+  }
+  function makeToggleButtonDraggable(button) {
+    if (!button || BOUND2.has(button)) return;
+    BOUND2.add(button);
+    const saved = readSavedPosition();
+    if (saved) {
+      requestAnimationFrame(() => placeButton(button, saved.x, saved.y));
+    }
+    let pointerId = -1;
+    let startX = 0;
+    let startY = 0;
+    let startLeft = 0;
+    let startTop = 0;
+    let moved = false;
+    const onPointerDown = (event) => {
+      if (event.button !== 0 || pointerId !== -1) return;
+      const rect = button.getBoundingClientRect();
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      startY = event.clientY;
+      startLeft = rect.left;
+      startTop = rect.top;
+      moved = false;
+      button.setPointerCapture(pointerId);
+    };
+    const onPointerMove = (event) => {
+      if (event.pointerId !== pointerId) return;
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+      if (!moved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+      if (!moved) {
+        moved = true;
+        button.classList.add("is-dragging");
+        button.style.right = "auto";
+        button.style.bottom = "auto";
+      }
+      event.preventDefault();
+      const position = clampTogglePosition(
+        startLeft + dx,
+        startTop + dy,
+        button.offsetWidth,
+        button.offsetHeight,
+        window.innerWidth,
+        window.innerHeight
+      );
+      button.style.left = `${position.x}px`;
+      button.style.top = `${position.y}px`;
+    };
+    const finishDrag = (event) => {
+      if (event.pointerId !== pointerId) return;
+      if (button.hasPointerCapture(pointerId)) button.releasePointerCapture(pointerId);
+      pointerId = -1;
+      button.classList.remove("is-dragging");
+      if (!moved) return;
+      const rect = button.getBoundingClientRect();
+      storage_default.setJSON(POSITION_KEY, { x: Math.round(rect.left), y: Math.round(rect.top) });
+      button.dataset.dragged = "1";
+      window.setTimeout(() => delete button.dataset.dragged, 250);
+    };
+    button.addEventListener("pointerdown", onPointerDown);
+    button.addEventListener("pointermove", onPointerMove);
+    button.addEventListener("pointerup", finishDrag);
+    button.addEventListener("pointercancel", finishDrag);
+    let resizeTimer = 0;
+    window.addEventListener("resize", () => {
+      if (!button.style.left) return;
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        const rect = button.getBoundingClientRect();
+        placeButton(button, rect.left, rect.top);
+      }, 120);
+    });
+  }
+
+  // src/ui_manager/toggleButton.ts
+  function createToggleButton(onClick) {
+    const button = document.createElement("button");
+    button.id = "douyin-customizer-toggle";
+    button.className = "dy-toggle-btn";
+    button.setAttribute("data-dy-ignore", "");
+    button.title = t("app.name");
+    button.textContent = t("app.shortName");
+    button.addEventListener("click", () => {
+      if (button.dataset.dragged === "1") return;
+      onClick();
+    });
+    makeToggleButtonDraggable(button);
+    return button;
+  }
+
   // src/ui_manager/styles/panelCss.ts
   var PANEL_CSS = `
   .dy-settings-panel {
@@ -4287,10 +4403,12 @@ ${result.issues.join("\n")}`);
   .dy-toggle-btn {
     position: fixed; right: 20px; bottom: 32px; z-index: 99998;
     background: #fe2c55; color: #fff; border: none; border-radius: 999px;
-    padding: 9px 16px; cursor: pointer; font-size: 13px; font-weight: 600;
+    padding: 9px 16px; cursor: grab; font-size: 13px; font-weight: 600;
     box-shadow: 0 6px 18px rgba(254, 44, 85, .35);
+    touch-action: none; user-select: none; -webkit-user-select: none;
   }
   .dy-toggle-btn:hover { filter: brightness(1.05); }
+  .dy-toggle-btn.is-dragging { cursor: grabbing; filter: brightness(1.08); }
   .dy-rule-preview { outline: 2px solid #fe2c55 !important; outline-offset: 2px !important; }
 `;
 
@@ -4414,13 +4532,7 @@ ${PICKER_CSS}`;
     }
     showToggleButton() {
       if (this.toggleButton) return;
-      const button = document.createElement("button");
-      button.id = "douyin-customizer-toggle";
-      button.className = "dy-toggle-btn";
-      button.setAttribute("data-dy-ignore", "");
-      button.title = t("app.name");
-      button.textContent = t("app.shortName");
-      button.addEventListener("click", () => this.showSettingsPanel());
+      const button = createToggleButton(() => this.showSettingsPanel());
       document.body.appendChild(button);
       this.toggleButton = button;
     }

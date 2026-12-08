@@ -1,4 +1,4 @@
-// src/ui_manager/styles/panelCss.ts v2.3.2
+// src/ui_manager/styles/panelCss.ts v2.3.3
 // 设置面板与悬浮按钮样式（CSS 文本，注入逻辑见 ../injectStyles）。
 
 export const PANEL_CSS = `
@@ -186,9 +186,11 @@ export const PANEL_CSS = `
   .dy-toggle-btn {
     position: fixed; right: 20px; bottom: 32px; z-index: 99998;
     background: #fe2c55; color: #fff; border: none; border-radius: 999px;
-    padding: 9px 16px; cursor: pointer; font-size: 13px; font-weight: 600;
+    padding: 9px 16px; cursor: grab; font-size: 13px; font-weight: 600;
     box-shadow: 0 6px 18px rgba(254, 44, 85, .35);
+    touch-action: none; user-select: none; -webkit-user-select: none;
   }
   .dy-toggle-btn:hover { filter: brightness(1.05); }
+  .dy-toggle-btn.is-dragging { cursor: grabbing; filter: brightness(1.08); }
   .dy-rule-preview { outline: 2px solid #fe2c55 !important; outline-offset: 2px !important; }
 `;

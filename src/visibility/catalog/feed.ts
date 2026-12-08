@@ -1,4 +1,4 @@
-// src/visibility/catalog/feed.ts v2.3.2
+// src/visibility/catalog/feed.ts v2.3.3
 // 首页 / 推荐流的内置元素规则（默认关闭，选择器以抖音语义属性为主）。
 
 import type { BuiltinRule } from '../types';

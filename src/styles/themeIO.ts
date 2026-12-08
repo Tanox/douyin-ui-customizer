@@ -1,4 +1,4 @@
-// src/styles/themeIO.ts v2.3.2
+// src/styles/themeIO.ts v2.3.3
 // 主题的序列化与解析（纯函数）。
 
 import logger from '../utils/logger';

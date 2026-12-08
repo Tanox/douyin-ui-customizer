@@ -1,4 +1,4 @@
-// src/visibility/selectorGenerate.ts v2.3.2
+// src/visibility/selectorGenerate.ts v2.3.3
 // 从页面元素反推稳定选择器与元素描述（纯函数，不依赖校验状态）。
 
 const MAX_GROUP_MATCHES = 400;

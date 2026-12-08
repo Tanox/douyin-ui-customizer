@@ -1,4 +1,4 @@
-// src/utils/performanceMonitor.ts v2.3.2
+// src/utils/performanceMonitor.ts v2.3.3
 // 性能监控器实现：FPS / 内存 / 执行时间采集与健康检查。
 // 采样循环、有界历史与读数拆分至 ./performanceSampling。
 

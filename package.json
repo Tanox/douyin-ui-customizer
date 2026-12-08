@@ -1,6 +1,6 @@
 {
   "name": "douyin-ui-customizer",
-  "version": "2.3.2",
+  "version": "2.3.3",
   "description": "抖音 Web 全站 UI 定制油猴脚本：可视化拾取任意页面元素并显示/隐藏，支持按页面规则、视频/直播净化、弹幕样式与主题。",
   "main": "src/main.js",
   "scripts": {

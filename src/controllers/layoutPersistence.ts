@@ -1,4 +1,4 @@
-// src/controllers/layoutPersistence.ts v2.3.2
+// src/controllers/layoutPersistence.ts v2.3.3
 // 自定义布局的读写与导入导出：把存储与 JSON 解析从 LayoutController 中拆出。
 
 import logger from '../utils/logger';

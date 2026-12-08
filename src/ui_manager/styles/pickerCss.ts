@@ -1,4 +1,4 @@
-// src/ui_manager/styles/pickerCss.ts v2.3.2
+// src/ui_manager/styles/pickerCss.ts v2.3.3
 // 元素拾取器样式（CSS 文本，注入逻辑见 ../injectStyles）。
 
 export const PICKER_CSS = `

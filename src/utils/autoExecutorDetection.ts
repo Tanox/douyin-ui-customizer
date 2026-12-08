@@ -1,4 +1,4 @@
-// src/utils/autoExecutorDetection.ts v2.3.2
+// src/utils/autoExecutorDetection.ts v2.3.3
 // 按钮检测与可点击性判定（纯函数，独立自 AutoExecutor 实例）。
 
 import logger from './logger';

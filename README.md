@@ -6,7 +6,7 @@
 [![GitHub forks](https://img.shields.io/github/forks/sutchan/douyin-ui-customizer?style=flat-square)](https://github.com/sutchan/douyin-ui-customizer/network/members)
 [![License](https://img.shields.io/github/license/sutchan/douyin-ui-customizer?style=flat-square)](https://github.com/sutchan/douyin-ui-customizer/blob/main/LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/Tampermonkey-Compatible-green?style=flat-square)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/version-2.3.2-blue.svg?style=flat-square)](./package.json)
+[![Version](https://img.shields.io/badge/version-2.3.3-blue.svg?style=flat-square)](./package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?style=flat-square)](https://www.typescriptlang.org/)
 
 ![抖音 Web UI 定制器社交预览图](./docs/assets/social-preview.jpg)
@@ -43,6 +43,7 @@
 
 | 功能 | 说明 |
 | --- | --- |
+| 悬浮按钮自由拖动 | 按住按钮拖到任意位置，自动限制在可视区域并记忆坐标 |
 | 全站元素显隐 | 首页、视频、图文、直播、直播广场、个人主页、搜索、消息、收藏、音乐、话题、商城、创作者中心、关注页等页面统一支持 |
 | 可视化元素拾取 | 鼠标移到目标元素即可高亮，点击生成选择器；按住 `Alt` 选父级，按 `Esc` 取消 |
 | 按页面生效 | 每条规则可限定在单个页面、多个页面或全站生效，SPA 路由变化自动重算 |
@@ -104,7 +105,7 @@
 
 ### 3. 刷新抖音页面
 
-安装完成后打开 [抖音网页版](https://www.douyin.com/)，刷新页面。页面右下角会出现「抖音定制」悬浮按钮，点击即可打开设置面板。
+安装完成后打开 [抖音网页版](https://www.douyin.com/)，刷新页面。页面右下角会出现「抖音定制」悬浮按钮，按住可拖到任意位置，点击即可打开设置面板；按钮位置会自动记忆。
 
 脚本在文件头声明了 `@updateURL` 与 `@downloadURL`，Tampermonkey 会按自身检查周期自动更新；也可以随时重新打开上面的安装链接手动覆盖安装。
 
@@ -277,7 +278,7 @@ src/
 | 主要语言 | TypeScript |
 | 支持平台 | 抖音网页版（www.douyin.com、live.douyin.com、v.douyin.com） |
 | 核心能力 | 全站任意页面元素显示/隐藏、可视化拾取、按页面规则、视频/直播净化、弹幕样式、主题 |
-| 最新版本 | 2.3.2 |
+| 最新版本 | 2.3.3 |
 | 许可证 | AGPL-3.0 |
 | 仓库地址 | https://github.com/sutchan/douyin-ui-customizer |
 | 安装入口 | https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js |
