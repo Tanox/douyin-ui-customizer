@@ -1,4 +1,4 @@
-// src/visibility/picker.ts v2.3.4
+// src/visibility/picker.ts v2.3.5
 // 元素拾取器：鼠标悬停高亮页面任意元素，点击生成选择器；Alt 选父级，Esc 取消。
 
 import logger from '../utils/logger';

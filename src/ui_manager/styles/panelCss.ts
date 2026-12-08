@@ -1,4 +1,4 @@
-// src/ui_manager/styles/panelCss.ts v2.3.4
+// src/ui_manager/styles/panelCss.ts v2.3.5
 // 设置面板与悬浮按钮样式（CSS 文本，注入逻辑见 ../injectStyles）。
 
 export const PANEL_CSS = `

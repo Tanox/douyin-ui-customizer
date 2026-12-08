@@ -1,5 +1,7 @@
 # 抖音UI定制工具
 
+> **历史快照（2026-12-07）**：本文保留 SEO/GEO 改造前的 README 原貌，其中的旧仓库名、`dist/` 安装路径与 MIT 声明均已过时，仅用于前后对比，不作为当前安装或引用依据。当前版本见根目录 `README.md`。
+
 让抖音网页版更好用！可以隐藏礼物特效、调整弹幕样式、切换主题等。
 
 [![GitHub stars](https://img.shields.io/github/stars/SutChan/douyin_tool?style=flat-square)](https://github.com/SutChan/douyin_tool/stargazers)

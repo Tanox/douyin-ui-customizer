@@ -1,4 +1,4 @@
-// src/styles/themeTypes.ts v2.3.4
+// src/styles/themeTypes.ts v2.3.5
 // 主题系统类型定义。
 
 export interface ThemeVariables {

@@ -1,4 +1,4 @@
-// src/styles/defaultThemes.ts v2.3.4
+// src/styles/defaultThemes.ts v2.3.5
 // 默认主题常量（浅色 / 深色）。
 
 import type { Theme } from './themeTypes';

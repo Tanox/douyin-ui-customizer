@@ -1,9 +1,15 @@
-// src/ui_manager/customAsset.ts v2.3.4
+// src/ui_manager/customAsset.ts v2.3.5
 // 自定义 CSS / 脚本的安全注入逻辑（纯函数，接收配置与事件发射器）。
 
 import logger from '../utils/logger';
 import eventEmitter from '../utils/eventEmitter';
 import type { Config } from '../config';
+
+/** 移除已注入的自定义样式；关闭开关或重置配置时使用 */
+export function clearCustomStyles(): void {
+  const styleElement = document.getElementById('douyin-custom-styles');
+  if (styleElement) styleElement.remove();
+}
 
 // 自定义 CSS：textContent 注入，避免 innerHTML 注入风险
 export function applyCustomStyles(css: string, config: Config): void {

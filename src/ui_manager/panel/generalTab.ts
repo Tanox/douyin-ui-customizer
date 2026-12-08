@@ -1,4 +1,4 @@
-// src/ui_manager/panel/generalTab.ts v2.3.4
+// src/ui_manager/panel/generalTab.ts v2.3.5
 // 「通用」标签页：主题、语言与自动应用设置。
 
 import { t } from '../../i18n';

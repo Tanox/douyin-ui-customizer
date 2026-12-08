@@ -6,7 +6,7 @@
 [![GitHub forks](https://img.shields.io/github/forks/sutchan/douyin-ui-customizer?style=flat-square)](https://github.com/sutchan/douyin-ui-customizer/network/members)
 [![License](https://img.shields.io/github/license/sutchan/douyin-ui-customizer?style=flat-square)](https://github.com/sutchan/douyin-ui-customizer/blob/main/LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/Tampermonkey-Compatible-green?style=flat-square)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/version-2.3.4-blue.svg?style=flat-square)](./package.json)
+[![Version](https://img.shields.io/badge/version-2.3.5-blue.svg?style=flat-square)](./package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?style=flat-square)](https://www.typescriptlang.org/)
 
 ![抖音 Web UI 定制器社交预览图](./docs/assets/social-preview.jpg)
@@ -48,7 +48,7 @@
 | 可视化元素拾取 | 鼠标移到目标元素即可高亮，点击生成选择器；按住 `Alt` 选父级，按 `Esc` 取消 |
 | 按页面生效 | 每条规则可限定在单个页面、多个页面或全站生效，SPA 路由变化自动重算 |
 | 显示 / 隐藏双向控制 | 支持 `display:none`（移除布局）与 `visibility:hidden`（保留占位）两种隐藏方式；也可强制显示被页面隐藏的元素 |
-| 内置规则库 | 60+ 条常用规则，全部默认关闭，避免误伤；可在「页面元素」中搜索、筛选、预览命中数 |
+| 内置规则库 | 63 条常用规则，全部默认关闭，避免误伤；可在「页面元素」中搜索、筛选、预览命中数 |
 | 自定义规则 | 新增、编辑、删除、启用/禁用；支持导入导出 JSON，方便备份和分享 |
 | 视频页定制 | 隐藏点赞、评论、分享、收藏、作者信息、音乐信息、描述、推荐、顶栏、侧边栏、评论区、播放控制栏等 |
 | 直播页定制 | 隐藏礼物特效、礼物面板、聊天区、聊天输入框、榜单、在线人数、进场动画、弹幕层、底部工具栏等 |
@@ -116,11 +116,11 @@
 
 点击页面右下角的悬浮按钮，面板分为五个标签页：
 
-- **通用**：主题、语言、自动播放、自动静音、自定义 CSS / 脚本。
-- **视频**：视频 / 图文页元素开关与播放行为。
+- **通用**：主题、语言、自动应用设置。
+- **视频**：视频 / 图文页元素开关、自动播放与自动静音。
 - **直播**：直播间元素开关、弹幕样式、音量。
 - **页面元素**：全站规则管理、元素拾取、内置规则、自定义规则、导入导出。
-- **高级**：配置导入导出、运行自检、版本信息。
+- **高级**：自定义 CSS / 脚本、配置导入导出、重置、运行自检。
 
 ### 隐藏任意页面元素（推荐）
 
@@ -280,7 +280,7 @@ src/
 | 主要语言 | TypeScript |
 | 支持平台 | 抖音网页版（www.douyin.com、live.douyin.com、v.douyin.com） |
 | 核心能力 | 全站任意页面元素显示/隐藏、可视化拾取、按页面规则、视频/直播净化、弹幕样式、主题 |
-| 最新版本 | 2.3.4 |
+| 最新版本 | 2.3.5 |
 | 许可证 | AGPL-3.0 |
 | 仓库地址 | https://github.com/sutchan/douyin-ui-customizer |
 | 安装入口 | https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js |

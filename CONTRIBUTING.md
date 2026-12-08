@@ -79,10 +79,10 @@ npx tsc --noEmit
 
 ## 发布流程（维护者）
 
-1. 更新 `VERSION` 与 `CHANGELOG.md`。
-2. 运行 `npm run version:sync`，确认版本号在各处一致。
-3. 运行 `npm test`、`npx tsc --noEmit`、`npm run build`。
-4. 提交并推送 `main`，创建 `vX.Y.Z` 标签与 Release。
+1. 按 SemVer 选择升级类型并执行 `npm run release:patch|minor|major`；该命令更新根目录 `VERSION` 并自动同步全部派生文件。
+2. 更新 `CHANGELOG.md`，并在 `docs/release-notes-vX.Y.Z.md` 写入发布说明与 SHA-256。
+3. 运行 `npm run verify`（版本一致性 + 类型 + 规范 + 测试），再运行 `npm run build`。
+4. 提交并推送 `main`，创建 `vX.Y.Z` 标签与 GitHub Release，上传 `build/douyin_ui_customizer.user.js`。
 5. 在 Release 说明中附安装链接、变更摘要与校验值。
 
 ## 联系方式

@@ -1,4 +1,4 @@
-// src/ui/core/toggleDrag.ts v2.3.4
+// src/ui/core/toggleDrag.ts v2.3.5
 // 悬浮定制按钮拖拽：Pointer Events 同时支持鼠标与触屏，位置持久化并限制在可视区域内。
 
 import storage from '../../utils/storage';

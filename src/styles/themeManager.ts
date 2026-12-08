@@ -1,4 +1,4 @@
-// src/styles/themeManager.ts v2.3.4
+// src/styles/themeManager.ts v2.3.5
 // 主题管理器实现：主题切换、注册、导入导出、预览与重置。
 // 注册表相关操作拆分至 ./themeCatalog，纯函数（CSS 生成等）在 ./themeOperations。
 

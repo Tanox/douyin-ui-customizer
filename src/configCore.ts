@@ -1,4 +1,4 @@
-// src/configCore.ts v2.3.4
+// src/configCore.ts v2.3.5
 // 配置纯函数逻辑：合并、迁移、校验、嵌套读取、安全解析（不依赖模块级状态）。
 
 import logger from './utils/logger';

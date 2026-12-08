@@ -325,3 +325,22 @@ GITHUB_TOKEN=... node scripts/seo-audit.mjs → 45 项 PASS / 0 WARN / 0 FAIL
 - **搜索引擎收录**：按第 6 节 7 / 30 天节奏记录 `site:github.com/sutchan/douyin-ui-customizer` 与品牌词收录。
 - **社交平台缓存**：如分享卡片仍显示旧图，用各平台调试器重新抓取。
 
+### 9.5 后续版本同步（v2.3.5，2026-12-08）
+
+SEO 基线（9.1–9.3）记录的是 v2.3.0 时点。此后仓库连续发布 v2.3.1–v2.3.4，代码继续推进到 v2.3.5，页面事实同步如下：
+
+| 项目 | v2.3.5 当前值 |
+| --- | --- |
+| 代码版本 | `2.3.5`（`VERSION`、`package.json`、`src/version.ts` 一致） |
+| 构建产物 | 185,319 字节，`@version 2.3.5` |
+| 构建产物 SHA-256 | `103021C1C7B21C39DEA39198FE24468FFE47ECC6A4DE8905A07DC296B75522D1` |
+| 最新 Release | `v2.3.4`（说明 1,545 字符，附件 183,011 字节）；v2.3.5 构建已完成，等待发布 |
+| README | 8,825 字符 / 14 H2 / 16 H3 / 8 组 FAQ |
+| 内置规则 | 63 条，新增 `live.giftBar` 底部礼物栏规则 |
+| 交互更新 | 悬浮按钮支持鼠标与触屏拖动、视口限制与位置记忆 |
+| 安装链接 | 本地构建 `@version 2.3.5`；远端 Raw 在推送后生效 |
+| 测试 | 12 个 Jest 套件 / 72 个用例通过 |
+| SEO 自检 | 44 PASS / 1 WARN / 0 FAIL（WARN 为 v2.3.5 Release 尚未发布） |
+
+新增能力已在 README、Wiki（Home、User-Guide、FAQ）、`llms.txt`、`CHANGELOG.md` 与 `docs/release-notes-v2.3.5.md` 中同步；`CITATION.cff`、`package.json`、`src/version.ts` 均由 `VERSION` 派生为 2.3.5。
+

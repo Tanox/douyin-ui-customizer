@@ -1,4 +1,4 @@
-// src/visibility/catalog/site/global.ts v2.3.4
+// src/visibility/catalog/site/global.ts v2.3.5
 // 全站公共区域规则：顶部导航、搜索框、头像、登录弹窗、广告等。
 
 import type { BuiltinRule } from '../../types';
@@ -9,7 +9,7 @@ export const SITE_GLOBAL_RULES: BuiltinRule[] = [
     label: '隐藏全站顶部导航',
     labelEn: 'Hide global top nav',
     group: 'site',
-    selector: '[data-e2e="top-nav"], [data-e2e="site-nav"], [data-e2e="global-header"]',
+    selector: '#douyin-header, header[data-e2e="header"], [data-e2e="top-nav"], [data-e2e="site-nav"], [data-e2e="global-header"]',
     pages: ['*'],
     action: 'hide',
   },
@@ -36,7 +36,7 @@ export const SITE_GLOBAL_RULES: BuiltinRule[] = [
     label: '隐藏登录弹窗 / 遮罩',
     labelEn: 'Hide login modal',
     group: 'site',
-    selector: '[data-e2e="login-modal"], [data-e2e="login-mask"], [data-e2e="login-panel"]',
+    selector: '[id^="login-full-panel-"], #douyin-login-new-id, #douyin_login_landing_flat_container, [data-e2e="login-modal"], [data-e2e="login-mask"], [data-e2e="login-panel"]',
     pages: ['*'],
     action: 'hide',
   },
@@ -45,7 +45,7 @@ export const SITE_GLOBAL_RULES: BuiltinRule[] = [
     label: '隐藏扫码登录二维码',
     labelEn: 'Hide login QR code',
     group: 'site',
-    selector: '[data-e2e="qrcode-login"], [data-e2e="login-qrcode"], [data-e2e="qrcode"]',
+    selector: '#douyin_login_comp_scan_code_container, #douyin_login_comp_scan_code_qrcode, [data-e2e="qrcode-login"], [data-e2e="login-qrcode"], [data-e2e="qrcode"]',
     pages: ['*'],
     action: 'hide',
   },

@@ -1,4 +1,4 @@
-// src/styles/themeCatalog.ts v2.3.4
+// src/styles/themeCatalog.ts v2.3.5
 // 主题注册表操作：注册 / 删除 / 查询 / 导入导出 / 预览。
 // 全部以传入的 themes 映射为操作对象，避免与 ThemeManager 实例状态耦合。
 

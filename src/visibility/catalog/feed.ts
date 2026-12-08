@@ -1,4 +1,4 @@
-// src/visibility/catalog/feed.ts v2.3.4
+// src/visibility/catalog/feed.ts v2.3.5
 // 首页 / 推荐流的内置元素规则（默认关闭，选择器以抖音语义属性为主）。
 
 import type { BuiltinRule } from '../types';
@@ -9,7 +9,7 @@ export const FEED_RULES: BuiltinRule[] = [
     label: '隐藏顶部导航栏',
     labelEn: 'Hide top navigation',
     group: 'feed',
-    selector: '[data-e2e="top-bar"], [data-e2e="top-header"], header[data-e2e="header"]',
+    selector: '#douyin-header, [data-e2e="top-bar"], [data-e2e="top-header"], header[data-e2e="header"]',
     pages: ['feed', 'following'],
     action: 'hide',
   },
@@ -18,7 +18,7 @@ export const FEED_RULES: BuiltinRule[] = [
     label: '隐藏左侧边栏',
     labelEn: 'Hide left sidebar',
     group: 'feed',
-    selector: '[data-e2e="sidebar"], [data-e2e="left-sidebar"], [data-e2e="side-nav"]',
+    selector: '#douyin-sidebar, #douyin-sidebar-new, [data-e2e="sidebar"], [data-e2e="left-sidebar"], [data-e2e="side-nav"]',
     pages: ['feed', 'following', 'liveList'],
     action: 'hide',
   },
@@ -54,7 +54,7 @@ export const FEED_RULES: BuiltinRule[] = [
     label: '隐藏右侧信息栏',
     labelEn: 'Hide right info panel',
     group: 'feed',
-    selector: '[data-e2e="right-sidebar"], [data-e2e="feed-aside"]',
+    selector: '#douyin-right-container, [data-e2e="right-sidebar"], [data-e2e="feed-aside"]',
     pages: ['feed'],
     action: 'hide',
   },

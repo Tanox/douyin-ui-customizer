@@ -2,16 +2,17 @@
 
 ## 1. 基本信息
 
-- **项目名称**: 抖音UI定制器
-- **项目署名**: Sut
-- **项目版本**: 2.3.4
-- **基础 URL**: <https://github.com/sutchan/douyin_tool>
+- **项目名称**: 抖音 Web UI 定制器（Douyin Web UI Customizer）
+- **项目署名**: SutChan
+- **项目版本**: 2.3.5
+- **基础 URL**: <https://github.com/sutchan/douyin-ui-customizer>
 
 ## 2. 技术栈
 
-- 核心: JavaScript (ES6+)
-- 构建: Vite + custom build.js
-- 平台: Tampermonkey / Greasemonkey
+- 核心: TypeScript（strict 模式，ES2020+）
+- 构建: esbuild + `build.js`（单文件打包并注入 UserScript 元数据）
+- 测试: Jest 30 + jsdom + Babel
+- 平台: Tampermonkey / Violentmonkey / Greasemonkey
 
 ## 3. 目录结构
 
@@ -33,7 +34,7 @@
     - `autoExecutor/`: 自动执行器
     - `performanceSampling.ts`: FPS / 内存采样与有界历史
     - `eventEmitter.ts` / `logger.ts` / `pageObserver.ts`: 事件、日志、页面监听
-  - `visibility/`: 全站元素显隐（v2.3.0）
+  - `visibility/`: 全站元素显隐（v2.3.0 引入，当前 2.3.5）
     - `pages.ts`: 页面识别与 SPA 路由监听
     - `selector.ts` / `selectorGenerate.ts`: 选择器校验、命中统计与元素反推
     - `css.ts`: 规则转 CSS
@@ -68,9 +69,9 @@
 - 注释: 必须包含函数级注释及文件头注释 (文件名/版本/更新日期)
 - 版本管理: 语义化版本 (SemVer)
 
-### 4.1 JavaScript代码规范
+### 4.1 TypeScript 代码规范
 
-- **代码风格**: 遵循JavaScript标准风格，使用ES6+语法
+- **代码风格**: 遵循 TypeScript 严格模式与现有文件风格，使用 ES2020+ 语法
 - **缩进**: 使用2个空格进行缩进
 - **分号**: 语句结束必须使用分号
 - **引号**: 字符串使用双引号("")，除非嵌套需要
@@ -89,8 +90,8 @@
 ### 4.3 错误处理与日志
 
 - **错误处理**: 关键操作必须使用try-catch进行错误处理
-- **日志记录**: 使用`logger.js`模块进行日志记录，禁止直接使用`console.log`
-- **事件通知**: 使用`eventEmitter.js`模块进行组件间通信
+- **日志记录**: 使用 `utils/logger.ts` 模块进行日志记录，禁止直接使用 `console.log`
+- **事件通知**: 使用 `utils/eventEmitter.ts` 模块进行组件间通信
 
 ## 5. 版本控制规范
 
@@ -128,9 +129,13 @@
 
 ### 6.2 构建命令
 
-- **开发构建**: `npm run dev`
-- **生产构建**: `npm run build`
-- **预览构建**: `npm run preview`
+- **生产构建**: `npm run build`（`node build.js`，产物写入 `build/`）
+- **版本一致性**: `npm run version:check`
+- **类型检查**: `npm run typecheck`
+- **规范自检**: `npm run lint`
+- **单元测试**: `npm test`
+- **一键门禁**: `npm run verify`（版本 + 类型 + 规范 + 测试）
+- **SEO 自检**: `npm run seo:audit`
 
 ### 6.3 构建要求
 
@@ -172,15 +177,15 @@
 
 ### 9.1 发布流程
 
-1. 确认代码通过所有测试
-2. 更新版本号
-3. 执行生产构建
-4. 更新版本历史文档
-5. 提交发布版本
+1. 确认代码通过 `npm run verify`
+2. 按 SemVer 执行 `npm run release:patch|minor|major`（自动更新 `VERSION` 并同步派生文件）
+3. 执行 `npm run build`，确认产物 `@version` 与 `VERSION` 一致
+4. 更新 `CHANGELOG.md` 与 `docs/release-notes-vX.Y.Z.md`
+5. 提交并推送、创建标签与 Release，上传构建产物并记录 SHA-256
 
 ### 9.2 版本历史
 
-- 每次构建都必须更新版本历史文档
+- 每次正式发布都必须更新 `CHANGELOG.md` 与对应 `docs/release-notes-vX.Y.Z.md`
 - 记录功能变更、问题修复和性能优化
 
 ## 10. 项目特有规则
@@ -212,6 +217,13 @@
 
 ### 12.1 核心功能
 
+- **全站元素显隐**
+  - 可视化拾取任意页面元素，自动生成稳定选择器
+  - 按页面 / 多页 / 全站作用域生效，SPA 路由切换自动重算
+  - `display:none` 与 `visibility:hidden` 双模式，也可强制显示
+  - 内置规则库 63 条，全部默认关闭；支持自定义规则与 JSON 导入导出
+  - 悬浮按钮支持拖动、可视区域限制与位置记忆
+
 - **短视频界面定制**
   - 隐藏/显示点赞、评论、分享按钮
   - 自定义作者信息和音乐信息显示
@@ -219,7 +231,7 @@
   - 播放控制（自动播放、循环）
 
 - **直播间界面定制**
-  - 隐藏礼物动画和相关元素
+  - 隐藏礼物动画、礼物面板与底部礼物栏
   - 自定义弹幕样式（字体大小、颜色、速度）
   - 隐藏推荐和广告
   - 音量控制
@@ -279,7 +291,7 @@
 
 ```javascript
 {
-  version: '2.0.0',
+  version: '2.3.5',
   theme: 'light',
   videoUI: {
     showLikeButton: true,

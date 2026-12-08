@@ -1,7 +1,7 @@
-// src/ui_manager/panel/advancedTab.ts v2.3.4
+// src/ui_manager/panel/advancedTab.ts v2.3.5
 // 「高级」标签页：自定义 CSS / 脚本、配置导入导出、重置与自检。
 
-import { t } from '../../i18n';
+import { t, setLocale } from '../../i18n';
 import { exportConfig, getConfig, importConfig, resetConfig } from '../../config';
 import visibilityEngine from '../../visibility/engine';
 import type { SettingsHost } from '../../ui/types';
@@ -63,7 +63,9 @@ export function createAdvancedTab(options: AdvancedTabOptions): HTMLElement {
         options.setStatus(t('status.invalidSelector'));
         return;
       }
-      visibilityEngine.refresh(true);
+      const imported = getConfig();
+      setLocale(imported.language.startsWith('en') ? 'en-US' : 'zh-CN');
+      options.uiManager.applyAllCustomizations();
       options.rerender();
       options.setStatus(t('status.saved'));
     } finally {
@@ -75,6 +77,9 @@ export function createAdvancedTab(options: AdvancedTabOptions): HTMLElement {
     if (typeof confirm === 'function' && !confirm(t('settings.confirm.resetConfig'))) return;
     resetConfig();
     visibilityEngine.resetRules();
+    const reset = getConfig();
+    setLocale(reset.language.startsWith('en') ? 'en-US' : 'zh-CN');
+    options.uiManager.applyAllCustomizations();
     options.rerender();
     options.setStatus(t('status.reset'));
   });

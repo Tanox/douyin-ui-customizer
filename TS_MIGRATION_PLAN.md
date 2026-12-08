@@ -1,5 +1,7 @@
 # TypeScript迁移计划
 
+> 归档说明：本计划记录 2026 年 4 月的 JS → TS 迁移方案；迁移早已完成，当前项目为 TypeScript strict 模式，本文仅作历史参考。
+
 ## 目标
 
 将抖音UI定制器项目从JavaScript迁移到TypeScript，以提高代码的可维护性、类型安全性和开发体验。

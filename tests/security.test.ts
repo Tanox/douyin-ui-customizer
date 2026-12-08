@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { DEFAULT_CONFIG } from '../src/configDefaults';
 import { clonePlain } from '../src/configCore';
 import { applyCustomScripts, clearCustomScripts, isDangerousScript } from '../src/ui_manager/customAsset';
+import { applyCustomStyles, clearCustomStyles } from '../src/ui_manager/customAsset';
 import { buildThemeCss, applyThemeStylesToElement } from '../src/styles/themeOperations';
 import { normalizeTheme, registerThemeInto } from '../src/styles/themeCatalog';
 import { normalizeLayout, parseImportedLayout } from '../src/controllers/layoutPersistence';
@@ -37,6 +38,18 @@ describe('自定义脚本注入', () => {
   test('危险脚本不会生成节点', () => {
     applyCustomScripts('eval("1")', enabledConfig());
     assert.equal(document.querySelectorAll('script[data-douyin-custom="true"]').length, 0);
+  });
+});
+
+describe('自定义样式注入', () => {
+  beforeEach(() => clearCustomStyles());
+
+  test('自定义 CSS 写入独立样式标签并可完全移除', () => {
+    const config = clonePlain(DEFAULT_CONFIG);
+    applyCustomStyles('.test { color: red; }', config);
+    assert.equal(document.getElementById('douyin-custom-styles')?.textContent, '.test { color: red; }');
+    clearCustomStyles();
+    assert.equal(document.getElementById('douyin-custom-styles'), null);
   });
 });
 

@@ -1,4 +1,4 @@
-// src/i18n/locales/zh-CN.ts v2.3.4
+// src/i18n/locales/zh-CN.ts v2.3.5
 // 简体中文字典。
 
 import type { I18nResource } from '../types';

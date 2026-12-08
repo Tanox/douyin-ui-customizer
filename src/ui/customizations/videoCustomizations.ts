@@ -1,4 +1,4 @@
-// src/ui/customizations/videoCustomizations.ts v2.3.4
+// src/ui/customizations/videoCustomizations.ts v2.3.5
 // 视频 / 图文页定制入口：显隐逻辑统一交给全站规则引擎，避免基于类名/结构的模糊匹配误伤页面元素。
 
 import logger from '../../utils/logger';

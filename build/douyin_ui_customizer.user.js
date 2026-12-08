@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         抖音 Web UI 定制器
 // @namespace    https://github.com/sutchan/douyin-ui-customizer
-// @version      2.3.4
+// @version      2.3.5
 // @description  抖音网页版全站 UI 定制：可视化拾取任意页面元素并显示/隐藏，支持按页面规则、视频/直播净化、弹幕样式与深色主题
 // @author       SutChan (https://github.com/sutchan)
 // @match        https://www.douyin.com/*
@@ -296,7 +296,7 @@
   var eventEmitter_default = defaultEventEmitter;
 
   // src/version.ts
-  var version = "2.3.4";
+  var version = "2.3.5";
 
   // src/configDefaults.ts
   var CONFIG_KEY = "main";
@@ -731,7 +731,7 @@
       label: "\u9690\u85CF\u9876\u90E8\u5BFC\u822A\u680F",
       labelEn: "Hide top navigation",
       group: "feed",
-      selector: '[data-e2e="top-bar"], [data-e2e="top-header"], header[data-e2e="header"]',
+      selector: '#douyin-header, [data-e2e="top-bar"], [data-e2e="top-header"], header[data-e2e="header"]',
       pages: ["feed", "following"],
       action: "hide"
     },
@@ -740,7 +740,7 @@
       label: "\u9690\u85CF\u5DE6\u4FA7\u8FB9\u680F",
       labelEn: "Hide left sidebar",
       group: "feed",
-      selector: '[data-e2e="sidebar"], [data-e2e="left-sidebar"], [data-e2e="side-nav"]',
+      selector: '#douyin-sidebar, #douyin-sidebar-new, [data-e2e="sidebar"], [data-e2e="left-sidebar"], [data-e2e="side-nav"]',
       pages: ["feed", "following", "liveList"],
       action: "hide"
     },
@@ -776,7 +776,7 @@
       label: "\u9690\u85CF\u53F3\u4FA7\u4FE1\u606F\u680F",
       labelEn: "Hide right info panel",
       group: "feed",
-      selector: '[data-e2e="right-sidebar"], [data-e2e="feed-aside"]',
+      selector: '#douyin-right-container, [data-e2e="right-sidebar"], [data-e2e="feed-aside"]',
       pages: ["feed"],
       action: "hide"
     },
@@ -1067,7 +1067,7 @@
       label: "\u9690\u85CF\u5168\u7AD9\u9876\u90E8\u5BFC\u822A",
       labelEn: "Hide global top nav",
       group: "site",
-      selector: '[data-e2e="top-nav"], [data-e2e="site-nav"], [data-e2e="global-header"]',
+      selector: '#douyin-header, header[data-e2e="header"], [data-e2e="top-nav"], [data-e2e="site-nav"], [data-e2e="global-header"]',
       pages: ["*"],
       action: "hide"
     },
@@ -1094,7 +1094,7 @@
       label: "\u9690\u85CF\u767B\u5F55\u5F39\u7A97 / \u906E\u7F69",
       labelEn: "Hide login modal",
       group: "site",
-      selector: '[data-e2e="login-modal"], [data-e2e="login-mask"], [data-e2e="login-panel"]',
+      selector: '[id^="login-full-panel-"], #douyin-login-new-id, #douyin_login_landing_flat_container, [data-e2e="login-modal"], [data-e2e="login-mask"], [data-e2e="login-panel"]',
       pages: ["*"],
       action: "hide"
     },
@@ -1103,7 +1103,7 @@
       label: "\u9690\u85CF\u626B\u7801\u767B\u5F55\u4E8C\u7EF4\u7801",
       labelEn: "Hide login QR code",
       group: "site",
-      selector: '[data-e2e="qrcode-login"], [data-e2e="login-qrcode"], [data-e2e="qrcode"]',
+      selector: '#douyin_login_comp_scan_code_container, #douyin_login_comp_scan_code_qrcode, [data-e2e="qrcode-login"], [data-e2e="login-qrcode"], [data-e2e="qrcode"]',
       pages: ["*"],
       action: "hide"
     },
@@ -1360,7 +1360,7 @@
     { type: "creator", test: /^\/(?:creator|studio)(?:\/|$)/i },
     { type: "following", test: /^\/(?:following|follow)(?:\/|$)/i },
     { type: "collection", test: /^\/(?:collection|favorite|my|mine)(?:\/|$)/i },
-    { type: "feed", test: /^\/(?:discover|recommend|hot)?(?:$|[/?#])/ }
+    { type: "feed", test: /^\/(?:discover|recommend|hot|jingxuan)?(?:$|[/?#])/ }
   ];
   var PAGE_LABELS = {
     "*": { zh: "\u5168\u7AD9\u6240\u6709\u9875\u9762", en: "All pages" },
@@ -1410,10 +1410,16 @@
     }
     return "other";
   }
+  function resolvePage(hostname, pathname) {
+    const path = pathname || "/";
+    if (/^live\.douyin\.com$/i.test(hostname)) {
+      return /^\/\d+/.test(path) ? "live" : "liveList";
+    }
+    return detectPage(path);
+  }
   function getCurrentPage() {
     try {
-      if (/^live\.douyin\.com$/i.test(window.location.hostname)) return "live";
-      return detectPage(window.location.pathname);
+      return resolvePage(window.location.hostname, window.location.pathname);
     } catch {
       return "other";
     }
@@ -2462,6 +2468,10 @@ ${blocks.join("\n")}`;
   }
 
   // src/ui_manager/customAsset.ts
+  function clearCustomStyles() {
+    const styleElement = document.getElementById("douyin-custom-styles");
+    if (styleElement) styleElement.remove();
+  }
   function applyCustomStyles(css, config) {
     if (!css || typeof css !== "string") {
       logger_default.warn("\u81EA\u5B9A\u4E49\u6837\u5F0F\u4E3A\u7A7A\u6216\u7C7B\u578B\u9519\u8BEF\uFF0C\u8DF3\u8FC7\u5E94\u7528");
@@ -2752,7 +2762,9 @@ ${result.issues.join("\n")}`);
           options.setStatus(t("status.invalidSelector"));
           return;
         }
-        engine_default.refresh(true);
+        const imported = getConfig();
+        setLocale(imported.language.startsWith("en") ? "en-US" : "zh-CN");
+        options.uiManager.applyAllCustomizations();
         options.rerender();
         options.setStatus(t("status.saved"));
       } finally {
@@ -2763,6 +2775,9 @@ ${result.issues.join("\n")}`);
       if (typeof confirm === "function" && !confirm(t("settings.confirm.resetConfig"))) return;
       resetConfig();
       engine_default.resetRules();
+      const reset = getConfig();
+      setLocale(reset.language.startsWith("en") ? "en-US" : "zh-CN");
+      options.uiManager.applyAllCustomizations();
       options.rerender();
       options.setStatus(t("status.reset"));
     });
@@ -4228,6 +4243,11 @@ ${result.issues.join("\n")}`);
     makeToggleButtonDraggable(button);
     return button;
   }
+  function refreshToggleButton(button) {
+    if (!button) return;
+    button.title = t("app.name");
+    button.textContent = t("app.shortName");
+  }
 
   // src/ui_manager/styles/panelCss.ts
   var PANEL_CSS = `
@@ -4463,6 +4483,59 @@ ${PICKER_CSS}`;
     document.head.appendChild(style);
   }
 
+  // src/ui/customizations/playback.ts
+  var VIDEO_DETAIL_PAGES = /* @__PURE__ */ new Set(["video", "note"]);
+  function applyToVideo(video, config) {
+    const autoPlay = config.autoPlay !== false;
+    const autoMute = config.autoMute === true;
+    try {
+      const wasAutoplay = video.autoplay;
+      video.autoplay = autoPlay;
+      if (autoMute) video.muted = true;
+      if (autoPlay && !wasAutoplay && video.paused) {
+        const result = video.play();
+        if (result && typeof result.catch === "function") {
+          result.catch(() => {
+          });
+        }
+      }
+    } catch (error) {
+      logger_default.debug("[\u6296\u97F3\u5DE5\u5177] \u5E94\u7528\u64AD\u653E\u504F\u597D\u5931\u8D25:", error);
+    }
+  }
+  function applyLiveVolume(volume) {
+    const level = clampNumber(volume, 0, 100, 100) / 100;
+    document.querySelectorAll("video").forEach((video) => {
+      try {
+        video.muted = false;
+        video.volume = level;
+      } catch (error) {
+        logger_default.debug("[\u6296\u97F3\u5DE5\u5177] \u5E94\u7528\u76F4\u64AD\u97F3\u91CF\u5931\u8D25:", error);
+      }
+    });
+  }
+  function applyPlaybackPreferences(config = getConfig()) {
+    const page = getCurrentPage();
+    if (page === "live") {
+      applyLiveVolume(config.liveUI?.volume);
+      return;
+    }
+    if (!VIDEO_DETAIL_PAGES.has(page)) return;
+    document.querySelectorAll("video").forEach((video) => {
+      applyToVideo(video, config);
+    });
+  }
+  var syncInstalled = false;
+  function installPlaybackSync() {
+    if (syncInstalled) return;
+    syncInstalled = true;
+    watchRoute(() => {
+      const config = getConfig();
+      if (config.autoApply === false) return;
+      applyPlaybackPreferences(config);
+    });
+  }
+
   // src/controllers/autoTestController.ts
   var AutoTestController = class {
     constructor(host) {
@@ -4536,6 +4609,7 @@ ${PICKER_CSS}`;
       this.isInitialized = true;
       this.injectStyles();
       this.showToggleButton();
+      installPlaybackSync();
       engine_default.start();
       logger_default.info("UIManager \u521D\u59CB\u5316\u5B8C\u6210");
     }
@@ -4610,14 +4684,20 @@ ${PICKER_CSS}`;
       }
     }
     applyAllCustomizations() {
+      refreshToggleButton(this.toggleButton);
       this.applyVideoCustomizations();
       this.applyLiveCustomizations();
       engine_default.refresh(true);
+      applyPlaybackPreferences(this.config);
       if (this.config.customStylesEnabled && this.config.customStyles) {
         this.applyCustomStyles(this.config.customStyles);
+      } else {
+        clearCustomStyles();
       }
       if (this.config.customScriptsEnabled && this.config.customScripts) {
         this.applyCustomScripts(this.config.customScripts);
+      } else {
+        clearCustomScripts();
       }
     }
     /** 当前页面的显隐快照（规则、命中数、生效条数） */

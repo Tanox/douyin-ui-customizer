@@ -1,4 +1,4 @@
-// src/ui_manager/panel/elementsToolbar.ts v2.3.4
+// src/ui_manager/panel/elementsToolbar.ts v2.3.5
 // 「页面元素」工具栏：拾取、手动添加、导入、导出与清空规则。
 // 交互回调通过参数注入，本模块不持有标签页的列表状态。
 

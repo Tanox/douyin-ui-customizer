@@ -1,4 +1,4 @@
-// src/utils/performanceTypes.ts v2.3.4
+// src/utils/performanceTypes.ts v2.3.5
 // 性能监控相关类型定义。
 
 export interface PerformanceMetric {

@@ -1,4 +1,4 @@
-// src/ui_manager.ts v2.3.4
+// src/ui_manager.ts v2.3.5
 // UI 管理器：单例。负责初始化、构建设置面板、应用视频/直播定制、自定义样式与脚本。
 // 面板渲染拆分至 ./ui_manager/panelRenderer，主题/表单逻辑拆分至 themeApplier/settingsSaver。
 // 具体页面元素查找与显隐逻辑委托给 ./ui/customizations/*。
@@ -13,9 +13,10 @@ import { applyLiveCustomizations as applyLive } from './ui/customizations/liveCu
 import { renderSettingsPanel } from './ui_manager/panelRenderer';
 import { applyTheme, customizeControlBar, customizeDanmaku } from './ui_manager/themeApplier';
 import { makePanelDraggable } from './ui/core/panelDrag';
-import { createToggleButton } from './ui_manager/toggleButton';
+import { createToggleButton, refreshToggleButton } from './ui_manager/toggleButton';
 import { injectCustomizerStyles } from './ui_manager/injectStyles';
-import { applyCustomStyles, applyCustomScripts } from './ui_manager/customAsset';
+import { applyCustomStyles, applyCustomScripts, clearCustomStyles, clearCustomScripts } from './ui_manager/customAsset';
+import { applyPlaybackPreferences, installPlaybackSync } from './ui/customizations/playback';
 import AutoTestController from './controllers/autoTestController';
 import visibilityEngine from './visibility/engine';
 import type { VisibilitySnapshot } from './visibility/types';
@@ -54,6 +55,7 @@ class UIManagerImpl {
     this.isInitialized = true;
     this.injectStyles();
     this.showToggleButton();
+    installPlaybackSync();
     visibilityEngine.start();
     logger.info('UIManager 初始化完成');
   }
@@ -147,14 +149,20 @@ class UIManagerImpl {
   }
 
   public applyAllCustomizations(): void {
+    refreshToggleButton(this.toggleButton);
     this.applyVideoCustomizations();
     this.applyLiveCustomizations();
     visibilityEngine.refresh(true);
+    applyPlaybackPreferences(this.config);
     if (this.config.customStylesEnabled && this.config.customStyles) {
       this.applyCustomStyles(this.config.customStyles);
+    } else {
+      clearCustomStyles();
     }
     if (this.config.customScriptsEnabled && this.config.customScripts) {
       this.applyCustomScripts(this.config.customScripts);
+    } else {
+      clearCustomScripts();
     }
   }
 

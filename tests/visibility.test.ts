@@ -2,7 +2,7 @@
 // 全站显隐引擎单元测试：页面识别、选择器安全、CSS 生成、规则整形与旧配置迁移。
 
 import assert from 'node:assert/strict';
-import { detectPage, matchPage, pageLabel } from '../src/visibility/pages';
+import { detectPage, matchPage, pageLabel, resolvePage } from '../src/visibility/pages';
 import { countMatches, generateSelector, validateSelector } from '../src/visibility/selector';
 import { buildVisibilityCss, normalizeDisplay } from '../src/visibility/css';
 import { BUILTIN_RULES } from '../src/visibility/catalog';
@@ -37,6 +37,7 @@ describe('页面识别', () => {
   it('按路由识别常见页面', () => {
     assert.equal(detectPage('/'), 'feed');
     assert.equal(detectPage('/discover'), 'feed');
+    assert.equal(detectPage('/jingxuan'), 'feed');
     assert.equal(detectPage('/video/123456'), 'video');
     assert.equal(detectPage('/note/abc'), 'note');
     assert.equal(detectPage('/live/888'), 'live');
@@ -55,6 +56,12 @@ describe('页面识别', () => {
   it('未知路径与空路径回到兜底页面', () => {
     assert.equal(detectPage('/foo/bar'), 'other');
     assert.equal(detectPage(''), 'feed');
+  });
+
+  it('独立直播域名区分直播广场与直播间', () => {
+    assert.equal(resolvePage('live.douyin.com', '/'), 'liveList');
+    assert.equal(resolvePage('live.douyin.com', '/748191146731'), 'live');
+    assert.equal(resolvePage('www.douyin.com', '/jingxuan'), 'feed');
   });
 
   it('页面范围匹配支持通配与多选', () => {

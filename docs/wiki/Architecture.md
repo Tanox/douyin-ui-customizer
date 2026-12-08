@@ -142,7 +142,7 @@ CSS 注入而不是 DOM 删除，带来三个好处：
 
 ## 旧配置迁移
 
-旧版有 `hideTopBar`、`hideSidebar`、`hideLiveGift` 等布尔开关。2.3.0 在首次启动时将其映射为内置规则开关，并写入 `legacyMigrated: true`，避免重复迁移。
+旧版有 `hideTopBar`、`hideSidebar`、`hideLiveGift` 等布尔开关。v2.3.0 起在首次启动时将其映射为内置规则开关，并写入 `legacyMigrated: true`，避免重复迁移；当前版本为 2.3.5。
 
 ## 构建与测试
 

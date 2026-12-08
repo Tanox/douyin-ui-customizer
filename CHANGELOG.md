@@ -1,5 +1,25 @@
 # 抖音UI定制器版本历史
 
+## 2.3.5 (2026-12-08)
+
+- **修复（fix）**：让播放相关设置真正生效
+  - 「自动播放 / 自动静音」在视频详情页与 note 页映射到 `<video>` 的 `autoplay` 与 `muted`，页面内原本未声明自动播放时补一次 `play()`
+  - 直播间「音量」滑杆按 0–100 映射到所有 `<video>.volume`，不再只保存配置
+  - 新增 SPA 路由监听，切换视频 / 直播间后自动重新应用播放偏好
+- **修复（fix）**：关闭自定义 CSS / 脚本后残留内容
+  - 关闭开关并保存时自动移除 `style#douyin-custom-styles` 与 `script[data-douyin-custom]`
+  - 新增 `clearCustomStyles()`，自定义样式与脚本的启用 / 停用形成完整闭环
+- **修复（fix）**：导入配置与恢复默认后未立即应用
+  - 导入配置后立即切换语言、应用主题、自定义 CSS / 脚本、播放偏好与显隐规则
+  - 恢复默认设置后同步重置语言与页面效果，不再把旧主题 / 旧自定义资源残留到下次刷新
+- **修复（fix）**：切换语言后右下角悬浮按钮仍显示旧语言
+  - 保存语言或重新应用配置时同步刷新悬浮按钮的 `title` 与短名称
+- **修复（fix）**：页面识别与内置规则覆盖
+  - 识别抖音新版首页路由 `/jingxuan` 为「首页推荐」，不再落为「其他页面」
+  - 独立直播域名 `live.douyin.com/` 识别为直播广场，只有房间号路径才识别为直播间
+  - 顶部导航、左侧边栏、右侧信息栏、登录弹窗与二维码规则补充真实页面 `#douyin-*` 容器选择器
+- **测试（test）**：新增播放偏好与自定义样式清理用例，Jest 13 个套件 / 74 个用例通过
+
 ## 2.3.4 (2026-12-08)
 
 - **新功能（feat）**：新增「隐藏底部礼物栏」开关
@@ -101,7 +121,7 @@
 - **chore**: 首次自动同步修正 31 个滞留在 v2.1.0 的文件头，`package.json`、`package-lock.json`、`src/version.ts`、README、`openspec/project.md` 与构建产物统一至 v2.3.0
 - **文档（docs）**: 重写 README，补齐项目简介、核心功能、适用页面、安装、使用、示例、FAQ、权限隐私、开发构建与引用信息
 - **SEO/GEO（docs）**: 新增 `CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md`、`CITATION.cff`、`llms.txt`、`docs/seo-geo.md`、`docs/release-notes-v2.3.0.md` 与 SEO 自检脚本
-- **SEO/GEO（docs）**: 仓库更名为 `douyin-web-ui-customizer`，Description / Topics / Homepage / Wiki 与社交预览同步，修正 README 中错误的 `SutChan` 链接、`dist/` 安装路径与 MIT 许可证声明
+- **SEO/GEO（docs）**: 仓库更名为 `douyin-ui-customizer`，Description / Topics / Homepage / Wiki 与社交预览同步，修正 README 中错误的 `SutChan` 链接、`dist/` 安装路径与 MIT 许可证声明
 
 ## 2.2.0 (2026-08-10)
 

@@ -1,4 +1,4 @@
-// src/utils/buttonDetectorTypes.ts v2.3.4
+// src/utils/buttonDetectorTypes.ts v2.3.5
 // 按钮检测器相关类型与默认配置常量，供 buttonDetector.ts 复用。
 
 export interface ButtonDetectorOptions {

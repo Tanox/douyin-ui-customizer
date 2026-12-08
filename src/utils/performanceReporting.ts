@@ -1,4 +1,4 @@
-// src/utils/performanceReporting.ts v2.3.4
+// src/utils/performanceReporting.ts v2.3.5
 // 性能监控的健康计算与监视器（纯逻辑，由 PerformanceMonitor 委托调用）。
 
 import type { MemoryInfo, PerformanceHealth, PerformanceMetrics, PerformanceMetric } from './performanceTypes';

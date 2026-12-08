@@ -1,4 +1,4 @@
-// src/ui_manager/panel/elementsTab.ts v2.3.4
+// src/ui_manager/panel/elementsTab.ts v2.3.5
 // 「页面元素」标签页：当前页面信息、工具栏、筛选、规则列表与编辑器。
 // 工具栏交互拆分至 ./elementsToolbar，列表渲染委托 ./ruleList，编辑器委托 ./ruleEditor。
 

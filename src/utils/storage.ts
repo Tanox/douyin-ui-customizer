@@ -1,4 +1,4 @@
-// src/utils/storage.ts v2.3.4
+// src/utils/storage.ts v2.3.5
 // 存储入口：聚合存储后端与命名空间封装，保持公开导出契约不变。
 
 export type { StorageBackend } from './storageBackend';

@@ -1,4 +1,4 @@
-// src/main.ts v2.3.4
+// src/main.ts v2.3.5
 // 应用主入口：初始化配置、UI、事件与页面监听（单例初始化，避免重复执行）
 
 import { getConfig, saveConfig, setConfig, type Config } from './config';

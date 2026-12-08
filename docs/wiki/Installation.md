@@ -26,7 +26,7 @@
 
 <https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js>
 
-Tampermonkey 会打开安装页，确认脚本名称、版本、匹配站点后点击「安装」。
+Tampermonkey 会打开安装页，确认脚本名称、版本（当前 `2.3.5`）、匹配站点后点击「安装」。
 
 ### 方式 B：从 Release 下载
 

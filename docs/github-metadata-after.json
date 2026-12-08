@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-08T00:35:00+08:00",
+  "fetched_at": "2026-12-08T13:30:00+08:00",
   "name": "douyin-ui-customizer",
   "full_name": "sutchan/douyin-ui-customizer",
   "description": "抖音 Web 全站 UI 定制 Tampermonkey 油猴脚本：可视化拾取任意页面元素并显示/隐藏，支持按页面规则、视频/直播净化、弹幕样式、主题与配置导入导出。",
@@ -16,12 +16,14 @@
   "forks": 0,
   "open_issues": 1,
   "default_branch": "main",
-  "latest_release": "v2.3.0",
+  "latest_release": "v2.3.4",
   "release_assets": ["douyin_ui_customizer.user.js"],
+  "current_version": "2.3.5",
   "social_preview": "custom (repository-images.githubusercontent.com)",
-  "readme_chars": 8347,
+  "readme_chars": 8825,
   "readme_h2": 14,
   "faq_groups": 8,
   "wiki_pages": ["Home", "Installation", "User-Guide", "FAQ", "Architecture", "_Sidebar", "_Footer"],
-  "build_sha256": "6361FF93064DAB510076A0295EE0580E5D3E503AE34260E1ED3391DF95F47D7C"
+  "build_bytes": 185319,
+  "build_sha256": "103021C1C7B21C39DEA39198FE24468FFE47ECC6A4DE8905A07DC296B75522D1"
 }

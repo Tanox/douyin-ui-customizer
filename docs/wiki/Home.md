@@ -20,11 +20,12 @@ Douyin Web UI Customizer 是一个运行在 Tampermonkey / Violentmonkey / Greas
 
 | 能力 | 说明 |
 | --- | --- |
+| 悬浮按钮 | 支持鼠标与触屏拖动，自动限制在可视区域并记忆上次位置 |
 | 任意元素显隐 | 首页、视频、图文、直播、直播广场、个人主页、搜索、消息、收藏、音乐、话题、商城、创作者中心、关注页及其他页面 |
 | 元素拾取 | 鼠标悬停高亮，点击生成选择器；`Alt` 选父级，`Esc` 取消 |
 | 按页面规则 | 单页、多页或全站生效；路由变化自动重算 |
 | 双向控制 | `display:none` 隐藏并移除布局；`visibility:hidden` 保留占位；也可强制显示 |
-| 内置规则 | 60+ 条常用规则，默认全部关闭，避免误伤 |
+| 内置规则 | 63 条常用规则，默认全部关闭，避免误伤 |
 | 视频 / 直播 | 隐藏互动栏、作者信息、推荐、评论区、礼物特效、底部礼物栏、榜单、弹幕层等 |
 | 弹幕样式 | 字体大小、颜色、透明度、最大行数 |
 | 配置 | 导入导出 JSON、清空规则、主题与语言切换 |
@@ -36,7 +37,7 @@ Douyin Web UI Customizer 是一个运行在 Tampermonkey / Violentmonkey / Greas
 | 项目名 | 抖音 Web UI 定制器 / Douyin Web UI Customizer |
 | 类型 | Tampermonkey 用户脚本，浏览器端 UI 定制工具 |
 | 语言 | TypeScript |
-| 最新版本 | 2.3.4 |
+| 最新版本 | 2.3.5 |
 | 许可证 | AGPL-3.0 |
 | 平台 | 抖音网页版（桌面浏览器） |
 | 仓库 | https://github.com/sutchan/douyin-ui-customizer |

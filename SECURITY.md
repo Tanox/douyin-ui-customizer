@@ -53,6 +53,6 @@
 
 - 构建依赖固定在 `package-lock.json` 中；
 - 发布产物由 `npm run build` 生成，提交到 `build/douyin_ui_customizer.user.js`；
-- 维护者发布前会运行 `npm test`、`npx tsc --noEmit` 和构建校验。
+- 维护者发布前会运行 `npm run verify`（版本一致性、类型检查、规范自检、单元测试）并重新构建、校验 Release 附件哈希。
 
 感谢你帮助保护项目与用户安全。

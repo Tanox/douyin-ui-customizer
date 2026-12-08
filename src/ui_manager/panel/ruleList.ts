@@ -1,4 +1,4 @@
-// src/ui_manager/panel/ruleList.ts v2.3.4
+// src/ui_manager/panel/ruleList.ts v2.3.5
 // 规则列表渲染：按分组展示内置/自定义规则，提供开关、命中数、高亮预览、编辑与删除。
 
 import { t, getLocale } from '../../i18n';

@@ -1,4 +1,4 @@
-// src/visibility/pages.ts v2.3.4
+// src/visibility/pages.ts v2.3.5
 // 全站页面识别：路由 -> 页面类型、页面标签、页面 class 同步、SPA 路由变化监听。
 
 import type { PageScope, PageType } from './types';
@@ -24,7 +24,7 @@ const PAGE_ROUTES: PageRoute[] = [
   { type: 'creator', test: /^\/(?:creator|studio)(?:\/|$)/i },
   { type: 'following', test: /^\/(?:following|follow)(?:\/|$)/i },
   { type: 'collection', test: /^\/(?:collection|favorite|my|mine)(?:\/|$)/i },
-  { type: 'feed', test: /^\/(?:discover|recommend|hot)?(?:$|[/?#])/ },
+  { type: 'feed', test: /^\/(?:discover|recommend|hot|jingxuan)?(?:$|[/?#])/ },
 ];
 
 export const PAGE_LABELS: Record<PageScope, { zh: string; en: string }> = {
@@ -81,11 +81,19 @@ export function detectPage(pathname: string): PageType {
   return 'other';
 }
 
+/** 按域名 + 路径识别页面；独立直播域名下根据是否为房间号路径区分直播广场与直播间 */
+export function resolvePage(hostname: string, pathname: string): PageType {
+  const path = pathname || '/';
+  if (/^live\.douyin\.com$/i.test(hostname)) {
+    return /^\/\d+/.test(path) ? 'live' : 'liveList';
+  }
+  return detectPage(path);
+}
+
 /** 当前页面类型（优先识别独立直播域名，再按 location.pathname 判断） */
 export function getCurrentPage(): PageType {
   try {
-    if (/^live\.douyin\.com$/i.test(window.location.hostname)) return 'live';
-    return detectPage(window.location.pathname);
+    return resolvePage(window.location.hostname, window.location.pathname);
   } catch {
     return 'other';
   }

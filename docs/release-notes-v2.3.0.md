@@ -31,7 +31,7 @@
 
 ## 安装
 
-- 一键安装：<https://raw.githubusercontent.com/Tanox/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js>
+- 一键安装：<https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js>
 - Release 附件：`douyin_ui_customizer.user.js`
 - 需要 Tampermonkey / Violentmonkey / Greasemonkey；仅支持桌面浏览器中的抖音网页版。
 
@@ -55,4 +55,4 @@
 - 抖音前端调整可能导致内置选择器失效；请使用拾取器重新选择，或提交 Issue。
 - 不承诺绕过风控、付费内容或地区限制。
 
-**Full Changelog**: <https://github.com/Tanox/douyin-ui-customizer/compare/v2.0.2...v2.3.0>
+**Full Changelog**: <https://github.com/sutchan/douyin-ui-customizer/compare/v2.0.2...v2.3.0>
