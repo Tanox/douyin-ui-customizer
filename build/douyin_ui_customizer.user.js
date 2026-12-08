@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         抖音 Web UI 定制器
-// @namespace    https://github.com/Tanox/douyin-ui-customizer
+// @namespace    https://github.com/sutchan/douyin-ui-customizer
 // @version      2.3.1
 // @description  抖音网页版全站 UI 定制：可视化拾取任意页面元素并显示/隐藏，支持按页面规则、视频/直播净化、弹幕样式与深色主题
 // @author       SutChan (https://github.com/sutchan)
@@ -16,8 +16,8 @@
 // @grant        GM_removeValueChangeListener
 // @run-at       document-end
 // @icon         https://www.douyin.com/favicon.ico
-// @updateURL    https://raw.githubusercontent.com/Tanox/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js
-// @downloadURL  https://raw.githubusercontent.com/Tanox/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js
+// @updateURL    https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js
+// @downloadURL  https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js
 // ==/UserScript==
 
 

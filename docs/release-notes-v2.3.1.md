@@ -47,8 +47,8 @@ https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin
 - `tsc --noEmit`：0 错误
 - Jest：8 个测试套件 / 50 个用例全部通过
 - `node build.js`：构建成功，`@version 2.3.1`
-- 构建产物：`douyin_ui_customizer.user.js`，170,285 字节
-- SHA-256：`D142D3BD354B88F3032362F0DCE6F8BCFB4C16EA5152D29A29973364B0AD0585`
+- 构建产物：`douyin_ui_customizer.user.js`，170,291 字节
+- SHA-256：`E52E8607589141C8549199DEFD0B9B57456D0D524F3918E739436A657BE0E0A2`
 - 浏览器截图复核：浅色、深色、英文界面、视频/直播/页面元素/高级五个标签页
 
 ## 相关文档
