@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * GitHub 仓库 SEO / GEO 自检脚本（v2.3.0）
+ * GitHub 仓库 SEO / GEO 自检脚本（v2.3.1）
  * 用法：node scripts/seo-audit.mjs
  * 可选：GITHUB_REPO=douyin-ui-customizer GITHUB_OWNER=sutchan
  * 无依赖，使用 GitHub 公共 API 与页面 HTML；未认证时受 60 次/小时限流。
@@ -139,8 +139,9 @@ async function checkGithub() {
 
   try {
     const release = await getJson(`${API}/releases/latest`);
-    release.tag_name === 'v2.3.0'
-      ? pass('最新 Release 为 v2.3.0')
+    const expectedTag = `v${(await readFile('VERSION', 'utf8')).trim()}`;
+    release.tag_name === expectedTag
+      ? pass(`最新 Release 为 ${expectedTag}`)
       : warn('最新 Release 版本', release.tag_name);
     (release.body || '').length >= 200
       ? pass('Release 说明足够详细', `${release.body.length} 字符`)
