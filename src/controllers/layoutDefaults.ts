@@ -1,4 +1,4 @@
-// src/controllers/layoutDefaults.ts v2.3.3
+// src/controllers/layoutDefaults.ts v2.3.4
 // 布局相关类型与预定义布局常量。
 
 export interface LayoutRule {

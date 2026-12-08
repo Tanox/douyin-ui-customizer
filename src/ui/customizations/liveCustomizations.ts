@@ -1,4 +1,4 @@
-// src/ui/customizations/liveCustomizations.ts v2.3.3
+// src/ui/customizations/liveCustomizations.ts v2.3.4
 // 直播间定制入口：显隐逻辑统一交给全站规则引擎，弹幕样式仍按 liveUI.danmaku 应用。
 
 import logger from '../../utils/logger';

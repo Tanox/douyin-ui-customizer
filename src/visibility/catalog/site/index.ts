@@ -1,4 +1,4 @@
-// src/visibility/catalog/site/index.ts v2.3.3
+// src/visibility/catalog/site/index.ts v2.3.4
 // 站点级规则聚合（全站公共区域 + 各业务页面）。
 
 import type { BuiltinRule } from '../../types';

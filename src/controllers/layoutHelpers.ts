@@ -1,4 +1,4 @@
-// src/controllers/layoutHelpers.ts v2.3.3
+// src/controllers/layoutHelpers.ts v2.3.4
 // 布局控制器的纯函数逻辑。
 
 import type { Layout } from './layoutDefaults';

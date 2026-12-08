@@ -1,4 +1,4 @@
-// src/ui_manager/settingsSaver.ts v2.3.3
+// src/ui_manager/settingsSaver.ts v2.3.4
 // 面板表单 -> 配置：收集字段、校验、持久化、同步规则开关并立即应用。
 
 import logger from '../utils/logger';

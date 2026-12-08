@@ -1,4 +1,4 @@
-// src/ui_manager/customAsset.ts v2.3.3
+// src/ui_manager/customAsset.ts v2.3.4
 // 自定义 CSS / 脚本的安全注入逻辑（纯函数，接收配置与事件发射器）。
 
 import logger from '../utils/logger';

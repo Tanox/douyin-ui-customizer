@@ -1,4 +1,4 @@
-// src/styles/theme.ts v2.3.3
+// src/styles/theme.ts v2.3.4
 // 主题系统入口：聚合类型、默认主题、ThemeManager 实现与默认实例。
 
 export type { Theme, ThemeVariables, ThemeConfig } from './themeTypes';

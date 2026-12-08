@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         抖音 Web UI 定制器
 // @namespace    https://github.com/sutchan/douyin-ui-customizer
-// @version      2.3.3
+// @version      2.3.4
 // @description  抖音网页版全站 UI 定制：可视化拾取任意页面元素并显示/隐藏，支持按页面规则、视频/直播净化、弹幕样式与深色主题
 // @author       SutChan (https://github.com/sutchan)
 // @match        https://www.douyin.com/*
@@ -296,7 +296,7 @@
   var eventEmitter_default = defaultEventEmitter;
 
   // src/version.ts
-  var version = "2.3.3";
+  var version = "2.3.4";
 
   // src/configDefaults.ts
   var CONFIG_KEY = "main";
@@ -965,6 +965,15 @@
       labelEn: "Hide gift panel",
       group: "live",
       selector: '[data-e2e="gift-panel"], [data-e2e="live-gift-panel"]',
+      pages: ["live"],
+      action: "hide"
+    },
+    {
+      id: "live.giftBar",
+      label: "\u9690\u85CF\u5E95\u90E8\u793C\u7269\u680F",
+      labelEn: "Hide bottom gift bar",
+      group: "live",
+      selector: '[class*="gitBar"], [class*="giftBar"], [class*="gift-bar"], [data-e2e="gift-bar"], [data-e2e="live-gift-bar"], [data-e2e="gifts-container"]',
       pages: ["live"],
       action: "hide"
     },
@@ -2142,6 +2151,7 @@ ${blocks.join("\n")}`;
     "settings.live.danmaku": "\u5F39\u5E55\u6837\u5F0F",
     "settings.live.showTopBar": "\u663E\u793A\u76F4\u64AD\u9876\u90E8\u4FE1\u606F",
     "settings.live.showGift": "\u663E\u793A\u793C\u7269\u7279\u6548",
+    "settings.live.showGiftBar": "\u663E\u793A\u5E95\u90E8\u793C\u7269\u680F",
     "settings.live.showChat": "\u663E\u793A\u804A\u5929\u533A",
     "settings.live.showDanmaku": "\u663E\u793A\u5F39\u5E55\u5C42",
     "settings.live.showRecommend": "\u663E\u793A\u76F4\u64AD\u63A8\u8350",
@@ -2286,6 +2296,7 @@ ${blocks.join("\n")}`;
     "settings.live.danmaku": "Danmaku style",
     "settings.live.showTopBar": "Show live top info",
     "settings.live.showGift": "Show gift effects",
+    "settings.live.showGiftBar": "Show bottom gift bar",
     "settings.live.showChat": "Show chat area",
     "settings.live.showDanmaku": "Show danmaku layer",
     "settings.live.showRecommend": "Show live recommendations",
@@ -3434,6 +3445,7 @@ ${result.issues.join("\n")}`);
       sectionBlock("live-elements", t("settings.tab.live"), [
         ruleToggle("live-showTopBar", t("settings.live.showTopBar"), "live.topBar", true),
         ruleToggle("live-showGift", t("settings.live.showGift"), "live.gift", true),
+        ruleToggle("live-showGiftBar", t("settings.live.showGiftBar"), "live.giftBar", true),
         ruleToggle("live-showChat", t("settings.live.showChat"), "live.chat", true),
         ruleToggle("live-showDanmaku", t("settings.live.showDanmaku"), "live.danmaku", true),
         ruleToggle("live-showRecommend", t("settings.live.showRecommend"), "live.recommend", true),

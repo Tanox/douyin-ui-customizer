@@ -1,4 +1,4 @@
-// src/utils/performance.ts v2.3.3
+// src/utils/performance.ts v2.3.4
 // 性能监控入口：聚合类型、PerformanceMonitor 实现与默认实例。
 
 export * from './performanceTypes';

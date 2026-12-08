@@ -1,4 +1,4 @@
-// src/i18n/locales/index.ts v2.3.3
+// src/i18n/locales/index.ts v2.3.4
 // 字典聚合：按语言返回对应资源表。
 
 import type { I18nResource, SupportedLocale } from '../types';

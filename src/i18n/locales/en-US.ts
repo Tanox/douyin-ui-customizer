@@ -1,4 +1,4 @@
-// src/i18n/locales/en-US.ts v2.3.3
+// src/i18n/locales/en-US.ts v2.3.4
 // English dictionary.
 
 import type { I18nResource } from '../types';
@@ -55,6 +55,7 @@ export const EN_US: I18nResource = {
   'settings.live.danmaku': 'Danmaku style',
   'settings.live.showTopBar': 'Show live top info',
   'settings.live.showGift': 'Show gift effects',
+  'settings.live.showGiftBar': 'Show bottom gift bar',
   'settings.live.showChat': 'Show chat area',
   'settings.live.showDanmaku': 'Show danmaku layer',
   'settings.live.showRecommend': 'Show live recommendations',

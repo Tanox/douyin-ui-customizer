@@ -1,4 +1,4 @@
-// src/i18n/locales/zh-CN.ts v2.3.3
+// src/i18n/locales/zh-CN.ts v2.3.4
 // 简体中文字典。
 
 import type { I18nResource } from '../types';
@@ -55,6 +55,7 @@ export const ZH_CN: I18nResource = {
   'settings.live.danmaku': '弹幕样式',
   'settings.live.showTopBar': '显示直播顶部信息',
   'settings.live.showGift': '显示礼物特效',
+  'settings.live.showGiftBar': '显示底部礼物栏',
   'settings.live.showChat': '显示聊天区',
   'settings.live.showDanmaku': '显示弹幕层',
   'settings.live.showRecommend': '显示直播推荐',

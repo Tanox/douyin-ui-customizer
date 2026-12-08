@@ -1,4 +1,4 @@
-// src/visibility/store/index.ts v2.3.3
+// src/visibility/store/index.ts v2.3.4
 // 显隐规则存储门面：整形 / 持久化 / 解析 / 导入导出分模块维护，对外导出契约保持不变。
 
 export {

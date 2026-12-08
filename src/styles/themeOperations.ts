@@ -1,4 +1,4 @@
-// src/styles/themeOperations.ts v2.3.3
+// src/styles/themeOperations.ts v2.3.4
 // 主题操作的纯函数：CSS 生成、配置转主题对象、预览与元素应用。
 // 所有写入样式表的键值都经过 sanitize 白名单校验，避免导入主题 JSON 造成 CSS 注入。
 

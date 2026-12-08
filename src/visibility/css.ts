@@ -1,4 +1,4 @@
-// src/visibility/css.ts v2.3.3
+// src/visibility/css.ts v2.3.4
 // 规则 -> CSS 文本：只生成当前页面生效的规则，隐藏规则在前、显示规则在后便于覆盖。
 
 import type { PageType, ResolvedRule } from './types';

@@ -1,4 +1,4 @@
-// src/ui_manager/panel/advancedTab.ts v2.3.3
+// src/ui_manager/panel/advancedTab.ts v2.3.4
 // 「高级」标签页：自定义 CSS / 脚本、配置导入导出、重置与自检。
 
 import { t } from '../../i18n';

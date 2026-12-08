@@ -1,4 +1,4 @@
-// src/ui_manager/panel/ruleEditor.ts v2.3.3
+// src/ui_manager/panel/ruleEditor.ts v2.3.4
 // 自定义规则编辑器：名称 / 页面 / 动作 / 隐藏方式 / 显示方式 / 选择器，支持拾取结果预填与实时命中提示。
 
 import { t, getLocale } from '../../i18n';

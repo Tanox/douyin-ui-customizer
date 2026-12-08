@@ -1,4 +1,4 @@
-// src/ui_manager/panel/liveTab.ts v2.3.3
+// src/ui_manager/panel/liveTab.ts v2.3.4
 // 「直播」标签页：直播间元素开关与弹幕样式 / 音量设置。
 
 import { t } from '../../i18n';
@@ -26,6 +26,7 @@ export function createLiveTab(): HTMLElement {
     sectionBlock('live-elements', t('settings.tab.live'), [
       ruleToggle('live-showTopBar', t('settings.live.showTopBar'), 'live.topBar', true),
       ruleToggle('live-showGift', t('settings.live.showGift'), 'live.gift', true),
+      ruleToggle('live-showGiftBar', t('settings.live.showGiftBar'), 'live.giftBar', true),
       ruleToggle('live-showChat', t('settings.live.showChat'), 'live.chat', true),
       ruleToggle('live-showDanmaku', t('settings.live.showDanmaku'), 'live.danmaku', true),
       ruleToggle('live-showRecommend', t('settings.live.showRecommend'), 'live.recommend', true),

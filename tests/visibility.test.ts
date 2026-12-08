@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { detectPage, matchPage, pageLabel } from '../src/visibility/pages';
 import { countMatches, generateSelector, validateSelector } from '../src/visibility/selector';
 import { buildVisibilityCss, normalizeDisplay } from '../src/visibility/css';
+import { BUILTIN_RULES } from '../src/visibility/catalog';
 import type { ResolvedRule } from '../src/visibility/types';
 import {
   legacyRuleOverrides,
@@ -66,6 +67,17 @@ describe('页面识别', () => {
   it('页面标签支持中英文', () => {
     assert.equal(pageLabel('video', 'zh-CN'), '视频详情页');
     assert.equal(pageLabel('video', 'en-US'), 'Video detail');
+  });
+});
+
+describe('内置规则库', () => {
+  it('包含可独立启用的直播底部礼物栏规则', () => {
+    const rule = BUILTIN_RULES.find(item => item.id === 'live.giftBar');
+    assert.ok(rule);
+    assert.equal(rule!.label, '隐藏底部礼物栏');
+    assert.deepEqual(rule!.pages, ['live']);
+    assert.equal(validateSelector(rule!.selector).valid, true);
+    assert.match(rule!.selector, /gifts-container/);
   });
 });
 

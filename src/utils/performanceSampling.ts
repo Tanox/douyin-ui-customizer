@@ -1,4 +1,4 @@
-// src/utils/performanceSampling.ts v2.3.3
+// src/utils/performanceSampling.ts v2.3.4
 // 采样辅助：FPS 帧循环、内存读取与有界历史写入（防止长时间运行后数组无限增长）。
 
 import type { FpsRecord, MemoryInfo, MemoryRecord } from './performanceTypes';

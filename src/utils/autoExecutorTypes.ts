@@ -1,4 +1,4 @@
-// src/utils/autoExecutorTypes.ts v2.3.3
+// src/utils/autoExecutorTypes.ts v2.3.4
 // AutoExecutor 相关类型定义。
 
 export interface RetryConfig {

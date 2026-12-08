@@ -1,4 +1,4 @@
-// src/visibility/pages.ts v2.3.3
+// src/visibility/pages.ts v2.3.4
 // 全站页面识别：路由 -> 页面类型、页面标签、页面 class 同步、SPA 路由变化监听。
 
 import type { PageScope, PageType } from './types';

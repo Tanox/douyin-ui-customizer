@@ -1,4 +1,4 @@
-// src/visibility/catalog/live.ts v2.3.3
+// src/visibility/catalog/live.ts v2.3.4
 // 直播间 / 直播广场的内置元素规则（默认关闭）。
 
 import type { BuiltinRule } from '../types';
@@ -29,6 +29,16 @@ export const LIVE_RULES: BuiltinRule[] = [
     labelEn: 'Hide gift panel',
     group: 'live',
     selector: '[data-e2e="gift-panel"], [data-e2e="live-gift-panel"]',
+    pages: ['live'],
+    action: 'hide',
+  },
+  {
+    id: 'live.giftBar',
+    label: '隐藏底部礼物栏',
+    labelEn: 'Hide bottom gift bar',
+    group: 'live',
+    selector:
+      '[class*="gitBar"], [class*="giftBar"], [class*="gift-bar"], [data-e2e="gift-bar"], [data-e2e="live-gift-bar"], [data-e2e="gifts-container"]',
     pages: ['live'],
     action: 'hide',
   },

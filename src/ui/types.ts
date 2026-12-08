@@ -1,4 +1,4 @@
-// src/ui/types.ts v2.3.3
+// src/ui/types.ts v2.3.4
 // UI 子模块所需的最小宿主接口：避免子模块反向依赖 UIManager 具体类，
 // 调用方（UIManager）可按结构类型直接传入 this，无需 as unknown as 强制转换。
 

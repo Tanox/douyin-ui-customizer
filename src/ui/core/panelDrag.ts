@@ -1,4 +1,4 @@
-// src/ui/core/panelDrag.ts v2.3.3
+// src/ui/core/panelDrag.ts v2.3.4
 // 面板拖拽：基于面板级事件委托，面板内容重渲染后依旧可拖动；同一面板只绑定一次。
 
 const BOUND = new WeakSet<HTMLElement>();

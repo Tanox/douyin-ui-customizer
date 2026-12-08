@@ -1,4 +1,4 @@
-// src/configDefaults.ts v2.3.3
+// src/configDefaults.ts v2.3.4
 // 配置相关的常量与默认配置对象（从 config.ts 拆分以保持主文件精简）。
 
 import { version as APP_VERSION } from './version';

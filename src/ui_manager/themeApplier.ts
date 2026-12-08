@@ -1,4 +1,4 @@
-// src/ui_manager/themeApplier.ts v2.3.3
+// src/ui_manager/themeApplier.ts v2.3.4
 // 主题与局部样式（控制栏、弹幕）应用逻辑，从 ui_manager 拆分为独立模块
 
 import logger from '../utils/logger';

@@ -5,7 +5,7 @@
 ## 规范信息
 
 - 仓库：https://github.com/sutchan/douyin-ui-customizer
-- 最新版本：2.3.3
+- 最新版本：2.3.4
 - 许可证：AGPL-3.0
 - 主要语言：TypeScript
 - 安装包：https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js
@@ -22,7 +22,7 @@ Douyin Web UI Customizer 是一个运行在 Tampermonkey / Greasemonkey 中的�
 - 支持页面：首页/推荐、视频、图文、直播、直播广场、个人主页、搜索、消息、收藏、音乐、话题、商城、创作者中心、关注页及其他页面。
 - 核心能力：可视化元素拾取、按页面规则、显示/隐藏双向控制、内置规则库、自定义规则导入导出。
 - 视频页可隐藏：点赞、评论、分享、收藏、作者信息、音乐信息、描述、推荐、顶栏、侧边栏、评论区、播放控制栏。
-- 直播页可隐藏：礼物特效、礼物面板、聊天区、聊天输入框、榜单、在线人数、进场动画、弹幕层、底部工具栏。
+- 直播页可隐藏：礼物特效、礼物面板、底部礼物栏、聊天区、聊天输入框、榜单、在线人数、进场动画、弹幕层、底部工具栏。
 - 可调整：弹幕字体大小、颜色、透明度、最大行数；浅色/深色主题；中文/English。
 - 安全边界：不读取账号密码、不读取私信、不上报数据；所有配置保存在浏览器本地。
 - 技术栈：TypeScript + esbuild + Jest；构建产物为单文件 `build/douyin_ui_customizer.user.js`。
@@ -39,7 +39,7 @@ Douyin Web UI Customizer 是一个运行在 Tampermonkey / Greasemonkey 中的�
 
 ## 引用
 
-SutChan. (2026). *Douyin Web UI Customizer* (Version 2.3.3) [Computer software]. https://github.com/sutchan/douyin-ui-customizer
+SutChan. (2026). *Douyin Web UI Customizer* (Version 2.3.4) [Computer software]. https://github.com/sutchan/douyin-ui-customizer
 
 ## 说明
 

@@ -1,4 +1,4 @@
-// src/visibility/engine.ts v2.3.3
+// src/visibility/engine.ts v2.3.4
 // 全站元素显隐引擎：单一 <style> 注入、按页面生成 CSS、SPA 路由切换自动刷新、规则增删改查与持久化。
 
 import logger from '../utils/logger';

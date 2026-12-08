@@ -1,4 +1,4 @@
-// src/utils/autoExecutorClicker.ts v2.3.3
+// src/utils/autoExecutorClicker.ts v2.3.4
 // 按钮点击执行（纯函数，接受状态参数，独立自 AutoExecutor 实例）。
 
 import logger from './logger';

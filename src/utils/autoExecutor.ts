@@ -1,4 +1,4 @@
-// src/utils/autoExecutor.ts v2.3.3
+// src/utils/autoExecutor.ts v2.3.4
 // 自动执行控制器：检测并点击页面按钮，支持重试、节流与紧急停止。
 // 纯类型拆分至 ./autoExecutorTypes，检测/点击纯函数拆分至 ./autoExecutorDetection 与 ./autoExecutorClicker，
 // 辅助函数拆分至 ./autoExecutor/helpers，主文件仅保留编排逻辑与类外壳。

@@ -6,7 +6,7 @@
 [![GitHub forks](https://img.shields.io/github/forks/sutchan/douyin-ui-customizer?style=flat-square)](https://github.com/sutchan/douyin-ui-customizer/network/members)
 [![License](https://img.shields.io/github/license/sutchan/douyin-ui-customizer?style=flat-square)](https://github.com/sutchan/douyin-ui-customizer/blob/main/LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/Tampermonkey-Compatible-green?style=flat-square)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/version-2.3.3-blue.svg?style=flat-square)](./package.json)
+[![Version](https://img.shields.io/badge/version-2.3.4-blue.svg?style=flat-square)](./package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?style=flat-square)](https://www.typescriptlang.org/)
 
 ![抖音 Web UI 定制器社交预览图](./docs/assets/social-preview.jpg)
@@ -48,10 +48,11 @@
 | 可视化元素拾取 | 鼠标移到目标元素即可高亮，点击生成选择器；按住 `Alt` 选父级，按 `Esc` 取消 |
 | 按页面生效 | 每条规则可限定在单个页面、多个页面或全站生效，SPA 路由变化自动重算 |
 | 显示 / 隐藏双向控制 | 支持 `display:none`（移除布局）与 `visibility:hidden`（保留占位）两种隐藏方式；也可强制显示被页面隐藏的元素 |
-| 内置规则库 | 约 60 条常用规则，全部默认关闭，避免误伤；可在「页面元素」中搜索、筛选、预览命中数 |
+| 内置规则库 | 60+ 条常用规则，全部默认关闭，避免误伤；可在「页面元素」中搜索、筛选、预览命中数 |
 | 自定义规则 | 新增、编辑、删除、启用/禁用；支持导入导出 JSON，方便备份和分享 |
 | 视频页定制 | 隐藏点赞、评论、分享、收藏、作者信息、音乐信息、描述、推荐、顶栏、侧边栏、评论区、播放控制栏等 |
 | 直播页定制 | 隐藏礼物特效、礼物面板、聊天区、聊天输入框、榜单、在线人数、进场动画、弹幕层、底部工具栏等 |
+| 底部礼物栏 | 一键隐藏直播间底部整条礼物栏（礼物图标与充值入口），保留聊天和输入区 |
 | 弹幕样式 | 调整字体大小、颜色、透明度、最大行数 |
 | 主题与语言 | 浅色 / 深色主题；中文 / English 实时切换 |
 | 安全可恢复 | 所有效果集中在一个 `<style>` 中，删除规则立即还原；不改动页面 DOM 结构 |
@@ -154,6 +155,7 @@
 | 首页太杂乱 | 拾取首页推荐侧栏或广告位，动作选「隐藏」，页面选「首页推荐」 | 只在首页隐藏目标区域，视频页不受影响 |
 | 视频页想专心看视频 | 在「视频」标签关闭点赞、评论、分享、作者信息、推荐列表 | 视频右侧互动栏与相关信息不再显示 |
 | 直播间不想看礼物动画 | 在「直播」标签关闭「显示礼物动画」 | 礼物特效被隐藏，聊天和弹幕仍可使用 |
+| 只想隐藏底部礼物栏 | 在「直播」标签关闭「显示底部礼物栏」 | 整条礼物栏消失，聊天与输入框保留 |
 | 弹幕挡住画面 | 在「直播」标签调整弹幕字体、透明度、最大行数，或关闭「显示弹幕」 | 弹幕更淡、更小或完全隐藏 |
 | 误隐藏了重要元素 | 在「页面元素」关闭对应规则，或点击「清空所有规则」 | 立即恢复页面原样 |
 
@@ -278,7 +280,7 @@ src/
 | 主要语言 | TypeScript |
 | 支持平台 | 抖音网页版（www.douyin.com、live.douyin.com、v.douyin.com） |
 | 核心能力 | 全站任意页面元素显示/隐藏、可视化拾取、按页面规则、视频/直播净化、弹幕样式、主题 |
-| 最新版本 | 2.3.3 |
+| 最新版本 | 2.3.4 |
 | 许可证 | AGPL-3.0 |
 | 仓库地址 | https://github.com/sutchan/douyin-ui-customizer |
 | 安装入口 | https://raw.githubusercontent.com/sutchan/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js |

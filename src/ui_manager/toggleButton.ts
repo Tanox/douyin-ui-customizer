@@ -1,4 +1,4 @@
-// src/ui_manager/toggleButton.ts v2.3.3
+// src/ui_manager/toggleButton.ts v2.3.4
 // 悬浮定制按钮工厂：创建按钮、绑定点击与拖拽，避免 UIManager 主文件超长。
 
 import { t } from '../i18n';

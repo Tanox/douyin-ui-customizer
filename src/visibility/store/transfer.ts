@@ -1,4 +1,4 @@
-// src/visibility/store/transfer.ts v2.3.3
+// src/visibility/store/transfer.ts v2.3.4
 // 自定义规则导入导出：导出为可分享 JSON，导入时去重、限量、跳过非法项。
 
 import { safeJsonParse } from '../../configCore';

@@ -1,4 +1,4 @@
-// src/ui_manager.ts v2.3.3
+// src/ui_manager.ts v2.3.4
 // UI 管理器：单例。负责初始化、构建设置面板、应用视频/直播定制、自定义样式与脚本。
 // 面板渲染拆分至 ./ui_manager/panelRenderer，主题/表单逻辑拆分至 themeApplier/settingsSaver。
 // 具体页面元素查找与显隐逻辑委托给 ./ui/customizations/*。
