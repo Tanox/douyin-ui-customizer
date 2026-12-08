@@ -1,4 +1,4 @@
-// src/utils/dom/styleOps.ts v2.3.0
+// src/utils/dom/styleOps.ts v2.3.1
 // 元素 class 增删操作，拆分自 dom.ts
 
 import logger from '../logger';

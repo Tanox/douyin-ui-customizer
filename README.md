@@ -6,7 +6,7 @@
 [![GitHub forks](https://img.shields.io/github/forks/Tanox/douyin-ui-customizer?style=flat-square)](https://github.com/Tanox/douyin-ui-customizer/network/members)
 [![License](https://img.shields.io/github/license/Tanox/douyin-ui-customizer?style=flat-square)](https://github.com/Tanox/douyin-ui-customizer/blob/main/LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/Tampermonkey-Compatible-green?style=flat-square)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/version-2.3.0-blue.svg?style=flat-square)](./package.json)
+[![Version](https://img.shields.io/badge/version-2.3.1-blue.svg?style=flat-square)](./package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?style=flat-square)](https://www.typescriptlang.org/)
 
 ![抖音 Web UI 定制器社交预览图](./docs/assets/social-preview.jpg)
@@ -272,7 +272,7 @@ src/
 | 主要语言 | TypeScript |
 | 支持平台 | 抖音网页版（www.douyin.com、live.douyin.com、v.douyin.com） |
 | 核心能力 | 全站任意页面元素显示/隐藏、可视化拾取、按页面规则、视频/直播净化、弹幕样式、主题 |
-| 最新版本 | 2.3.0 |
+| 最新版本 | 2.3.1 |
 | 许可证 | AGPL-3.0 |
 | 仓库地址 | https://github.com/Tanox/douyin-ui-customizer |
 | 安装入口 | https://raw.githubusercontent.com/Tanox/douyin-ui-customizer/main/build/douyin_ui_customizer.user.js |

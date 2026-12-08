@@ -1,4 +1,4 @@
-// src/visibility/catalog/index.ts v2.3.0
+// src/visibility/catalog/index.ts v2.3.1
 // 内置规则聚合：合并各页面规则，提供按 id 查询与分组标签。
 
 import type { BuiltinGroup, BuiltinRule } from '../types';

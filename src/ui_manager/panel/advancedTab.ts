@@ -1,4 +1,4 @@
-// src/ui_manager/panel/advancedTab.ts v2.3.0
+// src/ui_manager/panel/advancedTab.ts v2.3.1
 // 「高级」标签页：自定义 CSS / 脚本、配置导入导出、重置与自检。
 
 import { t } from '../../i18n';
@@ -96,15 +96,15 @@ export function createAdvancedTab(options: AdvancedTabOptions): HTMLElement {
   ioRow.appendChild(fileInput);
 
   root.append(
-    sectionBlock('custom-assets', t('settings.tab.advanced'), [
+    sectionBlock('custom-assets', t('settings.advanced.styleTitle'), [
       cssEnabled.wrap,
       css.wrap,
     ]),
-    sectionBlock('custom-scripts', t('settings.customScripts'), [
+    sectionBlock('custom-scripts', t('settings.advanced.scriptTitle'), [
       jsEnabled.wrap,
       js.wrap,
     ]),
-    sectionBlock('config-io', t('settings.tab.advanced'), [ioRow]),
+    sectionBlock('config-io', t('settings.advanced.configTitle'), [ioRow]),
     sectionBlock('testing', t('settings.testing.title'), [
       buttonRow([testBtn], 'dy-testing-actions'),
       testStatus,

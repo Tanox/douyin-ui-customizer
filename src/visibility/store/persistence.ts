@@ -1,4 +1,4 @@
-// src/visibility/store/persistence.ts v2.3.0
+// src/visibility/store/persistence.ts v2.3.1
 // 显隐设置的读取、写回与旧配置迁移；只依赖 config 的公开接口，避免循环引用。
 
 import { getConfig, setConfig } from '../../config';

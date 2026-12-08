@@ -1,4 +1,4 @@
-// src/styles/themeManager.ts v2.3.0
+// src/styles/themeManager.ts v2.3.1
 // 主题管理器实现：主题切换、注册、导入导出、预览与重置。
 
 import logger from '../utils/logger';

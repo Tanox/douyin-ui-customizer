@@ -36,7 +36,7 @@ Douyin Web UI Customizer 是一个运行在 Tampermonkey / Violentmonkey / Greas
 | 项目名 | 抖音 Web UI 定制器 / Douyin Web UI Customizer |
 | 类型 | Tampermonkey 用户脚本，浏览器端 UI 定制工具 |
 | 语言 | TypeScript |
-| 最新版本 | 2.3.0 |
+| 最新版本 | 2.3.1 |
 | 许可证 | AGPL-3.0 |
 | 平台 | 抖音网页版（桌面浏览器） |
 | 仓库 | https://github.com/Tanox/douyin-ui-customizer |

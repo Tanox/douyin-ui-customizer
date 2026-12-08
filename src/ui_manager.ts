@@ -1,4 +1,4 @@
-// src/ui_manager.ts v2.3.0
+// src/ui_manager.ts v2.3.1
 // UI 管理器：单例。负责初始化、构建设置面板、应用视频/直播定制、自定义样式与脚本。
 // 面板渲染拆分至 ./ui_manager/panelRenderer，主题/表单逻辑拆分至 themeApplier/settingsSaver。
 // 具体页面元素查找与显隐逻辑委托给 ./ui/customizations/*。
@@ -136,7 +136,7 @@ class UIManagerImpl {
   public applyVideoCustomizations(): void {
     try {
       applyVideo(this);
-      if (this.config.darkMode) applyTheme(this, 'dark');
+      applyTheme(this, this.config.theme === 'dark' ? 'dark' : 'light');
       eventEmitter.emit('ui.video.applied', this.config.videoUI);
     } catch (error) {
       logger.error('应用视频定制失败:', error);

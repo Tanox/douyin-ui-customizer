@@ -1,4 +1,4 @@
-// src/i18n/locales/zh-CN.ts v2.3.0
+// src/i18n/locales/zh-CN.ts v2.3.1
 // 简体中文字典。
 
 import type { I18nResource } from '../types';
@@ -31,6 +31,7 @@ export const ZH_CN: I18nResource = {
   'settings.testing.title': '功能测试',
   'settings.testing.autoTest': '运行自动化测试',
   'settings.testing.autoApply': '自动应用设置',
+  'settings.behavior': '行为',
   'settings.tab.general': '通用',
   'settings.tab.video': '视频',
   'settings.tab.live': '直播',
@@ -47,6 +48,9 @@ export const ZH_CN: I18nResource = {
   'settings.video.showCollect': '显示收藏按钮',
   'settings.video.hideActionBar': '隐藏右侧互动栏',
   'settings.video.hideControlBar': '隐藏播放控制栏',
+  'settings.video.showTitle': '显示项目',
+  'settings.video.hideTitle': '隐藏项目',
+  'settings.video.playbackTitle': '播放行为',
   'settings.elementsHint': '需要隐藏抖音其它页面的元素？请到「页面元素」标签页使用拾取器。',
   'settings.live.danmaku': '弹幕样式',
   'settings.live.showTopBar': '显示直播顶部信息',
@@ -60,6 +64,7 @@ export const ZH_CN: I18nResource = {
   'settings.live.opacity': '透明度',
   'settings.live.maxLines': '最大行数',
   'settings.live.volume': '音量',
+  'settings.live.volumeTitle': '音量控制',
   'settings.visibility.pageNow': '当前页面',
   'settings.visibility.hint': '规则全站持久生效，切换页面后仍会自动套用；未命中的元素建议用拾取器重新选取。',
   'settings.visibility.pick': '拾取页面元素',
@@ -102,6 +107,9 @@ export const ZH_CN: I18nResource = {
   'settings.display.auto': '自动（恢复默认）',
   'settings.advanced.enableCss': '启用自定义 CSS',
   'settings.advanced.enableScripts': '启用自定义脚本',
+  'settings.advanced.styleTitle': '样式注入',
+  'settings.advanced.scriptTitle': '脚本注入',
+  'settings.advanced.configTitle': '配置管理',
   'settings.advanced.exportConfig': '导出完整配置',
   'settings.advanced.importConfig': '导入完整配置',
   'settings.advanced.resetConfig': '重置全部设置',

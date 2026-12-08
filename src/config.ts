@@ -1,4 +1,4 @@
-// src/config.ts v2.3.0
+// src/config.ts v2.3.1
 // 配置管理器：负责配置的加载、读取、写入与状态维护。
 // 默认配置与常量拆分至 ./configDefaults，纯函数逻辑拆分至 ./configCore。
 

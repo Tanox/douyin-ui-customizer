@@ -1,4 +1,4 @@
-// src/visibility/store/resolve.ts v2.3.0
+// src/visibility/store/resolve.ts v2.3.1
 // 规则解析：合并内置规则覆盖与自定义规则，生成带命中统计的列表，供面板与引擎消费。
 
 import { BUILTIN_RULES } from '../catalog';

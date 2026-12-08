@@ -1,4 +1,4 @@
-// src/visibility/types.ts v2.3.0
+// src/visibility/types.ts v2.3.1
 // 全站元素显隐系统的公共类型：页面类型、规则模型、配置结构与统计结果。
 
 /** 抖音 Web 端页面类型（覆盖 www.douyin.com 主要路由） */

@@ -1,4 +1,4 @@
-// src/ui_manager/panel/elementsTab.ts v2.3.0
+// src/ui_manager/panel/elementsTab.ts v2.3.1
 // 「页面元素」标签页：当前页面信息、拾取/添加/导入导出工具栏、筛选、规则列表与编辑器。
 
 import { t, getLocale } from '../../i18n';

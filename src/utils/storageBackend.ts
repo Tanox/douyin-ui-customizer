@@ -1,4 +1,4 @@
-// src/utils/storageBackend.ts v2.3.0
+// src/utils/storageBackend.ts v2.3.1
 // 存储后端抽象与降级逻辑：优先用浏览器 localStorage，失败则降级为内存存储。
 
 export interface StorageBackend {

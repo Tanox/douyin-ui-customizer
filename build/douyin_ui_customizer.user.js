@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         抖音 Web UI 定制器
 // @namespace    https://github.com/Tanox/douyin-ui-customizer
-// @version      2.3.0
+// @version      2.3.1
 // @description  抖音网页版全站 UI 定制：可视化拾取任意页面元素并显示/隐藏，支持按页面规则、视频/直播净化、弹幕样式与深色主题
 // @author       SutChan (https://github.com/sutchan)
 // @match        https://www.douyin.com/*
@@ -295,7 +295,7 @@
   var eventEmitter_default = defaultEventEmitter;
 
   // src/version.ts
-  var version = "2.3.0";
+  var version = "2.3.1";
 
   // src/configDefaults.ts
   var CONFIG_KEY = "main";
@@ -441,6 +441,9 @@
         oldConfig.liveUI.danmaku.maxLines = DEFAULT_CONFIG.liveUI.danmaku.maxLines;
       }
     }
+    const wantsDark = oldConfig.theme === "dark" || oldConfig.darkMode === true;
+    oldConfig.theme = wantsDark ? "dark" : "light";
+    oldConfig.darkMode = wantsDark;
     return oldConfig;
   }
   function safeJsonParse(input) {
@@ -2099,6 +2102,7 @@ ${blocks.join("\n")}`;
     "settings.testing.title": "\u529F\u80FD\u6D4B\u8BD5",
     "settings.testing.autoTest": "\u8FD0\u884C\u81EA\u52A8\u5316\u6D4B\u8BD5",
     "settings.testing.autoApply": "\u81EA\u52A8\u5E94\u7528\u8BBE\u7F6E",
+    "settings.behavior": "\u884C\u4E3A",
     "settings.tab.general": "\u901A\u7528",
     "settings.tab.video": "\u89C6\u9891",
     "settings.tab.live": "\u76F4\u64AD",
@@ -2115,6 +2119,9 @@ ${blocks.join("\n")}`;
     "settings.video.showCollect": "\u663E\u793A\u6536\u85CF\u6309\u94AE",
     "settings.video.hideActionBar": "\u9690\u85CF\u53F3\u4FA7\u4E92\u52A8\u680F",
     "settings.video.hideControlBar": "\u9690\u85CF\u64AD\u653E\u63A7\u5236\u680F",
+    "settings.video.showTitle": "\u663E\u793A\u9879\u76EE",
+    "settings.video.hideTitle": "\u9690\u85CF\u9879\u76EE",
+    "settings.video.playbackTitle": "\u64AD\u653E\u884C\u4E3A",
     "settings.elementsHint": "\u9700\u8981\u9690\u85CF\u6296\u97F3\u5176\u5B83\u9875\u9762\u7684\u5143\u7D20\uFF1F\u8BF7\u5230\u300C\u9875\u9762\u5143\u7D20\u300D\u6807\u7B7E\u9875\u4F7F\u7528\u62FE\u53D6\u5668\u3002",
     "settings.live.danmaku": "\u5F39\u5E55\u6837\u5F0F",
     "settings.live.showTopBar": "\u663E\u793A\u76F4\u64AD\u9876\u90E8\u4FE1\u606F",
@@ -2128,6 +2135,7 @@ ${blocks.join("\n")}`;
     "settings.live.opacity": "\u900F\u660E\u5EA6",
     "settings.live.maxLines": "\u6700\u5927\u884C\u6570",
     "settings.live.volume": "\u97F3\u91CF",
+    "settings.live.volumeTitle": "\u97F3\u91CF\u63A7\u5236",
     "settings.visibility.pageNow": "\u5F53\u524D\u9875\u9762",
     "settings.visibility.hint": "\u89C4\u5219\u5168\u7AD9\u6301\u4E45\u751F\u6548\uFF0C\u5207\u6362\u9875\u9762\u540E\u4ECD\u4F1A\u81EA\u52A8\u5957\u7528\uFF1B\u672A\u547D\u4E2D\u7684\u5143\u7D20\u5EFA\u8BAE\u7528\u62FE\u53D6\u5668\u91CD\u65B0\u9009\u53D6\u3002",
     "settings.visibility.pick": "\u62FE\u53D6\u9875\u9762\u5143\u7D20",
@@ -2170,6 +2178,9 @@ ${blocks.join("\n")}`;
     "settings.display.auto": "\u81EA\u52A8\uFF08\u6062\u590D\u9ED8\u8BA4\uFF09",
     "settings.advanced.enableCss": "\u542F\u7528\u81EA\u5B9A\u4E49 CSS",
     "settings.advanced.enableScripts": "\u542F\u7528\u81EA\u5B9A\u4E49\u811A\u672C",
+    "settings.advanced.styleTitle": "\u6837\u5F0F\u6CE8\u5165",
+    "settings.advanced.scriptTitle": "\u811A\u672C\u6CE8\u5165",
+    "settings.advanced.configTitle": "\u914D\u7F6E\u7BA1\u7406",
     "settings.advanced.exportConfig": "\u5BFC\u51FA\u5B8C\u6574\u914D\u7F6E",
     "settings.advanced.importConfig": "\u5BFC\u5165\u5B8C\u6574\u914D\u7F6E",
     "settings.advanced.resetConfig": "\u91CD\u7F6E\u5168\u90E8\u8BBE\u7F6E",
@@ -2226,6 +2237,7 @@ ${blocks.join("\n")}`;
     "settings.testing.title": "Functionality Test",
     "settings.testing.autoTest": "Run Automated Tests",
     "settings.testing.autoApply": "Auto Apply Settings",
+    "settings.behavior": "Behavior",
     "settings.tab.general": "General",
     "settings.tab.video": "Video",
     "settings.tab.live": "Live",
@@ -2242,6 +2254,9 @@ ${blocks.join("\n")}`;
     "settings.video.showCollect": "Show favorite button",
     "settings.video.hideActionBar": "Hide action rail",
     "settings.video.hideControlBar": "Hide playback control bar",
+    "settings.video.showTitle": "Show items",
+    "settings.video.hideTitle": "Hide items",
+    "settings.video.playbackTitle": "Playback",
     "settings.elementsHint": "Need to hide elements on other Douyin pages? Use the picker in the Elements tab.",
     "settings.live.danmaku": "Danmaku style",
     "settings.live.showTopBar": "Show live top info",
@@ -2255,6 +2270,7 @@ ${blocks.join("\n")}`;
     "settings.live.opacity": "Opacity",
     "settings.live.maxLines": "Max lines",
     "settings.live.volume": "Volume",
+    "settings.live.volumeTitle": "Volume control",
     "settings.visibility.pageNow": "Current page",
     "settings.visibility.hint": "Rules persist site-wide and follow page switches. If a rule does not match, re-pick the element with the picker.",
     "settings.visibility.pick": "Pick page element",
@@ -2297,6 +2313,9 @@ ${blocks.join("\n")}`;
     "settings.display.auto": "Auto (restore default)",
     "settings.advanced.enableCss": "Enable custom CSS",
     "settings.advanced.enableScripts": "Enable custom scripts",
+    "settings.advanced.styleTitle": "Style injection",
+    "settings.advanced.scriptTitle": "Script injection",
+    "settings.advanced.configTitle": "Configuration",
     "settings.advanced.exportConfig": "Export full config",
     "settings.advanced.importConfig": "Import full config",
     "settings.advanced.resetConfig": "Reset all settings",
@@ -2434,14 +2453,13 @@ ${blocks.join("\n")}`;
   function collectSettingsFromPanel(panel, config) {
     const themeRadio = panel.querySelector('input[type="radio"][name="theme"]:checked');
     if (themeRadio) config.theme = themeRadio.value;
+    config.darkMode = config.theme === "dark";
     const language = readValue(panel, "language");
     if (language) {
       config.language = language;
       if (!config.general) config.general = {};
       config.general.language = language;
     }
-    const darkMode = readCheckbox(panel, "darkMode");
-    if (darkMode !== null) config.darkMode = darkMode || config.theme === "dark";
     const autoApply = readCheckbox(panel, "autoApply");
     if (autoApply !== null) config.autoApply = autoApply;
     const autoPlay = readCheckbox(panel, "autoPlay");
@@ -2667,15 +2685,15 @@ ${blocks.join("\n")}`;
     const ioRow = buttonRow([exportBtn, importBtn, resetBtn], "dy-config-io");
     ioRow.appendChild(fileInput);
     root.append(
-      sectionBlock("custom-assets", t("settings.tab.advanced"), [
+      sectionBlock("custom-assets", t("settings.advanced.styleTitle"), [
         cssEnabled.wrap,
         css.wrap
       ]),
-      sectionBlock("custom-scripts", t("settings.customScripts"), [
+      sectionBlock("custom-scripts", t("settings.advanced.scriptTitle"), [
         jsEnabled.wrap,
         js.wrap
       ]),
-      sectionBlock("config-io", t("settings.tab.advanced"), [ioRow]),
+      sectionBlock("config-io", t("settings.advanced.configTitle"), [ioRow]),
       sectionBlock("testing", t("settings.testing.title"), [
         buttonRow([testBtn], "dy-testing-actions"),
         testStatus
@@ -3258,10 +3276,8 @@ ${blocks.join("\n")}`;
       themeWrap.appendChild(label);
     });
     const languageWrap = createEl("div", "dy-language-wrap", "dy-field");
-    const languageLabel = createEl("label", "dy-language-label", "dy-field-label");
-    languageLabel.textContent = t("settings.language");
-    languageLabel.htmlFor = "language";
     const language = createEl("select", "language", "dy-select");
+    language.setAttribute("aria-label", t("settings.language"));
     [
       { value: "zh-CN", label: t("lang.zh") },
       { value: "en-US", label: t("lang.en") }
@@ -3272,16 +3288,12 @@ ${blocks.join("\n")}`;
       if ((config.language || "zh-CN").startsWith(option.value.slice(0, 2))) item.selected = true;
       language.appendChild(item);
     });
-    languageWrap.append(languageLabel, language);
-    const dark = checkboxField("darkMode", t("settings.darkMode"), Boolean(config.darkMode));
+    languageWrap.append(language);
     const autoApply = checkboxField("autoApply", t("settings.testing.autoApply"), config.autoApply !== false);
-    const footer = createEl("p", "dy-version-info", "dy-hint dy-version-info");
-    footer.textContent = `${t("app.name")} \xB7 ${t("app.version")} ${version}`;
     root.append(
       sectionBlock("theme", t("settings.theme"), [themeWrap]),
       sectionBlock("language", t("settings.language"), [languageWrap]),
-      sectionBlock("behavior", t("settings.tab.general"), [dark.wrap, autoApply.wrap]),
-      footer
+      sectionBlock("behavior", t("settings.behavior"), [autoApply.wrap])
     );
     return root;
   }
@@ -3328,12 +3340,17 @@ ${blocks.join("\n")}`;
           step: 1
         }).wrap
       ]),
-      sectionBlock("live-volume", t("settings.live.volume"), [
-        inputField("live-volume", t("settings.live.volume"), "range", config.liveUI?.volume ?? 100, {
-          min: 0,
-          max: 100,
-          step: 1
-        }).wrap
+      sectionBlock("live-volume", t("settings.live.volumeTitle"), [
+        (() => {
+          const field = inputField("live-volume", "", "range", config.liveUI?.volume ?? 100, {
+            min: 0,
+            max: 100,
+            step: 1
+          });
+          field.input.setAttribute("aria-label", t("settings.live.volume"));
+          field.wrap.querySelector(".dy-field-label")?.remove();
+          return field.wrap;
+        })()
       ])
     );
     return root;
@@ -3354,7 +3371,7 @@ ${blocks.join("\n")}`;
     const root = createEl("div", "dy-video-tab", "dy-tab-body dy-video-tab");
     const config = getConfig();
     root.append(
-      sectionBlock("video-display", t("settings.tab.video"), [
+      sectionBlock("video-display", t("settings.video.showTitle"), [
         ruleToggle2("video-showLike", t("settings.video.showLike"), "video.like", true),
         ruleToggle2("video-showComment", t("settings.video.showComment"), "video.comment", true),
         ruleToggle2("video-showShare", t("settings.video.showShare"), "video.share", true),
@@ -3364,14 +3381,14 @@ ${blocks.join("\n")}`;
         ruleToggle2("video-showDescription", t("settings.video.showDescription"), "video.desc", true),
         ruleToggle2("video-showRecommend", t("settings.video.showRecommend"), "video.recommend", true)
       ]),
-      sectionBlock("video-layout", t("settings.tab.video"), [
+      sectionBlock("video-layout", t("settings.video.hideTitle"), [
         ruleToggle2("video-hideTopBar", t("settings.hideTopBar"), "video.topBar"),
         ruleToggle2("video-hideSidebar", t("settings.hideSidebar"), "video.sidebar"),
         ruleToggle2("video-hideComments", t("settings.hideComments"), "video.commentPanel"),
         ruleToggle2("video-hideActionBar", t("settings.video.hideActionBar"), "video.actionBar"),
         ruleToggle2("video-hideControlBar", t("settings.video.hideControlBar"), "video.controlBar")
       ]),
-      sectionBlock("video-playback", t("settings.tab.video"), [
+      sectionBlock("video-playback", t("settings.video.playbackTitle"), [
         (() => {
           const field = checkboxField("autoPlay", t("settings.autoPlay"), config.autoPlay !== false);
           return field.wrap;
@@ -3423,6 +3440,7 @@ ${blocks.join("\n")}`;
     panel.innerHTML = "";
     panel.classList.add("dy-settings-panel");
     const config = getConfig();
+    panel.setAttribute("data-dy-theme", config.theme === "dark" ? "dark" : "light");
     const header = createEl("div", "dy-panel-header", "dy-panel-header");
     const title = createEl("h2", "dy-panel-title", "dy-panel-title");
     title.textContent = t("settings.title");
@@ -3851,18 +3869,7 @@ ${blocks.join("\n")}`;
       theme_default.applyTheme(theme);
       const panel = uiManager.getSettingsPanel();
       if (panel) {
-        const themeConfig = theme_default.getTheme(theme);
-        if (themeConfig && themeConfig.variables) {
-          const vars = themeConfig.variables;
-          panel.style.backgroundColor = vars["--bg-primary"] || "#fff";
-          panel.style.color = vars["--text-primary"] || "#000";
-          panel.style.borderColor = vars["--border-color"] || "#e0e0e0";
-          const buttons = panel.querySelectorAll("button");
-          buttons.forEach((btn) => {
-            btn.style.backgroundColor = vars["--bg-secondary"] || "#f5f5f5";
-            btn.style.color = vars["--text-primary"] || "#333";
-          });
-        }
+        panel.setAttribute("data-dy-theme", theme === "dark" ? "dark" : "light");
       }
       logger_default.info(`Theme ${theme} applied successfully`);
       eventEmitter_default.emit("ui.theme.applied", theme);
@@ -3956,48 +3963,86 @@ ${blocks.join("\n")}`;
   // src/ui_manager/injectStyles.ts
   var CUSTOMIZER_CSS = `
   .dy-settings-panel {
+    --dy-bg: #ffffff;
+    --dy-bg-elevated: #fafbfc;
+    --dy-bg-subtle: #f2f3f5;
+    --dy-bg-input: #ffffff;
+    --dy-text: #1f2329;
+    --dy-text-secondary: #4e5969;
+    --dy-text-muted: #86909c;
+    --dy-border: #e5e6eb;
+    --dy-border-soft: #eef0f3;
+    --dy-hover: #f2f3f5;
+    --dy-danger-bg: #fff2f0;
+    --dy-danger-border: #ffccc7;
+    --dy-danger-text: #d4380d;
+    --dy-success-bg: #e8ffea;
+    --dy-success-text: #00b42a;
+    --dy-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
     position: fixed; top: 20px; right: 20px; width: 420px;
     max-height: calc(100vh - 40px); display: flex; flex-direction: column;
-    background: #ffffff; color: #1f2329; border-radius: 12px; overflow: hidden;
-    border: 1px solid #e5e6eb; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
-    z-index: 99999;
+    background: var(--dy-bg); color: var(--dy-text); border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--dy-border); box-shadow: var(--dy-shadow);
+    z-index: 99999; color-scheme: light;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     font-size: 13px; line-height: 1.5;
   }
+  .dy-settings-panel[data-dy-theme="dark"] {
+    --dy-bg: #1f2329;
+    --dy-bg-elevated: #252b33;
+    --dy-bg-subtle: #2f363f;
+    --dy-bg-input: #2a313a;
+    --dy-text: #f2f3f5;
+    --dy-text-secondary: #c9cdd4;
+    --dy-text-muted: #9aa3ad;
+    --dy-border: #3b434d;
+    --dy-border-soft: #303740;
+    --dy-hover: #343c46;
+    --dy-danger-bg: #3a2226;
+    --dy-danger-border: #6e3339;
+    --dy-danger-text: #ff9a9a;
+    --dy-success-bg: #173a22;
+    --dy-success-text: #5be37b;
+    --dy-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
   .dy-panel-header {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 14px; border-bottom: 1px solid #eef0f3; cursor: move;
-    background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+    flex: 0 0 auto;
+    padding: 12px 14px; border-bottom: 1px solid var(--dy-border-soft); cursor: move;
+    background: linear-gradient(180deg, var(--dy-bg) 0%, var(--dy-bg-elevated) 100%);
   }
-  .dy-panel-title { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .2px; }
+  .dy-panel-title { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .2px; color: var(--dy-text); }
   .dy-panel-close { width: 26px; height: 26px; padding: 0; font-size: 15px; line-height: 1; }
-  .dy-tabs { display: flex; gap: 4px; padding: 8px 10px; border-bottom: 1px solid #eef0f3; overflow-x: auto; }
+  .dy-tabs { display: flex; flex: 0 0 auto; gap: 4px; padding: 8px 10px; border-bottom: 1px solid var(--dy-border-soft); overflow-x: auto; }
   .dy-tab-btn {
-    flex: 0 0 auto; border: none; background: transparent; color: #4e5969;
+    flex: 0 0 auto; border: none; background: transparent; color: var(--dy-text-secondary);
     padding: 6px 10px; border-radius: 999px; cursor: pointer; font-size: 12px;
     transition: background-color .15s ease, color .15s ease;
   }
-  .dy-tab-btn:hover { background: #f2f3f5; color: #1f2329; }
+  .dy-tab-btn:hover { background: var(--dy-hover); color: var(--dy-text); }
   .dy-tab-btn.is-active { background: #fe2c55; color: #fff; font-weight: 600; }
-  .dy-panel-content { flex: 1; overflow-y: auto; padding: 12px 14px 16px; }
+  .dy-panel-content { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px 16px; }
   .dy-tab-body[hidden] { display: none !important; }
   .dy-panel-footer {
-    display: flex; align-items: center; gap: 10px; padding: 10px 14px;
-    border-top: 1px solid #eef0f3; background: #fafbfc;
+    display: flex; align-items: center; flex: 0 0 auto; gap: 10px; padding: 10px 14px;
+    border-top: 1px solid var(--dy-border-soft); background: var(--dy-bg-elevated);
   }
-  .dy-status { flex: 1; color: #86909c; font-size: 11px; text-align: right; }
-  .dy-section { padding: 8px 0 12px; border-bottom: 1px dashed #eef0f3; }
+  .dy-status { flex: 1; color: var(--dy-text-muted); font-size: 11px; text-align: right; }
+  .dy-section { padding: 8px 0 12px; border-bottom: 1px dashed var(--dy-border-soft); }
   .dy-section:last-child { border-bottom: none; }
-  .dy-section-title { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: #86909c; letter-spacing: .4px; }
+  .dy-section-title { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--dy-text-muted); letter-spacing: .4px; }
   .dy-field { display: flex; align-items: center; gap: 8px; margin: 7px 0; }
   .dy-field-checkbox { cursor: pointer; user-select: none; }
   .dy-field-block { display: block; }
-  .dy-field-label { flex: 0 0 auto; min-width: 76px; color: #4e5969; }
-  .dy-field-text { flex: 1; color: #1f2329; }
-  .dy-checkbox { width: 15px; height: 15px; accent-color: #fe2c55; margin: 0; }
+  .dy-field-label { flex: 0 0 auto; min-width: 76px; color: var(--dy-text-secondary); }
+  .dy-field-text { flex: 1; color: var(--dy-text); }
+  .dy-choice-row { display: flex; align-items: center; gap: 18px; margin: 2px 0 4px; }
+  .dy-choice { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; color: var(--dy-text); }
+  .dy-checkbox, .dy-radio { width: 15px; height: 15px; accent-color: #fe2c55; margin: 0; }
   .dy-input, .dy-select, .dy-textarea {
-    flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid #dcdfe6;
-    border-radius: 6px; background: #fff; color: #1f2329; font-size: 12px;
+    flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid var(--dy-border);
+    border-radius: 6px; background: var(--dy-bg-input); color: var(--dy-text); font-size: 12px;
     font-family: inherit; outline: none;
   }
   .dy-input:focus, .dy-select:focus, .dy-textarea:focus { border-color: #fe2c55; box-shadow: 0 0 0 2px rgba(254,44,85,.12); }
@@ -4005,61 +4050,60 @@ ${blocks.join("\n")}`;
   .dy-input[type="range"] { padding: 0; border: none; accent-color: #fe2c55; }
   .dy-input[type="color"] { flex: 0 0 44px; height: 28px; padding: 2px; }
   .dy-btn {
-    border: 1px solid #dcdfe6; background: #ffffff; color: #1f2329; border-radius: 6px;
-    padding: 6px 12px; cursor: pointer; font-size: 12px; transition: all .15s ease;
+    border: 1px solid var(--dy-border); background: var(--dy-bg-elevated); color: var(--dy-text);
+    border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 12px; transition: all .15s ease;
   }
-  .dy-btn:hover { background: #f2f3f5; }
+  .dy-btn:hover { background: var(--dy-hover); }
   .dy-btn-primary { background: #fe2c55; border-color: #fe2c55; color: #fff; font-weight: 600; }
   .dy-btn-primary:hover { background: #f0244c; }
-  .dy-btn-danger { color: #d4380d; border-color: #ffccc7; background: #fff2f0; }
-  .dy-btn-danger:hover { background: #ffe7e5; }
+  .dy-btn-danger { color: var(--dy-danger-text); border-color: var(--dy-danger-border); background: var(--dy-danger-bg); }
   .dy-btn:disabled { opacity: .6; cursor: not-allowed; }
   .dy-btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .dy-btn-row .dy-btn { flex: 1 1 auto; }
-  .dy-hint { margin: 4px 0 10px; color: #86909c; font-size: 11px; line-height: 1.6; }
+  .dy-hint { margin: 4px 0 10px; color: var(--dy-text-muted); font-size: 11px; line-height: 1.6; }
   .dy-hidden-input { display: none; }
   .dy-current-page { display: flex; flex-direction: column; gap: 2px; }
-  .dy-current-page-name { color: #1f2329; font-size: 12px; }
+  .dy-current-page-name { color: var(--dy-text); font-size: 12px; }
   .dy-rule-filter-bar { display: flex; gap: 6px; margin: 8px 0; }
   .dy-rule-filter-bar .dy-field { flex: 0 0 150px; margin: 0; }
   .dy-rule-filter-bar .dy-field-label { display: none; }
   .dy-search-input { flex: 1; }
-  .dy-rule-summary { margin: 6px 0; color: #86909c; font-size: 11px; }
+  .dy-rule-summary { margin: 6px 0; color: var(--dy-text-muted); font-size: 11px; }
   .dy-rule-list { display: flex; flex-direction: column; gap: 10px; }
   .dy-rule-group { display: flex; flex-direction: column; gap: 4px; }
-  .dy-rule-group-title { font-size: 11px; font-weight: 600; color: #86909c; margin: 4px 0; letter-spacing: .3px; }
+  .dy-rule-group-title { font-size: 11px; font-weight: 600; color: var(--dy-text-muted); margin: 4px 0; letter-spacing: .3px; }
   .dy-rule-row {
     display: flex; align-items: center; gap: 8px; padding: 6px 6px;
-    border: 1px solid #f0f1f4; border-radius: 8px; background: #fff;
+    border: 1px solid var(--dy-border-soft); border-radius: 8px; background: var(--dy-bg-elevated);
     transition: background-color .15s ease, border-color .15s ease;
   }
-  .dy-rule-row:hover { border-color: #e5e6eb; background: #fafbfc; }
+  .dy-rule-row:hover { border-color: var(--dy-border); background: var(--dy-hover); }
   .dy-rule-row.is-off { opacity: .62; }
-  .dy-rule-row.is-invalid { border-color: #ffccc7; background: #fff7f6; }
+  .dy-rule-row.is-invalid { border-color: var(--dy-danger-border); background: var(--dy-danger-bg); }
   .dy-rule-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-  .dy-rule-name { font-size: 12px; color: #1f2329; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dy-rule-name { font-size: 12px; color: var(--dy-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .dy-rule-selector {
-    font-size: 10px; color: #86909c; font-family: ui-monospace, Menlo, monospace;
+    font-size: 10px; color: var(--dy-text-muted); font-family: ui-monospace, Menlo, monospace;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
-  .dy-rule-match { flex: 0 0 auto; font-size: 10px; padding: 2px 6px; border-radius: 999px; background: #f2f3f5; color: #86909c; }
-  .dy-rule-match[data-state="ok"] { background: #e8ffea; color: #00b42a; }
-  .dy-rule-match[data-state="error"] { background: #fff2f0; color: #d4380d; }
+  .dy-rule-match { flex: 0 0 auto; font-size: 10px; padding: 2px 6px; border-radius: 999px; background: var(--dy-bg-subtle); color: var(--dy-text-muted); }
+  .dy-rule-match[data-state="ok"] { background: var(--dy-success-bg); color: var(--dy-success-text); }
+  .dy-rule-match[data-state="error"] { background: var(--dy-danger-bg); color: var(--dy-danger-text); }
   .dy-rule-actions { display: flex; gap: 2px; }
   .dy-icon-btn {
     border: none; background: transparent; cursor: pointer; padding: 3px 4px;
-    border-radius: 4px; font-size: 12px; line-height: 1; color: #4e5969;
+    border-radius: 4px; font-size: 12px; line-height: 1; color: var(--dy-text-secondary);
   }
-  .dy-icon-btn:hover { background: #f2f3f5; }
-  .dy-icon-danger { color: #d4380d; }
-  .dy-rule-empty { padding: 14px 8px; color: #86909c; font-size: 11px; text-align: center; border: 1px dashed #e5e6eb; border-radius: 8px; }
-  .dy-rule-editor { margin-top: 12px; padding: 10px; border: 1px solid #e5e6eb; border-radius: 10px; background: #fafbfc; }
-  .dy-rule-editor-title { margin: 0 0 8px; font-size: 13px; }
-  .dy-rule-match-hint { margin: 6px 0; font-size: 11px; color: #86909c; }
-  .dy-rule-match-hint[data-state="ok"] { color: #00b42a; }
-  .dy-rule-match-hint[data-state="error"] { color: #d4380d; }
-  .dy-test-status { display: inline-block; margin-top: 6px; font-size: 11px; color: #86909c; }
-  .dy-version-info { margin: 12px 0 0; color: #c9cdd4; font-size: 10px; text-align: center; }
+  .dy-icon-btn:hover { background: var(--dy-hover); }
+  .dy-icon-danger { color: var(--dy-danger-text); }
+  .dy-rule-empty { padding: 14px 8px; color: var(--dy-text-muted); font-size: 11px; text-align: center; border: 1px dashed var(--dy-border); border-radius: 8px; }
+  .dy-rule-editor { margin-top: 12px; padding: 10px; border: 1px solid var(--dy-border); border-radius: 10px; background: var(--dy-bg-elevated); }
+  .dy-rule-editor-title { margin: 0 0 8px; font-size: 13px; color: var(--dy-text); }
+  .dy-rule-match-hint { margin: 6px 0; font-size: 11px; color: var(--dy-text-muted); }
+  .dy-rule-match-hint[data-state="ok"] { color: var(--dy-success-text); }
+  .dy-rule-match-hint[data-state="error"] { color: var(--dy-danger-text); }
+  .dy-test-status { display: inline-block; margin-top: 6px; font-size: 11px; color: var(--dy-text-muted); }
+  .dy-version-info { margin: 12px 0 0; color: var(--dy-text-muted); font-size: 10px; text-align: center; }
   .dy-toggle-btn {
     position: fixed; right: 20px; bottom: 32px; z-index: 99998;
     background: #fe2c55; color: #fff; border: none; border-radius: 999px;
@@ -4240,7 +4284,7 @@ ${blocks.join("\n")}`;
     applyVideoCustomizations() {
       try {
         applyVideoCustomizations(this);
-        if (this.config.darkMode) applyTheme(this, "dark");
+        applyTheme(this, this.config.theme === "dark" ? "dark" : "light");
         eventEmitter_default.emit("ui.video.applied", this.config.videoUI);
       } catch (error) {
         logger_default.error("\u5E94\u7528\u89C6\u9891\u5B9A\u5236\u5931\u8D25:", error);

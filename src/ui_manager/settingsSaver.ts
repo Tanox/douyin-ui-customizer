@@ -1,4 +1,4 @@
-// src/ui_manager/settingsSaver.ts v2.3.0
+// src/ui_manager/settingsSaver.ts v2.3.1
 // 面板表单 -> 配置：收集字段、校验、持久化、同步规则开关并立即应用。
 
 import logger from '../utils/logger';
@@ -34,6 +34,8 @@ export function collectRuleOverrides(panel: HTMLElement): Record<string, boolean
 export function collectSettingsFromPanel(panel: HTMLElement, config: Config): void {
   const themeRadio = panel.querySelector('input[type="radio"][name="theme"]:checked') as HTMLInputElement | null;
   if (themeRadio) config.theme = themeRadio.value as Config['theme'];
+  // darkMode 由主题派生，兼容旧配置字段，避免两个开关互相矛盾
+  config.darkMode = config.theme === 'dark';
 
   const language = readValue(panel, 'language');
   if (language) {
@@ -41,9 +43,6 @@ export function collectSettingsFromPanel(panel: HTMLElement, config: Config): vo
     if (!config.general) config.general = {} as Config['general'];
     config.general.language = language;
   }
-
-  const darkMode = readCheckbox(panel, 'darkMode');
-  if (darkMode !== null) config.darkMode = darkMode || config.theme === 'dark';
 
   const autoApply = readCheckbox(panel, 'autoApply');
   if (autoApply !== null) config.autoApply = autoApply;

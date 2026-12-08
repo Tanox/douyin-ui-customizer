@@ -1,4 +1,4 @@
-// src/controllers/autoTestController.ts v2.3.0
+// src/controllers/autoTestController.ts v2.3.1
 // 自动化测试控制器：在控制台触发一次性的 UI 自定义项自检，便于排查页面是否正常应用
 // v2.3.0 重构：通过宿主接口注入能力，解除与 UIManager 的反向依赖环，可独立测试
 

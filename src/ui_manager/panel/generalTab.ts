@@ -1,8 +1,7 @@
-// src/ui_manager/panel/generalTab.ts v2.3.0
-// 「通用」标签页：主题、语言、暗黑模式、自动应用与版本信息。
+// src/ui_manager/panel/generalTab.ts v2.3.1
+// 「通用」标签页：主题、语言与自动应用设置。
 
 import { t } from '../../i18n';
-import { version } from '../../version';
 import type { Config } from '../../config';
 import { checkboxField, createEl, sectionBlock } from './uiHelpers';
 
@@ -24,10 +23,8 @@ export function createGeneralTab(config: Config): HTMLElement {
   });
 
   const languageWrap = createEl('div', 'dy-language-wrap', 'dy-field');
-  const languageLabel = createEl('label', 'dy-language-label', 'dy-field-label');
-  languageLabel.textContent = t('settings.language');
-  languageLabel.htmlFor = 'language';
   const language = createEl('select', 'language', 'dy-select');
+  language.setAttribute('aria-label', t('settings.language'));
   [
     { value: 'zh-CN', label: t('lang.zh') },
     { value: 'en-US', label: t('lang.en') },
@@ -38,19 +35,14 @@ export function createGeneralTab(config: Config): HTMLElement {
     if ((config.language || 'zh-CN').startsWith(option.value.slice(0, 2))) item.selected = true;
     language.appendChild(item);
   });
-  languageWrap.append(languageLabel, language);
+  languageWrap.append(language);
 
-  const dark = checkboxField('darkMode', t('settings.darkMode'), Boolean(config.darkMode));
   const autoApply = checkboxField('autoApply', t('settings.testing.autoApply'), config.autoApply !== false);
-
-  const footer = createEl('p', 'dy-version-info', 'dy-hint dy-version-info');
-  footer.textContent = `${t('app.name')} · ${t('app.version')} ${version}`;
 
   root.append(
     sectionBlock('theme', t('settings.theme'), [themeWrap]),
     sectionBlock('language', t('settings.language'), [languageWrap]),
-    sectionBlock('behavior', t('settings.tab.general'), [dark.wrap, autoApply.wrap]),
-    footer
+    sectionBlock('behavior', t('settings.behavior'), [autoApply.wrap])
   );
 
   return root;

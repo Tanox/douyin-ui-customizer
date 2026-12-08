@@ -1,4 +1,4 @@
-// src/utils/dom/factory.ts v2.3.0
+// src/utils/dom/factory.ts v2.3.1
 // 元素创建、样式注入与 HTML 转义工具，拆分自 dom.ts
 
 import logger from '../logger';

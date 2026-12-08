@@ -1,4 +1,4 @@
-// src/configCore.ts v2.3.0
+// src/configCore.ts v2.3.1
 // 配置纯函数逻辑：合并、迁移、校验、嵌套读取、安全解析（不依赖模块级状态）。
 
 import logger from './utils/logger';
@@ -72,6 +72,11 @@ export function migrateConfig(oldConfig: Config): Config {
       oldConfig.liveUI.danmaku.maxLines = DEFAULT_CONFIG.liveUI.danmaku.maxLines;
     }
   }
+
+  // 旧版 darkMode 与 theme 可能同时存在且互相矛盾，统一以“任一为深色”迁移到主题字段
+  const wantsDark = oldConfig.theme === 'dark' || oldConfig.darkMode === true;
+  oldConfig.theme = wantsDark ? 'dark' : 'light';
+  oldConfig.darkMode = wantsDark;
 
   return oldConfig;
 }

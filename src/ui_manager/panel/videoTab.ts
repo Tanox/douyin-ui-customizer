@@ -1,4 +1,4 @@
-// src/ui_manager/panel/videoTab.ts v2.3.0
+// src/ui_manager/panel/videoTab.ts v2.3.1
 // 「视频」标签页：视频/图文页常用元素开关，全部映射到全站规则引擎的内置规则。
 
 import { t } from '../../i18n';
@@ -22,7 +22,7 @@ export function createVideoTab(): HTMLElement {
   const config = getConfig();
 
   root.append(
-    sectionBlock('video-display', t('settings.tab.video'), [
+    sectionBlock('video-display', t('settings.video.showTitle'), [
       ruleToggle('video-showLike', t('settings.video.showLike'), 'video.like', true),
       ruleToggle('video-showComment', t('settings.video.showComment'), 'video.comment', true),
       ruleToggle('video-showShare', t('settings.video.showShare'), 'video.share', true),
@@ -32,14 +32,14 @@ export function createVideoTab(): HTMLElement {
       ruleToggle('video-showDescription', t('settings.video.showDescription'), 'video.desc', true),
       ruleToggle('video-showRecommend', t('settings.video.showRecommend'), 'video.recommend', true),
     ]),
-    sectionBlock('video-layout', t('settings.tab.video'), [
+    sectionBlock('video-layout', t('settings.video.hideTitle'), [
       ruleToggle('video-hideTopBar', t('settings.hideTopBar'), 'video.topBar'),
       ruleToggle('video-hideSidebar', t('settings.hideSidebar'), 'video.sidebar'),
       ruleToggle('video-hideComments', t('settings.hideComments'), 'video.commentPanel'),
       ruleToggle('video-hideActionBar', t('settings.video.hideActionBar'), 'video.actionBar'),
       ruleToggle('video-hideControlBar', t('settings.video.hideControlBar'), 'video.controlBar'),
     ]),
-    sectionBlock('video-playback', t('settings.tab.video'), [
+    sectionBlock('video-playback', t('settings.video.playbackTitle'), [
       (() => {
         const field = checkboxField('autoPlay', t('settings.autoPlay'), config.autoPlay !== false);
         return field.wrap;

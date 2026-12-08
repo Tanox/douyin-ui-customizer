@@ -1,4 +1,4 @@
-// src/visibility/selector.ts v2.3.0
+// src/visibility/selector.ts v2.3.1
 // 选择器工具：校验、命中统计、从页面元素反推稳定选择器、元素描述与高亮预览。
 
 import logger from '../utils/logger';

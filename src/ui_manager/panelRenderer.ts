@@ -1,4 +1,4 @@
-// src/ui_manager/panelRenderer.ts v2.3.0
+// src/ui_manager/panelRenderer.ts v2.3.1
 // 设置面板外壳：页签切换、通用/视频/直播/页面元素/高级五个标签页、保存与状态提示。
 
 import type { SettingsHost } from '../ui/types';
@@ -58,6 +58,7 @@ export function renderSettingsPanel(panel: HTMLElement, uiManager: SettingsHost)
   panel.innerHTML = '';
   panel.classList.add('dy-settings-panel');
   const config = getConfig();
+  panel.setAttribute('data-dy-theme', config.theme === 'dark' ? 'dark' : 'light');
 
   const header = createEl('div', 'dy-panel-header', 'dy-panel-header');
   const title = createEl('h2', 'dy-panel-title', 'dy-panel-title');

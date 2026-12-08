@@ -1,4 +1,4 @@
-// src/ui_manager/panel/liveTab.ts v2.3.0
+// src/ui_manager/panel/liveTab.ts v2.3.1
 // 「直播」标签页：直播间元素开关与弹幕样式 / 音量设置。
 
 import { t } from '../../i18n';
@@ -49,12 +49,17 @@ export function createLiveTab(): HTMLElement {
         step: 1,
       }).wrap,
     ]),
-    sectionBlock('live-volume', t('settings.live.volume'), [
-      inputField('live-volume', t('settings.live.volume'), 'range', config.liveUI?.volume ?? 100, {
-        min: 0,
-        max: 100,
-        step: 1,
-      }).wrap,
+    sectionBlock('live-volume', t('settings.live.volumeTitle'), [
+      (() => {
+        const field = inputField('live-volume', '', 'range', config.liveUI?.volume ?? 100, {
+          min: 0,
+          max: 100,
+          step: 1,
+        });
+        field.input.setAttribute('aria-label', t('settings.live.volume'));
+        field.wrap.querySelector('.dy-field-label')?.remove();
+        return field.wrap;
+      })(),
     ])
   );
 

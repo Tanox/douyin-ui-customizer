@@ -1,4 +1,4 @@
-// src/ui_manager/themeApplier.ts v2.3.0
+// src/ui_manager/themeApplier.ts v2.3.1
 // 主题与局部样式（控制栏、弹幕）应用逻辑，从 ui_manager 拆分为独立模块
 
 import logger from '../utils/logger';
@@ -86,19 +86,8 @@ export function applyTheme(uiManager: PanelHost, theme: string): void {
     themeManager.applyTheme(theme);
     const panel = uiManager.getSettingsPanel();
     if (panel) {
-      const themeConfig = themeManager.getTheme(theme);
-      if (themeConfig && themeConfig.variables) {
-        const vars = themeConfig.variables as Record<string, string>;
-        panel.style.backgroundColor = vars['--bg-primary'] || '#fff';
-        panel.style.color = vars['--text-primary'] || '#000';
-        panel.style.borderColor = vars['--border-color'] || '#e0e0e0';
-
-        const buttons = panel.querySelectorAll('button');
-        buttons.forEach(btn => {
-          btn.style.backgroundColor = vars['--bg-secondary'] || '#f5f5f5';
-          btn.style.color = vars['--text-primary'] || '#333';
-        });
-      }
+      // 只切换面板主题标记，颜色全部交给 CSS 变量，避免内联样式覆盖按钮与激活态
+      panel.setAttribute('data-dy-theme', theme === 'dark' ? 'dark' : 'light');
     }
     logger.info(`Theme ${theme} applied successfully`);
     eventEmitter.emit('ui.theme.applied', theme);

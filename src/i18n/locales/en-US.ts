@@ -1,4 +1,4 @@
-// src/i18n/locales/en-US.ts v2.3.0
+// src/i18n/locales/en-US.ts v2.3.1
 // English dictionary.
 
 import type { I18nResource } from '../types';
@@ -31,6 +31,7 @@ export const EN_US: I18nResource = {
   'settings.testing.title': 'Functionality Test',
   'settings.testing.autoTest': 'Run Automated Tests',
   'settings.testing.autoApply': 'Auto Apply Settings',
+  'settings.behavior': 'Behavior',
   'settings.tab.general': 'General',
   'settings.tab.video': 'Video',
   'settings.tab.live': 'Live',
@@ -47,6 +48,9 @@ export const EN_US: I18nResource = {
   'settings.video.showCollect': 'Show favorite button',
   'settings.video.hideActionBar': 'Hide action rail',
   'settings.video.hideControlBar': 'Hide playback control bar',
+  'settings.video.showTitle': 'Show items',
+  'settings.video.hideTitle': 'Hide items',
+  'settings.video.playbackTitle': 'Playback',
   'settings.elementsHint': 'Need to hide elements on other Douyin pages? Use the picker in the Elements tab.',
   'settings.live.danmaku': 'Danmaku style',
   'settings.live.showTopBar': 'Show live top info',
@@ -60,6 +64,7 @@ export const EN_US: I18nResource = {
   'settings.live.opacity': 'Opacity',
   'settings.live.maxLines': 'Max lines',
   'settings.live.volume': 'Volume',
+  'settings.live.volumeTitle': 'Volume control',
   'settings.visibility.pageNow': 'Current page',
   'settings.visibility.hint': 'Rules persist site-wide and follow page switches. If a rule does not match, re-pick the element with the picker.',
   'settings.visibility.pick': 'Pick page element',
@@ -102,6 +107,9 @@ export const EN_US: I18nResource = {
   'settings.display.auto': 'Auto (restore default)',
   'settings.advanced.enableCss': 'Enable custom CSS',
   'settings.advanced.enableScripts': 'Enable custom scripts',
+  'settings.advanced.styleTitle': 'Style injection',
+  'settings.advanced.scriptTitle': 'Script injection',
+  'settings.advanced.configTitle': 'Configuration',
   'settings.advanced.exportConfig': 'Export full config',
   'settings.advanced.importConfig': 'Import full config',
   'settings.advanced.resetConfig': 'Reset all settings',
